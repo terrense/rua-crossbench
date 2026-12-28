@@ -34,7 +34,7 @@ def sense(obs):
     quat=np.array(obs["robot0_eef_quat"],float,copy=True).reshape(4)
     q=np.array(obs["robot0_gripper_qpos"],float,copy=True).reshape(2)
     if not np.isfinite(np.r_[pos,quat,q]).all():raise ValueError("invalid sensor")
-    return dict(images=views,pos=pos,quat=quat,opening=abs(float(q[0]-q[1])))
+    return dict(images=views,pos=pos,quat=quat,gripper_qpos=q.copy(),opening=abs(float(q[0]-q[1])))
 
 def readings(s):
     return dict(xyz_mm=np.rint(s["pos"]*1000).astype(int).tolist(),

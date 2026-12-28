@@ -1,0 +1,34 @@
+{
+  "status": "partial",
+  "matched_pairs": 10,
+  "primary": "ca42ca4356a0a4260bcabf80f2dce0bdcf87eb09",
+  "libero": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+  "summary": {
+    "rua": {
+      "steps": 3140,
+      "decisions": 93,
+      "calls_checked": 186,
+      "branches": 279,
+      "visible_bank_entries": 1,
+      "recalls": 0,
+      "successes": 0,
+      "invalid": 0
+    },
+    "bare": {
+      "steps": 3140,
+      "decisions": 53,
+      "calls_checked": 53,
+      "branches": 0,
+      "visible_bank_entries": 0,
+      "recalls": 0,
+      "successes": 0,
+      "invalid": 0
+    }
+  },
+  "cost_all_off_peak_cny": 0.4712924799999999,
+  "estimate_off_peak": [
+    98.90990666666667,
+    368.6641975757576
+  ],
+  "note": "Sensor prefix and request reconstruction for dispatched actions only. No physical replay or server attestation."
+}

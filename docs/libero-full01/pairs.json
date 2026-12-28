@@ -1,0 +1,122 @@
+[
+  {
+    "suite": "libero_object",
+    "task": 0,
+    "init": 0,
+    "rua": 0,
+    "bare": 0,
+    "a_calls": 8,
+    "b_calls": 5,
+    "limit": 280,
+    "cny": 0.02595336,
+    "key": "0000"
+  },
+  {
+    "suite": "libero_spatial",
+    "task": 0,
+    "init": 0,
+    "rua": 0,
+    "bare": 0,
+    "a_calls": 14,
+    "b_calls": 3,
+    "limit": 220,
+    "cny": 0.036460440000000004,
+    "key": "0001"
+  },
+  {
+    "suite": "libero_goal",
+    "task": 0,
+    "init": 0,
+    "rua": 0,
+    "bare": 0,
+    "a_calls": 30,
+    "b_calls": 7,
+    "limit": 300,
+    "cny": 0.0764358,
+    "key": "0002"
+  },
+  {
+    "suite": "libero_10",
+    "task": 0,
+    "init": 0,
+    "rua": 0,
+    "bare": 0,
+    "a_calls": 30,
+    "b_calls": 7,
+    "limit": 520,
+    "cny": 0.06542347999999999,
+    "key": "0003"
+  },
+  {
+    "suite": "libero_object",
+    "task": 1,
+    "init": 0,
+    "rua": 0,
+    "bare": 0,
+    "a_calls": 18,
+    "b_calls": 5,
+    "limit": 280,
+    "cny": 0.0501304,
+    "key": "0004"
+  },
+  {
+    "suite": "libero_spatial",
+    "task": 1,
+    "init": 0,
+    "rua": 0,
+    "bare": 0,
+    "a_calls": 16,
+    "b_calls": 3,
+    "limit": 220,
+    "cny": 0.04138080000000001,
+    "key": "0005"
+  },
+  {
+    "suite": "libero_goal",
+    "task": 1,
+    "init": 0,
+    "rua": 0,
+    "bare": 0,
+    "a_calls": 14,
+    "b_calls": 4,
+    "limit": 300,
+    "cny": 0.03599956,
+    "key": "0006"
+  },
+  {
+    "suite": "libero_10",
+    "task": 1,
+    "init": 0,
+    "rua": 0,
+    "bare": 0,
+    "a_calls": 28,
+    "b_calls": 12,
+    "limit": 520,
+    "cny": 0.06647507999999999,
+    "key": "0007"
+  },
+  {
+    "suite": "libero_object",
+    "task": 2,
+    "init": 0,
+    "rua": 0,
+    "bare": 0,
+    "a_calls": 6,
+    "b_calls": 4,
+    "limit": 280,
+    "cny": 0.01979812,
+    "key": "0008"
+  },
+  {
+    "suite": "libero_spatial",
+    "task": 2,
+    "init": 0,
+    "rua": 0,
+    "bare": 0,
+    "a_calls": 22,
+    "b_calls": 3,
+    "limit": 220,
+    "cny": 0.053235439999999995,
+    "key": "0009"
+  }
+]

@@ -1,5 +1,13 @@
 # RUA CrossBench
 
+**当前实验 · [LIBERO 全量双组对照](docs/libero-full01/README.md)**
+
+参评代码锁定在 [RUA 主库 ca42ca4](https://github.com/terrense/ros2-multimodal-robot-collab/tree/ca42ca4356a0a4260bcabf80f2dce0bdcf87eb09/agent_harness/manipulation)。DeepSeek 4.1 Flash 直接调用共享技能，与同一模型接入 RUA 后逐初态配对。常用四套共 4,000 局，另列 90 题 9,000 局。**这是队列规模，当前仅完成部分配对。** 参见 [快照](docs/libero-full01/summary.json) · [已完成配对](docs/libero-full01/pairs.json) · [冻结协议](docs/libero-full01/protocol.json) · [运行入口](tools/full.ps1)。
+
+主库包含模型策略、视觉前端、控制器、反事实比较和恢复记忆。评测仓库管理官方环境、隔离、请求代理、回合预算、日志和判分。开发期间的故障实验与当前无干扰评测分开。
+
+## 历史开发记录 · Flash 02
+
 **LIBERO-Object · 字母汤罐入筐**　/　DeepSeek V4.1 Flash　/　Panda + MuJoCo
 
 同一开发初态的四个回合中，两组首次都选中了正确的罐子。首次闭合被屏蔽时，RUA 对比三个候选后重新抓起罐子，记录了一条由后续传感器支持的局部恢复经验。**四次都未完成入筐。** 这是小规模工具型系统联调，尚未提交排行榜。

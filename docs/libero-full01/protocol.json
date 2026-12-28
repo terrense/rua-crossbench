@@ -1,0 +1,65 @@
+{
+  "attempts": 3,
+  "controls": "Panda OSC 20Hz",
+  "development_overlap": "libero_object 0 initial state 0",
+  "evaluator": {
+    "contestant.py": "63dd1a5384d4a641d570af374e005ade169f5bacfd1b2d64c293810afeda1699",
+    "env.py": "c99c80e8319365e09cb7148553e653bc3ad378920678a684075c3d117b68bf3e",
+    "full.py": "ea4e0e3292f503aecc03f192f330826dfc0e864694f8c7d3eef0a37f7c398459",
+    "jail.py": "856d321bf01219120c8b6b277bc0f197e999e4c8dcdb07d0a468b8d7150896e8",
+    "provider.py": "310a17bb1cec8e6ca16ea1fe768848997702fb3735697b15c32381e8b62c7190",
+    "suites.py": "77e7e39e6de4ae86599b3d2a072808ce8fe97bd71a3db5f3573e0ed519089200"
+  },
+  "hosted": {
+    "badge": "1214",
+    "id": "deepseek-flash",
+    "name": "DeepSeek-V4.1-Flash"
+  },
+  "inputs": "4d29e0b2a694600ba742b514463792ae3fd56052a7735f30c718731cc6d14859",
+  "libero": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+  "memory": "cold",
+  "order": "8fd2f4676d274f3f810d316ea13c3396fc4be72a75d18be3c1c6a48e58eaa2b4",
+  "policies": [
+    "rua",
+    "bare"
+  ],
+  "resolution": 256,
+  "rua": "ca42ca4356a0a4260bcabf80f2dce0bdcf87eb09",
+  "seed": 0,
+  "settings": {
+    "max_tokens": 600,
+    "model": "deepseek-flash",
+    "response_format": {
+      "type": "json_object"
+    },
+    "temperature": 0.1,
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "settle": 10,
+  "source_hash": "ba101a097b4fc11eabd633f3192ecaaf053d658b9d5c6d49a135769dcd234fd4",
+  "suites": {
+    "libero_10": [
+      10,
+      520
+    ],
+    "libero_90": [
+      90,
+      400
+    ],
+    "libero_goal": [
+      10,
+      300
+    ],
+    "libero_object": [
+      10,
+      280
+    ],
+    "libero_spatial": [
+      10,
+      220
+    ]
+  },
+  "timeout": "simulator paused during inference"
+}
