@@ -9,6 +9,9 @@ param(
 )
 $ErrorActionPreference='Stop'
 Set-Location (Split-Path -Parent $PSScriptRoot)
+if (Test-Path -LiteralPath (Join-Path $Run 'PAUSE')) {
+    throw "Operator pause is active. No paid requests issued."
+}
 $env:RUA_HOME=(Resolve-Path -LiteralPath $Rua).Path
 . "$PSScriptRoot\setup.ps1" -Work $Work -Python $Python
 $opt=@()

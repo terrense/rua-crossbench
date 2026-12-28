@@ -12,9 +12,9 @@ HOST='http://127.0.0.1:18089'
 def local(stage,payload,images,folder,previous):
     if [digest(x) for x in images]!=payload['view']['data']['images']:raise ValueError("view")
     system,context,schema=compact.compact(stage,payload)
-    if previous:
+    if previous is not None:
         context['invalid_reply']=previous
-        system+=' Previous reply was invalid. Select different actions for the first and second fields.'
+        system+=' Previous reply was invalid. Follow the schema exactly.'
     body=[dict(type='image_url',image_url=dict(url='data:image/png;base64,'+base64.b64encode(im).decode()))
           for im in images]
     body.append(dict(type='text',text=canonical(context)))
@@ -29,7 +29,7 @@ def local(stage,payload,images,folder,previous):
     if result['model']!=MODEL: raise RuntimeError('unexpected local model')
     reply=result['choices'][0]['message']['content']
     print(stage,reply,flush=True)
-    file=folder/f"{payload['view']['seq']:02d}-{stage}-{int(bool(previous))}.json"
+    file=folder/f"{payload['view']['seq']:02d}-{stage}-{int(previous is not None)}.json"
     save(file,dict(model=MODEL,context=context,system=system,schema=schema,images=payload['view']['data']['images'],
               reply=reply,usage=result['usage'],ms=round(1000*(time.monotonic()-start))))
     return reply
@@ -69,12 +69,16 @@ def main():
     from .full import schedule
     case=schedule()[a.index]
     out=a.out
+    if out.resolve().drive.upper() != 'D:': raise ValueError('use D drive')
+    if c.git('status','--porcelain','--','agent_harness','training'):
+        raise ValueError('commit the evaluated primary policy first')
     out.mkdir(exist_ok=False,parents=True)
     env.configure()
     profile=calibration(case)
     c.rig.configure(profile)
     save(out/'isolation.json',c.probe(out))
     manifest=dict(local_only=True,model=MODEL,policy=a.policy,case=case,
+        driver=digest(Path(__file__).read_bytes()),protocol="development-v2",
         rua=c.git('rev-parse','HEAD'),code=digest(canonical(c.sources()).encode()),score_eligible=False)
     save(out/'manifest.json',manifest)
     w,task,s=suites.start(case)
@@ -88,6 +92,7 @@ def main():
     stroke=None
     client=None
     reason='horizon'
+    budget_rejections=0
     try:
         client=jail.Jail(c.bundle(profile),out/'client.err')
         client.send(dict(policy=a.policy,budget=limit+1))
@@ -121,9 +126,23 @@ def main():
                 except StopIteration:break
             stroke=dict(low_xyz_mm=low,lift_mm=xyz[2]-low[2])
             receipt=arm.receipt()
+            if done:
+                # The public reading is from the exact terminal tick. Do not
+                # send another control or count a partial stroke as reached.
+                receipt=dict(status="interrupted_by_predicate",stage=receipt["stage"],
+                             skill=receipt["skill"],steps=n-start,**env.readings(s))
+                from PIL import Image
+                for camera,im in enumerate(s["images"]):
+                    Image.fromarray(im).save(out/f'final-{camera}.png')
             save(out/f'turn-{i:02d}.json',dict(**row,execution=receipt,start=start,end=n,controls=controls))
             print(i,n,row['action'],receipt['status'],flush=True)
             if done:reason='predicate'
+            # A failed task can be stopped early in development to avoid
+            # expensive idle inference. No partial run is leaderboard data.
+            budget_rejections=budget_rejections+1 if receipt["status"]=="insufficient_budget" else 0
+            if not done and budget_rejections>=2:
+                reason='development_limit'
+                break
             if not done and (i>=15 or i>=2 and all(h['action']==row['action'] for h in history[-3:])
                              and receipt['status']!='reached'):
                 reason='development_limit'

@@ -1,0 +1,32 @@
+[
+  {
+    "test": "two_shapes_swapped",
+    "flipped": false,
+    "expected": "green",
+    "message": "{\"color\": \"green\"}",
+    "elapsed_ms": 2453,
+    "usage": {
+      "completion_tokens": 7,
+      "prompt_tokens": 109,
+      "total_tokens": 116,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "test": "two_shapes_swapped",
+    "flipped": true,
+    "expected": "red",
+    "message": "{\n  \"color\": \"red\"\n}",
+    "elapsed_ms": 3078,
+    "usage": {
+      "completion_tokens": 12,
+      "prompt_tokens": 109,
+      "total_tokens": 121,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]

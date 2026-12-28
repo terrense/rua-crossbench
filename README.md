@@ -1,6 +1,10 @@
 # RUA CrossBench
 
-**当前实验 · [LIBERO 全量双组对照](docs/libero-full01/README.md)**
+**付费评测已暂停 · [27 局诊断](docs/diagnosis/README.md) · [逐局统计](docs/diagnosis/episodes.csv) · [交互回放源码](docs/diagnosis/index.html) · [本地 Qwen](tools/localq/README.md)**
+
+13 个完整配对两组均未通过，另有 1 局直连。开发用例、人工指定技能试验和原始评分完全分开。新 RUA 分支未替换原始版本锁。
+
+**历史协议 · [LIBERO 全量双组对照](docs/libero-full01/README.md)**
 
 参评代码锁定在 [RUA 主库 ca42ca4](https://github.com/terrense/ros2-multimodal-robot-collab/tree/ca42ca4356a0a4260bcabf80f2dce0bdcf87eb09/agent_harness/manipulation)。DeepSeek 4.1 Flash 直接调用共享技能，与同一模型接入 RUA 后逐初态配对。常用四套共 4,000 局，另列 90 题 9,000 局。**这是队列规模，当前仅完成部分配对。** 参见 [快照](docs/libero-full01/summary.json) · [已完成配对](docs/libero-full01/pairs.json) · [冻结协议](docs/libero-full01/protocol.json) · [运行入口](tools/full.ps1)。
 

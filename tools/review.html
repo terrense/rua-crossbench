@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIBERO · 27 局失败复盘</title>
+<style>
+*{box-sizing:border-box}body{background:#0e1722;color:#e9f2f9;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;margin:0 auto;padding:4vw;max-width:1190px}main,section,article{background:#172433;border:1px solid #2a4051;padding:22px;border-radius:16px;margin-bottom:20px}small,.sub{color:#adc0cf}h1{font-size:clamp(25px,4vw,43px);margin:6px 0;letter-spacing:-.04em}h2{margin:0;font-size:23px}strong,.ok,a{color:#74ebc9}b{color:#ffce8b}img{max-width:100%;border-radius:8px}button,select{font:inherit;padding:7px 11px;border:1px solid #3a5067;border-radius:8px;background:#162332;color:inherit;max-width:100%;cursor:pointer}button:hover,.on{background:#8be6cf;color:#10202c}button:disabled{opacity:.4}nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}.row>*{flex:1;min-width:132px}.stat{font-size:28px;color:#8be6cf;font-weight:700}.track{height:9px;border-radius:12px;background:#314456;margin:6px 0}.bar{background:#79d6ff;border-radius:12px;height:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}#turns{max-height:130px;overflow:auto;padding:3px}#photo{display:block;width:100%;max-width:390px;margin:auto}code{color:#9fd1fa;overflow-wrap:anywhere}hr{border:0;border-top:1px solid #3b4d5f;margin:17px 0}summary{cursor:pointer;color:#a6dfff}ul{padding-left:20px}figure{margin:0}figcaption{font-size:14px;color:#b6cadb}#note{background:#213748;border-left:3px solid #8be6cf;padding:12px}#why{line-height:1.8}.stats div{margin-bottom:8px}#score{color:#fbbd80}p{margin:9px 0}a{overflow-wrap:anywhere} @media(max-width:730px){.grid{grid-template-columns:1fr}section,main,article{padding:14px}button,select{font-size:14px}}
+</style>
+<header><small>RUA CROSSBENCH　 /　 LIBERO　 /　 DEEPSEEK　 ·　 付费队列已暂停</small>
+<h1>抓住了，为什么还是零分？</h1>
+<p>同一初态配对的 13 道题，两组各 0 次通过。另有 1 局直接策略，单列复盘。下方每一步均来自旧版本的实际运行。</p></header>
+<div class="row stats"><div><span class="stat">27</span><br>已完成回合</div><div><span class="stat">229</span><br>高层决策</div><div><span class="stat">8,700</span><br>复核的控制步</div><div><span class="stat">382</span><br>历史模型调用</div></div>
+<section class="grid"><div><h2>从瞄准到提起</h2><p class="sub">取放类共 71 次抓取，排除抽屉与开炉复合任务。以尝试次数计，同一回合可以多次尝试。</p>
+<div id="funnel"></div></div><div><h2>在决策层看到了什么</h2>
+<p>153 次 RUA 决策中，<b>22 次</b>选中负分候选，其中 <b>15 次</b>还有非负分备选。几何估分无法判断语义，备选动作也可能只是等待。</p>
+<p>26 次决策带有上一动作异常。正例记忆只在 2 个决策时刻非空，<b>召回 0 次</b>。这批结果无法量化记忆的收益。</p>
+<p>全部 84 次抓取中，8 次没等到闭爪。76 次下发了闭爪，66 次动作结束时开度 ≤5 mm，提示可能抓空。闭爪时相对名义指令的平面偏差中位数为 4.6 mm，18 次超过 15 mm。此值也包含腕相机修正。</p></div></section>
+<main><h2>逐局查看模型与机械臂</h2>
+<nav><select id="pair" aria-label="选择案例"></select><button id="rua">RUA</button><button id="bare">直接策略</button><span id="score"></span></nav>
+<p class="sub" id="goal"></p><p id="note"></p><nav id="turns"></nav>
+<div class="grid"><figure><img id="photo" alt="工作区相机"><figcaption id="label"></figcaption><nav id="cams"><button>工作区</button><button>腕相机</button><button>局部放大</button></nav></figure>
+<div><strong id="stage"></strong><p id="sensed"></p><p>模型输出的动作说明</p><p id="why"></p><code id="action"></code>
+<details id="alts"><summary>本步候选与观测模型估分</summary><ul id="opts"></ul></details>
+<hr><b>动作执行后 · 仅离线评审可见</b><p id="judge"></p><p id="effect"></p>
+</div></div></main>
+<article><h2>只改技能的干预试验</h2>
+<p>保留旧记录的初态或前缀。测试工具指定待验证的候选类型，控制器根据图像重新估算动作。三项结果均不计入模型成绩。</p>
+<div class="row"><figure><img src="frames/0000-rua-2-surface-after.png"><figcaption>汤罐 · 旧前两步后按 RGB 筐口估计释放，59 步触发官方成功。</figcaption></figure>
+<figure><img src="frames/0001-bare-0-edge-after.png"><figcaption>黑碗 · 夹碗沿后可见提起，开度 7 mm。未放到盘子上。</figcaption></figure>
+<figure><img src="frames/0002-bare-0-same-after.png"><figcaption>抽屉 · 同一指令在第 23 步报告受阻，保留张爪。抽屉未打开。</figcaption></figure></div></article>
+<details><summary>判读方式与复核文件</summary>离线射线只表示指定像素首先碰到的可见几何体。双指接触要求某一个仿真步中左右指接触同一物体。提起要求抓取动作结束时相对动作前增高超过 40 mm。物体高度、射线与接触只在封存后离线计算。模型运行时只获得任务说明、公开相机与自身传感器、历史和步数。RUA 的推演来自观测模型。桌面上的内外侧、遮挡与投影误差都会造成误判。
+<p><a href="episodes.csv">逐局统计</a> · <a href="counts.json">汇总</a> · <a href="probes.json">干预试验与初态校验</a></p></details>
+<script>
+const data=/*TRACES*/;
+const $=id=>document.getElementById(id),put=(id,x)=>$(id).textContent=x;
+let pair='0000',policy='rua',idx=2,cam=0;
+const names={move:'移动',grasp:'抓取',release:'搬运并松爪',close:'闭爪',open:'张爪',wait:'等待'};
+for(const [t,n] of [['取放抓取请求',71],['射线指向目标',49],['实际开始闭爪',46],['同一步双指接触',25],['动作结束时提起目标',6]]){
+ let e=document.createElement('div');e.textContent=t+'　'+n+' 次';let box=document.createElement('div');box.className='track';
+ let bar=document.createElement('div');bar.className='bar';bar.style.width=(100*n/71)+'%';box.append(bar);e.append(box);$('funnel').append(e)}
+for(const r of data.filter(a=>a.name==='bare'))$('pair').add(new Option(r.id+'　'+r.title,r.id));
+function render(){
+ const a=data.find(x=>x.id===pair&&x.name===policy),s=a.turns[idx];put('goal',a.goal);put('note',a.note);
+ for(const p of ['rua','bare'])$(p).className=p===policy?'on':'';
+ $('rua').disabled=pair==='0013';put('score','官方未通过 · '+a.limits+' 步上限');
+ $('turns').replaceChildren();a.turns.forEach((t,i)=>{let b=document.createElement('button');b.textContent=(1+i)+' '+names[t.action.skill];b.className=idx===i?'on':'';b.onclick=()=>{idx=i;render()};$('turns').append(b)});
+ const url='../../runs/libero-full01/pairs/'+a.id+'/'+policy+'/'+String(idx).padStart(3,'0')+'-'+cam+'.png';
+ let img=$('photo');let src=cam===0&&s.view?s.view:url;
+ img.onerror=()=>{img.onerror=null;img.src=a.turns[0].view;put('label','完整日志只在本机。这里显示初态，非当前帧。')};
+ img.src=src;put('label','第 '+(idx+1)+' 步决策前 · '+['工作区相机','腕相机','局部放大'][cam]);
+ Array.from($('cams').children).forEach((b,j)=>{b.className=j===cam?'on':'';b.onclick=()=>{cam=j;render()}});
+ put('stage','控制步 '+s.step.join(' → ')+'　·　'+names[s.action.skill]);
+ put('sensed','执行前开度 '+s.gap[0]+' mm，视觉候选 '+s.regions+' 个，剩余 '+(a.limits-s.step[0])+' 步。'+
+ (a.name==='rua'?'异常提示 '+(s.prior_suspect?'有':'无')+'，记忆 '+s.bank+' 条，召回 '+s.recall+' 条。':''));
+ put('why',s.explanation||'模型未提供动作说明');put('action',JSON.stringify(s.action));
+ $('alts').hidden=!s.alternatives.length;$('opts').replaceChildren();
+ s.alternatives.forEach(t=>{let li=document.createElement('li');li.textContent=t.score+' 分 · '+names[t.action.skill]+' '+JSON.stringify(t.action.args)+'　'+t.effect;$('opts').append(li)});
+ put('judge',(s.ray?'像素射线命中 '+s.ray+'。':'')+(s.action.skill==='grasp'?(s.close?'闭合前 XY 偏差 '+s.xy+' mm。':'未下发闭爪。'):(s.action.skill==='release'?(s.opened?'已下发打开指令。':'未到打开阶段。'):''))+'结束开度 '+s.gap[1]+' mm。');
+ const fmt=obj=>Object.entries(obj).map(([k,v])=>k+' '+v).join('，')||'无';
+ put('effect','双指同时接触步数　'+fmt(s.pinch)+'。目标高度变化（mm）　'+fmt(s.height)+'。');
+}
+$('pair').onchange=e=>{pair=e.target.value;if(pair==='0013')policy='bare';idx=cam=0;render()};
+for(const p of ['rua','bare'])$(p).onclick=()=>{policy=p;idx=cam=0;render()};render();
+</script></html>

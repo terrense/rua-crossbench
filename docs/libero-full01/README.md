@@ -1,6 +1,6 @@
 # LIBERO 全量配对运行 · Full 01
 
-本目录是运行中的阶段快照。[已完成配对](pairs.json) · [累计核验](summary.json) · [锁定配置](protocol.json)。最终成绩以全部配对结束后的复核为准。尚未向第三方排行榜提交。
+本目录保存[暂停时的 13 个配对](../diagnosis/README.md)。另有未配对的直连 1 局，仅计入诊断。[已完成配对](pairs.json) · [累计核验](summary.json) · [锁定配置](protocol.json)。最终成绩以全部配对结束后的复核为准。尚未向第三方排行榜提交。
 
 ## 参评实现
 
@@ -50,11 +50,11 @@ $env:RUA_HOME = "$Work/primary"
 & $Python -B -m tools.audit_full runs/libero-full01
 ```
 
-审计重建模型请求、候选、局部记忆、选择和传感器前缀，检查首帧、步数、动作范围、图片哈希及隔离探针。这是本地一致性审计，未取得服务端签名或重做每局物理回放。主库本地测试 121 项通过，依赖 ROS 2 的 1 项跳过。评测仓库 49 项通过，含 WSL 集成测试。
+审计重建模型请求、候选、局部记忆、选择和传感器前缀，检查首帧、步数、动作范围、图片哈希及隔离探针。这是本地一致性审计，未取得服务端签名。另做的[诊断回放](../diagnosis/README.md)已复核 27 局物理控制。主库本地测试 121 项通过，依赖 ROS 2 的 1 项跳过。评测仓库 49 项通过，含 WSL 集成测试。
 
 [DeepSeek 价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)按缓存命中、未命中、输出分别计费。每百万 token 低峰 0.02、1、4 元，高峰为两倍。快照只含按配对计算的低峰估价。观察到四套后，分别按每套样本均值乘 500 加总。LIBERO-90 尚无样本时根据 400 步上限折算。任务长度、无效输出和缓存命中都会改变实际账单。
 
-## 公开对照及其他环境
+## 公开对照及其他环境（以下记录描述原始阶段，未在本次继续下载或跑分）
 
 [OpenETA v1](https://openmoss.ai/OpenETA/v1.html) 的描述性基线为 56/400，四套各 100 局。[OpenVLA](https://github.com/openvla/openvla#libero-simulation-benchmark-evaluations) 分套微调结果为 76.5% ± 0.6%。两者的训练、工具和评测条件不同，仅作外部参考。尚未在同机复现这些分数。
 

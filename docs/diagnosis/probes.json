@@ -1,0 +1,266 @@
+{
+  "first_views": [
+    {
+      "exact_first": true,
+      "index": "0000",
+      "new": 6,
+      "old": 6,
+      "openings": 1
+    },
+    {
+      "exact_first": true,
+      "index": "0001",
+      "new": 7,
+      "old": 6,
+      "openings": 5
+    },
+    {
+      "exact_first": true,
+      "index": "0002",
+      "new": 6,
+      "old": 5,
+      "openings": 4
+    },
+    {
+      "exact_first": true,
+      "index": "0003",
+      "new": 4,
+      "old": 0,
+      "openings": 0
+    },
+    {
+      "exact_first": true,
+      "index": "0004",
+      "new": 7,
+      "old": 7,
+      "openings": 1
+    },
+    {
+      "exact_first": true,
+      "index": "0005",
+      "new": 8,
+      "old": 6,
+      "openings": 6
+    },
+    {
+      "exact_first": true,
+      "index": "0006",
+      "new": 5,
+      "old": 4,
+      "openings": 3
+    },
+    {
+      "exact_first": true,
+      "index": "0007",
+      "new": 6,
+      "old": 0,
+      "openings": 0
+    },
+    {
+      "exact_first": true,
+      "index": "0008",
+      "new": 6,
+      "old": 7,
+      "openings": 1
+    },
+    {
+      "exact_first": true,
+      "index": "0009",
+      "new": 7,
+      "old": 6,
+      "openings": 5
+    },
+    {
+      "exact_first": true,
+      "index": "0010",
+      "new": 5,
+      "old": 5,
+      "openings": 3
+    },
+    {
+      "exact_first": true,
+      "index": "0011",
+      "new": 3,
+      "old": 2,
+      "openings": 2
+    },
+    {
+      "exact_first": true,
+      "index": "0012",
+      "new": 6,
+      "old": 6,
+      "openings": 0
+    },
+    {
+      "exact_first": true,
+      "index": "0013",
+      "new": 4,
+      "old": 3,
+      "openings": 3
+    }
+  ],
+  "interventions": [
+    {
+      "available": true,
+      "case": "0000",
+      "command": {
+        "args": {
+          "clearance": 110,
+          "height": 126,
+          "u": 175,
+          "v": 469
+        },
+        "skill": "release"
+      },
+      "exact_first": true,
+      "is_agent_score": false,
+      "method": "surface",
+      "official_predicate": true,
+      "policy": "rua",
+      "previous": {
+        "args": {
+          "clearance": 120,
+          "height": 19,
+          "u": 129,
+          "v": 472
+        },
+        "skill": "release"
+      },
+      "receipt": {
+        "actual_mm": [
+          8,
+          278,
+          238
+        ],
+        "error_mm": [
+          -2,
+          0,
+          -2
+        ],
+        "estimated_steps": 44,
+        "grip_changed": true,
+        "opening_mm": 71,
+        "orientation_error_mrad": 15,
+        "skill": "release",
+        "stage": "open",
+        "status": "running",
+        "steps": 59,
+        "target_mm": [
+          6,
+          278,
+          236
+        ]
+      },
+      "seq": 2,
+      "steps": 59
+    },
+    {
+      "available": true,
+      "case": "0001",
+      "command": {
+        "args": {
+          "height": 30,
+          "u": 196,
+          "v": 594,
+          "yaw": 0
+        },
+        "skill": "grasp"
+      },
+      "exact_first": true,
+      "is_agent_score": false,
+      "method": "edge",
+      "official_predicate": false,
+      "policy": "bare",
+      "previous": {
+        "args": {
+          "height": 16,
+          "u": 248,
+          "v": 594,
+          "yaw": 0
+        },
+        "skill": "grasp"
+      },
+      "receipt": {
+        "actual_mm": [
+          -63,
+          247,
+          225
+        ],
+        "error_mm": [
+          2,
+          1,
+          0
+        ],
+        "estimated_steps": 55,
+        "grip_changed": true,
+        "opening_mm": 7,
+        "orientation_error_mrad": 9,
+        "skill": "grasp",
+        "stage": "lift",
+        "status": "reached",
+        "steps": 78,
+        "target_mm": [
+          -61,
+          248,
+          225
+        ]
+      },
+      "seq": 0,
+      "steps": 78
+    },
+    {
+      "available": true,
+      "case": "0002",
+      "command": {
+        "args": {
+          "height": 95,
+          "u": 700,
+          "v": 560,
+          "yaw": 0
+        },
+        "skill": "grasp"
+      },
+      "exact_first": true,
+      "is_agent_score": false,
+      "method": "same",
+      "official_predicate": false,
+      "policy": "bare",
+      "previous": {
+        "args": {
+          "height": 95,
+          "u": 700,
+          "v": 560,
+          "yaw": 0
+        },
+        "skill": "grasp"
+      },
+      "receipt": {
+        "actual_mm": [
+          -18,
+          -156,
+          281
+        ],
+        "error_mm": [
+          -12,
+          3,
+          -10
+        ],
+        "estimated_steps": 45,
+        "grip_changed": false,
+        "opening_mm": 79,
+        "orientation_error_mrad": 57,
+        "skill": "grasp",
+        "stage": "transit",
+        "status": "blocked",
+        "steps": 23,
+        "target_mm": [
+          -30,
+          -153,
+          271
+        ]
+      },
+      "seq": 0,
+      "steps": 23
+    }
+  ]
+}

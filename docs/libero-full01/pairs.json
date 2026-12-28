@@ -118,5 +118,41 @@
     "limit": 220,
     "cny": 0.053235439999999995,
     "key": "0009"
+  },
+  {
+    "suite": "libero_goal",
+    "task": 2,
+    "init": 0,
+    "rua": 0,
+    "bare": 0,
+    "a_calls": 42,
+    "b_calls": 5,
+    "limit": 300,
+    "cny": 0.10309539999999999,
+    "key": "0010"
+  },
+  {
+    "suite": "libero_10",
+    "task": 2,
+    "init": 0,
+    "rua": 0,
+    "bare": 0,
+    "a_calls": 66,
+    "b_calls": 9,
+    "limit": 520,
+    "cny": 0.15676344,
+    "key": "0011"
+  },
+  {
+    "suite": "libero_object",
+    "task": 3,
+    "init": 0,
+    "rua": 0,
+    "bare": 0,
+    "a_calls": 12,
+    "b_calls": 6,
+    "limit": 280,
+    "cny": 0.03582736,
+    "key": "0012"
   }
 ]

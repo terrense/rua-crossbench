@@ -1,0 +1,786 @@
+[
+  {
+    "manifest": {
+      "case": {
+        "init_index": 0,
+        "limit": 280,
+        "suite": "libero_object",
+        "task_index": 0
+      },
+      "code": "bc1eb6e749a005e8068639658b85aa0eb0e72ff50e83cc1929967b9af0d33dea",
+      "local_only": true,
+      "model": "qwen35-local",
+      "policy": "rua",
+      "rua": "ca42ca4356a0a4260bcabf80f2dce0bdcf87eb09",
+      "score_eligible": false
+    },
+    "result": {
+      "case": {
+        "init_index": 0,
+        "limit": 280,
+        "suite": "libero_object",
+        "task_index": 0
+      },
+      "code": "bc1eb6e749a005e8068639658b85aa0eb0e72ff50e83cc1929967b9af0d33dea",
+      "initial": "75f51184e6f06a2b5d50c71977effe72b9822a734471edf9b9f22d96cf03cd82",
+      "local_only": true,
+      "model": "qwen35-local",
+      "policy": "rua",
+      "predicate": false,
+      "rua": "ca42ca4356a0a4260bcabf80f2dce0bdcf87eb09",
+      "score_eligible": false,
+      "steps": 255,
+      "stop": "development_limit",
+      "turns": 11
+    },
+    "records": [
+      {
+        "seq": 1,
+        "range": [
+          0,
+          37
+        ],
+        "options": "grasp_4 / grasp_5",
+        "only_one": false,
+        "chosen": "grasp_4",
+        "status": "blocked",
+        "phase": "descend",
+        "opening": 80,
+        "action": {
+          "args": {
+            "height": 72,
+            "u": 602,
+            "v": 535,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 28109
+      },
+      {
+        "seq": 2,
+        "range": [
+          37,
+          71
+        ],
+        "options": "grasp_2 / grasp_3",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "blocked",
+        "phase": "transit",
+        "opening": 80,
+        "action": {
+          "args": {
+            "height": 21,
+            "u": 442,
+            "v": 490,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 34297
+      },
+      {
+        "seq": 3,
+        "range": [
+          71,
+          145
+        ],
+        "options": "grasp_2 / grasp_3",
+        "only_one": true,
+        "chosen": "grasp_3",
+        "status": "reached",
+        "phase": "lift",
+        "opening": 62,
+        "action": {
+          "args": {
+            "height": 40,
+            "u": 464,
+            "v": 655,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 33375
+      },
+      {
+        "seq": 4,
+        "range": [
+          145,
+          164
+        ],
+        "options": "grasp_3 / grasp_4",
+        "only_one": false,
+        "chosen": "grasp_3",
+        "status": "blocked",
+        "phase": "transit",
+        "opening": 78,
+        "action": {
+          "args": {
+            "height": 72,
+            "u": 602,
+            "v": 535,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 31906
+      },
+      {
+        "seq": 5,
+        "range": [
+          164,
+          181
+        ],
+        "options": "grasp_4 / grasp_5",
+        "only_one": false,
+        "chosen": "grasp_4",
+        "status": "blocked",
+        "phase": "transit",
+        "opening": 79,
+        "action": {
+          "args": {
+            "height": 58,
+            "u": 742,
+            "v": 598,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 29780
+      },
+      {
+        "seq": 6,
+        "range": [
+          181,
+          224
+        ],
+        "options": "grasp_5 / grasp_4",
+        "only_one": false,
+        "chosen": "grasp_5",
+        "status": "reached",
+        "phase": "lift",
+        "opening": 53,
+        "action": {
+          "args": {
+            "height": 112,
+            "u": 734,
+            "v": 533,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 33281
+      },
+      {
+        "seq": 7,
+        "range": [
+          224,
+          251
+        ],
+        "options": "grasp_4 / grasp_3",
+        "only_one": false,
+        "chosen": "grasp_4",
+        "status": "blocked",
+        "phase": "descend",
+        "opening": 79,
+        "action": {
+          "args": {
+            "height": 85,
+            "u": 613,
+            "v": 574,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 25094
+      },
+      {
+        "seq": 8,
+        "range": [
+          251,
+          252
+        ],
+        "options": "grasp_4 / grasp_2",
+        "only_one": false,
+        "chosen": "grasp_4",
+        "status": "out_of_bounds",
+        "phase": "guard",
+        "opening": 79,
+        "action": {
+          "args": {
+            "height": 50,
+            "u": 706,
+            "v": 361,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 26109
+      },
+      {
+        "seq": 9,
+        "range": [
+          252,
+          253
+        ],
+        "options": "grasp_2 / grasp_3",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "insufficient_budget",
+        "phase": "guard",
+        "opening": 79,
+        "action": {
+          "args": {
+            "height": 21,
+            "u": 442,
+            "v": 490,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 24312
+      },
+      {
+        "seq": 10,
+        "range": [
+          253,
+          254
+        ],
+        "options": "grasp_2 / release_2",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "insufficient_budget",
+        "phase": "guard",
+        "opening": 79,
+        "action": {
+          "args": {
+            "height": 21,
+            "u": 442,
+            "v": 490,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 24219
+      },
+      {
+        "seq": 11,
+        "range": [
+          254,
+          255
+        ],
+        "options": "grasp_2 / grasp_3",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "insufficient_budget",
+        "phase": "guard",
+        "opening": 79,
+        "action": {
+          "args": {
+            "height": 21,
+            "u": 442,
+            "v": 490,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 37625
+      }
+    ]
+  },
+  {
+    "manifest": {
+      "case": {
+        "init_index": 0,
+        "limit": 280,
+        "suite": "libero_object",
+        "task_index": 0
+      },
+      "code": "bc1eb6e749a005e8068639658b85aa0eb0e72ff50e83cc1929967b9af0d33dea",
+      "local_only": true,
+      "model": "qwen35-local",
+      "policy": "bare",
+      "rua": "6db77306fdafb19981358b7dc4da149c802f8a45",
+      "score_eligible": false
+    },
+    "result": {
+      "case": {
+        "init_index": 0,
+        "limit": 280,
+        "suite": "libero_object",
+        "task_index": 0
+      },
+      "code": "bc1eb6e749a005e8068639658b85aa0eb0e72ff50e83cc1929967b9af0d33dea",
+      "initial": "75f51184e6f06a2b5d50c71977effe72b9822a734471edf9b9f22d96cf03cd82",
+      "local_only": true,
+      "model": "qwen35-local",
+      "policy": "bare",
+      "predicate": false,
+      "rua": "6db77306fdafb19981358b7dc4da149c802f8a45",
+      "score_eligible": false,
+      "steps": 264,
+      "stop": "development_limit",
+      "turns": 16
+    },
+    "records": [
+      {
+        "seq": 1,
+        "range": [
+          0,
+          58
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "reached",
+        "phase": "lift",
+        "opening": 42,
+        "action": {
+          "args": {
+            "height": 21,
+            "u": 442,
+            "v": 490,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 15812
+      },
+      {
+        "seq": 2,
+        "range": [
+          58,
+          137
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "reached",
+        "phase": "lift",
+        "opening": 62,
+        "action": {
+          "args": {
+            "height": 40,
+            "u": 464,
+            "v": 655,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 17016
+      },
+      {
+        "seq": 3,
+        "range": [
+          137,
+          162
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "blocked",
+        "phase": "transit",
+        "opening": 79,
+        "action": {
+          "args": {
+            "height": 46,
+            "u": 459,
+            "v": 498,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 18266
+      },
+      {
+        "seq": 4,
+        "range": [
+          162,
+          180
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "blocked",
+        "phase": "transit",
+        "opening": 79,
+        "action": {
+          "args": {
+            "height": 40,
+            "u": 457,
+            "v": 576,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 22625
+      },
+      {
+        "seq": 5,
+        "range": [
+          180,
+          228
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "reached",
+        "phase": "lift",
+        "opening": 62,
+        "action": {
+          "args": {
+            "height": 40,
+            "u": 457,
+            "v": 576,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 18719
+      },
+      {
+        "seq": 6,
+        "range": [
+          228,
+          254
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_3",
+        "status": "insufficient_budget",
+        "phase": "descend",
+        "opening": 66,
+        "action": {
+          "args": {
+            "height": 22,
+            "u": 481,
+            "v": 545,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 20468
+      },
+      {
+        "seq": 7,
+        "range": [
+          254,
+          255
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "insufficient_budget",
+        "phase": "guard",
+        "opening": 67,
+        "action": {
+          "args": {
+            "height": 21,
+            "u": 408,
+            "v": 398,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 18813
+      },
+      {
+        "seq": 8,
+        "range": [
+          255,
+          256
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "insufficient_budget",
+        "phase": "guard",
+        "opening": 70,
+        "action": {
+          "args": {
+            "height": 21,
+            "u": 408,
+            "v": 398,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 22297
+      },
+      {
+        "seq": 9,
+        "range": [
+          256,
+          257
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "insufficient_budget",
+        "phase": "guard",
+        "opening": 73,
+        "action": {
+          "args": {
+            "height": 21,
+            "u": 412,
+            "v": 394,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 24063
+      },
+      {
+        "seq": 10,
+        "range": [
+          257,
+          258
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "insufficient_budget",
+        "phase": "guard",
+        "opening": 76,
+        "action": {
+          "args": {
+            "height": 21,
+            "u": 412,
+            "v": 394,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 27703
+      },
+      {
+        "seq": 11,
+        "range": [
+          258,
+          259
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "insufficient_budget",
+        "phase": "guard",
+        "opening": 77,
+        "action": {
+          "args": {
+            "height": 33,
+            "u": 410,
+            "v": 520,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 21422
+      },
+      {
+        "seq": 12,
+        "range": [
+          259,
+          260
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "insufficient_budget",
+        "phase": "guard",
+        "opening": 78,
+        "action": {
+          "args": {
+            "height": 21,
+            "u": 412,
+            "v": 390,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 21016
+      },
+      {
+        "seq": 13,
+        "range": [
+          260,
+          261
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "insufficient_budget",
+        "phase": "guard",
+        "opening": 78,
+        "action": {
+          "args": {
+            "height": 21,
+            "u": 414,
+            "v": 392,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 20922
+      },
+      {
+        "seq": 14,
+        "range": [
+          261,
+          262
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "insufficient_budget",
+        "phase": "guard",
+        "opening": 78,
+        "action": {
+          "args": {
+            "height": 21,
+            "u": 414,
+            "v": 392,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 19140
+      },
+      {
+        "seq": 15,
+        "range": [
+          262,
+          263
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "insufficient_budget",
+        "phase": "guard",
+        "opening": 78,
+        "action": {
+          "args": {
+            "height": 33,
+            "u": 405,
+            "v": 519,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 17265
+      },
+      {
+        "seq": 16,
+        "range": [
+          263,
+          264
+        ],
+        "options": "\u2014",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "insufficient_budget",
+        "phase": "guard",
+        "opening": 78,
+        "action": {
+          "args": {
+            "height": 33,
+            "u": 405,
+            "v": 519,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 20766
+      }
+    ]
+  },
+  {
+    "manifest": {
+      "case": {
+        "init_index": 0,
+        "limit": 280,
+        "suite": "libero_object",
+        "task_index": 0
+      },
+      "code": "08bc07fd4e0bf0d84f6e70065ab1d224dec3e6e6de713bbeb55e2fb28877d460",
+      "driver": "6c376e7071c8241410722f580304d615e7f697d6fef8fc2947551efa469f9188",
+      "local_only": true,
+      "model": "qwen35-local",
+      "policy": "rua",
+      "protocol": "development-v2",
+      "rua": "d82b217a1f8b00d54b1e1a26d1bc2304ff8fb016",
+      "score_eligible": false
+    },
+    "result": null,
+    "records": [
+      {
+        "seq": 1,
+        "range": [
+          0,
+          58
+        ],
+        "options": "grasp_2 / grasp_3",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "reached",
+        "phase": "lift",
+        "opening": 42,
+        "action": {
+          "args": {
+            "height": 21,
+            "u": 442,
+            "v": 490,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 35672
+      },
+      {
+        "seq": 2,
+        "range": [
+          58,
+          137
+        ],
+        "options": "grasp_2 / grasp_3",
+        "only_one": false,
+        "chosen": "grasp_2",
+        "status": "reached",
+        "phase": "lift",
+        "opening": 62,
+        "action": {
+          "args": {
+            "height": 40,
+            "u": 464,
+            "v": 655,
+            "yaw": 0
+          },
+          "skill": "grasp"
+        },
+        "inference_ms": 37563
+      },
+      {
+        "seq": 3,
+        "range": [
+          137,
+          145
+        ],
+        "options": "move_x- / move_x+",
+        "only_one": false,
+        "chosen": "move_x-",
+        "status": "reached",
+        "phase": "move",
+        "opening": 62,
+        "action": {
+          "args": {
+            "x": -60,
+            "y": 0,
+            "z": 0
+          },
+          "skill": "move"
+        },
+        "inference_ms": 42296
+      }
+    ]
+  }
+]
