@@ -1,0 +1,58 @@
+{
+  "clean-rua": {
+    "steps": 280,
+    "decisions": 11,
+    "success": false,
+    "grasps": 1,
+    "api_ms": 42904,
+    "api_median_ms": 3687,
+    "blocked": 0,
+    "tokens": 88043,
+    "api_calls": 22,
+    "branches": 33,
+    "recalls": 0,
+    "positives": 0
+  },
+  "clean-bare": {
+    "steps": 280,
+    "decisions": 9,
+    "success": false,
+    "grasps": 1,
+    "api_ms": 13955,
+    "api_median_ms": 1578,
+    "blocked": 0,
+    "tokens": 31761,
+    "api_calls": 9,
+    "branches": 0,
+    "recalls": 0,
+    "positives": 0
+  },
+  "diagnostic-rua": {
+    "steps": 280,
+    "decisions": 6,
+    "success": false,
+    "grasps": 2,
+    "api_ms": 23406,
+    "api_median_ms": 3274.0,
+    "blocked": 30,
+    "tokens": 55910,
+    "api_calls": 14,
+    "branches": 18,
+    "recalls": 0,
+    "positives": 1
+  },
+  "diagnostic-bare": {
+    "steps": 280,
+    "decisions": 9,
+    "success": false,
+    "grasps": 2,
+    "api_ms": 12952,
+    "api_median_ms": 1375,
+    "blocked": 30,
+    "tokens": 31227,
+    "api_calls": 9,
+    "branches": 0,
+    "recalls": 0,
+    "positives": 0
+  }
+}

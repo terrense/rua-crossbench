@@ -1,0 +1,4 @@
+REPLAY OK clean-rua 280 controls 11 decisions success False
+REPLAY OK clean-bare 280 controls 9 decisions success False
+REPLAY OK diagnostic-rua 280 controls 6 decisions success False
+REPLAY OK diagnostic-bare 280 controls 9 decisions success False

@@ -46,6 +46,9 @@ class Arm:
                 s=yield from self.target(s,[*s["pos"][:2],travel])
             s=yield from self.target(s,[x,y,travel])
             if name=="grasp":
+                if s.get('images') and s['images'][1].shape==(768,768,3):
+                    from .rgb import refine
+                    x,y,z=refine(s,(x,y,z))
                 s=yield from self.target(s,[x,y,max(.021,z)])
                 self.grip=1
                 s=yield from self.keep(s,13)

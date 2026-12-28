@@ -121,6 +121,9 @@ class BrokerBackend:
         self.pending = None
 
     def payload(self):
+        if 'hand_pixels' in self.current['data']:
+            from reason import public
+            return public(self.history,self.current,True)
         return dict(view=self.current, history=self.history[-2:],
                     memory=memory(self.history, self.current))
 
@@ -137,7 +140,17 @@ class BrokerBackend:
         payload.pop("receipt", None)
         if _canonical(payload) != _canonical(self.payload()):
             raise ValueError("invalid policy view")
-        self.pending = ask(payload)
+        self.options = None
+        if 'hand_pixels' in self.current['data']:
+            from reason import deliberate
+            def transact(stage,data):
+                send(dict(op=stage,**data))
+                reply=receive()
+                if set(reply)!={"raw"} or type(reply["raw"])!=str:raise ValueError("invalid answer")
+                return reply["raw"]
+            self.pending,self.options=deliberate(payload,self.history,self.current,transact)
+        else:
+            self.pending = ask(payload)
         return _canonical(dict(capability="robot." + self.pending["skill"],
                                arguments=self.pending["args"]))
 
@@ -147,7 +160,9 @@ class BrokerBackend:
         if _canonical(action) != _canonical(self.pending):
             raise ValueError("action mismatch")
         send(dict(op="act", action=action))
-        self.history.append(dict(frame=self.current, action=action))
+        entry=dict(frame=self.current, action=action)
+        if self.options is not None:entry["options"]=self.options
+        self.history.append(entry)
         self.pending = None
         return ExecutionReceipt(episode_id=request.episode_id, command_id=request.command_id,
                                 execution_status=ExecutionStatus.COMPLETED, call_ok=True,

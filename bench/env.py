@@ -28,7 +28,7 @@ def sense(obs):
     # Array copies: do not preserve a reference to the simulator or observation dictionary.
     views=[np.ascontiguousarray(obs[k][::-1,::-1]).copy() for k in
            ("agentview_image","robot0_eye_in_hand_image")]
-    if not all(im.shape==(256,256,3) and im.dtype==np.uint8 for im in views):
+    if not all(im.shape in ((256,256,3),(768,768,3)) and im.dtype==np.uint8 for im in views):
         raise ValueError("unexpected RGB stream")
     pos=np.array(obs["robot0_eef_pos"],float,copy=True).reshape(3)
     quat=np.array(obs["robot0_eef_quat"],float,copy=True).reshape(4)
@@ -41,7 +41,7 @@ def readings(s):
                 quat_xyzw_1e4=np.rint(s["quat"]*10000).astype(int).tolist(),
                 opening_mm=round(s["opening"]*1000))
 
-def start():
+def start(size=256):
     base=configure()
     import torch
     from libero.libero import benchmark
@@ -55,7 +55,7 @@ def start():
                                             type(np.dtype(np.float64)),type(np.dtype(np.float32))]):
         state=suite.get_task_init_states(0)[0]
     env=OffScreenRenderEnv(bddl_file_name=suite.get_task_bddl_file_path(0),
-                           camera_heights=256,camera_widths=256,control_freq=HZ)
+                           camera_heights=size,camera_widths=size,control_freq=HZ)
     try:
         env.seed(0)
         env.reset()
@@ -75,9 +75,9 @@ def step(env,action):
     return sense(obs),success
 
 if __name__=="__main__":
-    env,lang,s=start()
+    env,lang,s=start(768)
     try:
         print(lang,readings(s))
         for i,img in enumerate(s["images"]):
-            Image.fromarray(img).save(Path(os.environ["LIBERO_CONFIG_PATH"]).parent/f"view{i}.png")
+            Image.fromarray(img).save(Path(os.environ["LIBERO_CONFIG_PATH"]).parent/f"rig3-{i}.png")
     finally:env.close()

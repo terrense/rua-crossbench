@@ -73,7 +73,7 @@ class TestPublicExperience(unittest.TestCase):
         package = jail.pack()
         self.assertEqual(package["entry"], "guest")
         public = {x for x in package["code"] if not x.startswith("agent_harness/")}
-        self.assertEqual(public, {"guest.py", "protocol.py"})
+        self.assertEqual(public, {"guest.py", "protocol.py","clone_verifier.py","bank.py","reason.py","recovery.py"})
         self.assertIn("agent_harness/agent/loop.py", package["code"])
         self.assertIn("agent_harness/runtime/ledger.py", package["code"])
         self.assertEqual(package, jail.pack())

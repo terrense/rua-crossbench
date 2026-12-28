@@ -3,6 +3,7 @@ import argparse, json, hashlib
 from pathlib import Path
 import cv2
 import numpy as np
+from film import hold_frames
 from PIL import Image
 
 def require(ok,label):
@@ -36,10 +37,22 @@ def verify(root,video,preview):
         seq=d["seq"]
         first=read()
         compare(first,[case/"input"/f"{seq:02d}-{k}.png" for k in range(2)])
-        count=round(hz*min(6.0,max(2.2,len(d["reason"])/12)))
+        count,detail,review=hold_frames(case,d,hz)
         for _ in range(count-1):last=read()
         if preview and (seq==1 or (seq==5 and name=="clean-rua")):
             cv2.imwrite(str(preview/f"{name}-{seq}.jpg"),last)
+        if detail:
+            first=read()
+            with Image.open(case/"input"/f"{seq:02d}-2.png") as im:
+                from PIL import ImageOps
+                ref=np.asarray(ImageOps.contain(im.convert("RGB"),(1380,560),Image.Resampling.LANCZOS))
+            h,w=ref.shape[:2]
+            x,y=30+(1380-w)//2,88+(560-h)//2
+            require(np.mean(cv2.absdiff(first[y:y+h,x:x+w,::-1],ref))<5.0,"detail crop mismatch")
+            for _ in range(detail-1):read()
+        for k in range(review):
+            table=read()
+            if k==0 and seq==1 and preview:cv2.imwrite(str(preview/f"{name}-review.jpg"),table)
         for index in range(d["start"]+1,d["end"]+1):
             compare(read(),[case/k/f"{index:05d}.jpg" for k in ("frames","wrist")])
     for _ in range(2*hz):last=read()
@@ -56,11 +69,13 @@ if __name__=="__main__":
     p.add_argument("run",type=Path)
     p.add_argument("movies",type=Path)
     p.add_argument("--preview",type=Path)
+    p.add_argument("--continued",type=Path)
     args=p.parse_args()
     if args.preview:args.preview.mkdir(exist_ok=True)
     report={}
     for k in ("clean-rua","clean-bare","diagnostic-rua","diagnostic-bare"):
-        report[k]=verify(args.run,args.movies/(k+".mp4"),args.preview)
+        src=args.continued if k.startswith("diagnostic") and args.continued else args.run
+        report[k]=verify(src,args.movies/(k+".mp4"),args.preview)
         print(k,report[k],flush=True)
     with (args.movies/"video-checks.json").open("x",encoding="utf8") as f:
         json.dump(report,f,ensure_ascii=False,indent=2)

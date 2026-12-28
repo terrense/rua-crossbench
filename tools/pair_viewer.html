@@ -29,6 +29,8 @@ details{margin-top:10px;padding:8px 14px}summary{color:#d1e1ed}pre{white-space:p
 <aside class="box panel"><small>模型返回的公开依据</small><p id="reason"></p><small>选择的技能与参数</small><div id="action"></div>
 <hr><div class="measure"><span>控制步</span><b id="range"></b></div><div class="measure"><span>夹爪开度</span><b id="jaw"></b></div><div class="measure"><span>动作前位置 / mm</span><b id="xyz"></b></div><div class="measure"><span>API 往返</span><b id="api"></b></div><div class="measure"><span>本次调用总用量</span><b id="usage"></b></div>
 <hr><div class="low" id="mem"></div></aside></div>
+<details id="review" class="box" open><summary>RUA 候选比较与恢复记忆 · 预测不代表实际结果</summary><div id="branches" style="padding:8px 0"></div><div id="retrieval"></div></details>
+<details id="detail" class="box" open><summary>模型输入 03 · 局部放大与腕部对应区</summary><img id="zoom" style="display:block;width:min(100%,860px);margin:12px auto" alt="原始拼图"></details>
 <div class="box panel"><div class="row"><b id="outcome"></b><small>以下为事后核对，模型不可见</small></div><div id="fault"></div></div>
 <div class="foot low">青色编号是当前 RGB 轮廓，可能漏检、粘连或变化。橙色选点仅供回放，默认关闭。执行后画面取自本次动作结束时的仿真记录。公开理由来自模型回复，可能误认物体。方向键可切换决策。</div>
 <details class="box"><summary>检查本次完整文本输入、历史和本局记忆</summary><pre id="request"></pre></details>
@@ -62,12 +64,27 @@ function draw(){
  put('action',s+'('+Object.entries(a).map(([k,v])=>k+'='+v).join(', ')+')');put('reason',d.reason);
  put('range',d.start+' → '+d.end);put('jaw',d.before.opening_mm+' → '+d.after.opening_mm+' mm');
  put('xyz',d.before.xyz_mm.join(' , '));put('api',(d.api_ms/1000).toFixed(3)+' s');put('usage',d.usage.total_tokens+' tokens');
- put('mem','最近 '+item.input.history.length+' 次动作与观测'+(item.input.memory?' · RUA 本局记录 '+item.input.memory.experience.length+' 条':' · 无 RUA 记忆'));
+ const mem=item.input.memory, cf=d.deliberation;
+ $('detail').hidden=item.pics.length<5;
+ if(item.pics.length>4)$('zoom').src=item.pics[4];
+ $('review').hidden=!cf;
+ put('mem','最近 '+item.input.history.length+' 次动作与观测'+(mem?' · RUA '+(cf?'已验证 '+mem.bank_size+' 条，命中 '+cf.recalled+' 条':'本局记录 '+mem.experience.length+' 条'):' · 无 RUA 记忆'));
+ if(cf){
+   const area=$('branches');area.replaceChildren();
+   cf.branches.forEach((b,i)=>{
+     const line=document.createElement('div');
+     line.style.cssText='border-bottom:1px solid #304354;padding:10px;';
+     if(i===cf.selected)line.style.color='var(--p)';
+     line.textContent=(i===cf.selected?'✓ 已选 ':'　备选 ')+(i+1)+' · '+b.action.skill+' '+JSON.stringify(b.action.args)+'　预评分 '+b.score+'　'+b.outcome;
+     area.append(line);
+   });
+   put('retrieval','决策前已验证 '+mem.bank_size+' 条，检索返回 '+cf.recalled+' 条。实际效果仅在执行后核验。');
+ }
  put('outcome','LIBERO '+(t.success?'通过':(t.stop==='steps'?'步数用尽，未通过':'决策用尽，未通过'))+'　·　'+t.steps+' 步');
  put('fault',ep.note+' '+(item.blocked?'本次动作有 '+item.blocked+' 个闭合指令被屏蔽。':'本次动作没有指令被屏蔽。'));
- put('request',JSON.stringify(item.input,null,2));put('response',JSON.stringify(d,null,2))}
+ put('request',JSON.stringify(item.selection||item.input,null,2));put('response',JSON.stringify(d,null,2))}
 $('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);
 $('before').onclick=()=>{after=false;draw()};$('after').onclick=()=>{after=true;draw()};$('mark').onchange=draw;
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)});
-put('prompt',JSON.stringify(data.settings,null,2)+'\n\n'+data.system);choose(0);
+put('prompt',JSON.stringify(data.settings,null,2)+'\n\n'+data.system);choose(eps[2].items[0].d.deliberation?2:0);
 </script></html>

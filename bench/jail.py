@@ -111,7 +111,7 @@ def main():
     out["no_process_exec"]=denied(lambda:os.execv("/usr/bin/python3.12",["python","-I","-c","pass"]))
     out["uid"]=os.getuid()==os.getgid()==65534
     out["only_public"]=not any(n in sys.modules for n in ("mujoco","benchmark","bench","isaacsim"))
-    out["clean_root"]={p.name for p in Path("/app").iterdir()}=={"agent_harness","guest.py","protocol.py","probe.py"}
+    out["clean_root"]={p.name for p in Path("/app").iterdir()}=={"agent_harness","guest.py","protocol.py","probe.py","clone_verifier.py","bank.py","reason.py","recovery.py"}
     Path("/tmp/prior").write_text("disposable")
     con=sqlite3.connect("probe.sqlite",check_same_thread=False)
     t=threading.Thread(target=lambda:out.update(thread=con.execute("select 1").fetchone()==(1,)))
@@ -138,10 +138,14 @@ def pack():
         if hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()!=h:
             raise ValueError("RUA drift")
         if name.endswith(".py"):code[name]=b.decode("utf8")
-    for name in ("guest.py","protocol.py"):
+    for name in ("guest.py","protocol.py","reason.py","recovery.py","bank.py","clone_verifier.py"):
         path=BASE/name
         if path.is_symlink() or path.resolve().parent!=BASE:
             raise ValueError("unexpected source")
+        if name=="clone_verifier.py":
+            src=path.read_bytes().replace(b"\r\n",b"\n")
+            if hashlib.sha1(b"blob "+str(len(src)).encode()+b"\0"+src).hexdigest()!="21c0033f6f93700d640f90c5097642d07e284082":
+                raise ValueError("upstream clone verifier changed")
         code[name]=path.read_text(encoding="utf8")
     return dict(code=code,entry="guest")
 

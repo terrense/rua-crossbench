@@ -1,0 +1,38 @@
+{
+  "clean-rua": {
+    "frames": 2770,
+    "fps": 20,
+    "seconds": 138.5,
+    "checked_control_frames": 280,
+    "checked_input_pairs": 11,
+    "max_camera_mae": 1.9367,
+    "sha256": "538c71578740e60cbee3bd83603f45f45b8009658ae4ea33a40a5126203f2240"
+  },
+  "clean-bare": {
+    "frames": 1364,
+    "fps": 20,
+    "seconds": 68.2,
+    "checked_control_frames": 280,
+    "checked_input_pairs": 9,
+    "max_camera_mae": 1.9318,
+    "sha256": "6cbb530f46d88d5ab249788bf47afec8793a3ac99bc01bb6372df7a51a938d70"
+  },
+  "diagnostic-rua": {
+    "frames": 1708,
+    "fps": 20,
+    "seconds": 85.4,
+    "checked_control_frames": 280,
+    "checked_input_pairs": 6,
+    "max_camera_mae": 1.8875,
+    "sha256": "2220aed64b484388018887182b6e70e46af1e9803c466f3fc1434d4058180951"
+  },
+  "diagnostic-bare": {
+    "frames": 1382,
+    "fps": 20,
+    "seconds": 69.1,
+    "checked_control_frames": 280,
+    "checked_input_pairs": 9,
+    "max_camera_mae": 1.869,
+    "sha256": "fbdc73eaf2f50ccd52dc8f76f580a8a59f4a83aa95e71fc0c52a1fe894e4eef0"
+  }
+}

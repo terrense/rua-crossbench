@@ -1,0 +1,11 @@
+{
+  "scope": "Offline lookup only. No guest, provider, simulator, new episode or task score.",
+  "archived_entries": 1,
+  "matches": {
+    "cold": 0,
+    "original_after_learning": 1,
+    "shift_8mm": 1,
+    "shift_120mm": 0,
+    "opposite_symptom": 0
+  }
+}
