@@ -1,0 +1,42 @@
+{
+  "clean-rua": {
+    "steps": 280,
+    "decisions": 9,
+    "success": false,
+    "grasps": 3,
+    "api_ms": 12376,
+    "api_median_ms": 1329,
+    "blocked": 0,
+    "tokens": 25466
+  },
+  "clean-bare": {
+    "steps": 280,
+    "decisions": 8,
+    "success": false,
+    "grasps": 4,
+    "api_ms": 11624,
+    "api_median_ms": 1375.0,
+    "blocked": 0,
+    "tokens": 20019
+  },
+  "diagnostic-rua": {
+    "steps": 280,
+    "decisions": 8,
+    "success": false,
+    "grasps": 4,
+    "api_ms": 11345,
+    "api_median_ms": 1399.0,
+    "blocked": 31,
+    "tokens": 22309
+  },
+  "diagnostic-bare": {
+    "steps": 280,
+    "decisions": 8,
+    "success": false,
+    "grasps": 5,
+    "api_ms": 9780,
+    "api_median_ms": 1195.0,
+    "blocked": 31,
+    "tokens": 20170
+  }
+}

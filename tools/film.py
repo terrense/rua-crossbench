@@ -14,6 +14,7 @@ SIZE, TOP = 560, 88
 LEFT, RIGHT = 148, 732
 BG, PANEL = "#0d1520", "#172332"
 INK, MUTED, TEAL, GOLD = "#f3f7fa", "#afc2d4", "#59e0c4", "#ffc776"
+ORANGE = "#ff9c3a"
 POLICIES = {
     "rua": ("DeepSeek + RUA", TEAL),
     "bare": ("DeepSeek 直连", GOLD),
@@ -48,7 +49,7 @@ def label(draw, x, y, text, width, size=21, color=INK, bold=False, right=False):
 
 def reason_lines(draw, reason):
     text = " ".join((reason or "").split()) or "无文字说明"
-    x, width = LEFT + 80, RIGHT + SIZE - LEFT - 80
+    x, width = 194, W - 224
     for size in (22, 20, 18, 16):
         face = font(size)
         if face.getlength(text) <= width:
@@ -71,6 +72,19 @@ def reason_lines(draw, reason):
     label(draw, x, 760, text[:n], width, size)
     if text[n:]:
         label(draw, x, 787, text[n:], width, size)
+
+
+def mark_selection(image, action):
+    """Overlay normalized image coordinates on a resized *copy*, never on the input file."""
+    args = action["args"]
+    x = round(args["u"] * (image.width - 1) / 999)
+    y = round(args["v"] * (image.height - 1) / 999)
+    draw = ImageDraw.Draw(image)
+    # Leave the target center visible. Pillow clips strokes at image boundaries.
+    for radius, color, width in ((16, "#2d1608", 5), (15, ORANGE, 3)):
+        draw.ellipse((x - radius, y - radius, x + radius, y + radius), outline=color, width=width)
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            draw.line((x + dx * 10, y + dy * 10, x + dx * 23, y + dy * 23), color, width)
 
 
 def shell(info):
@@ -100,30 +114,36 @@ def panel(base, info, item, count, mode):
         timing = "选点用时" if info["policy"] == "operator" else "推理耗时"
         status, tint = f"插入说明帧 · 定格时长不代表{timing}", GOLD
     elif mode == "finish":
-        status = "结束定格 · " + ("任务成功" if info["success"] else "未完成任务")
-        tint = TEAL if info["success"] else GOLD
+        if info["success"]:
+            status, tint = "结束定格 · 任务成功", TEAL
+        else:
+            stop = {"steps": "仿真步数用尽", "calls": "决策次数用尽"}.get(info.get("stop"), "回合结束")
+            status, tint = f"结束定格 · 任务失败 · {stop}", "#ffab93"
     else:
         status, tint = "仿真回放 · 原速 1×", TEAL
     label(draw, LEFT + SIZE, 68, status, 345, 18, tint, True, right=True)
     if item is None:
         label(draw, LEFT, 701, "本次无决策记录", 850)
         return canvas
-    label(draw, LEFT, 676, f"决策  {item['seq']+1:02d} / {count:02d}", 170, 20, color, True)
+    label(draw, 30, 676, f"决策  {item['seq']+1:02d} / {count:02d}", 150, 20, color, True)
     final = mode == "finish"
     pose = item["after" if final else "before"]
     xyz = ", ".join(str(v) for v in pose["xyz_mm"])
     note = "结束读数" if final else "本轮输入"
-    readings = f"{note}     XYZ  ({xyz}) mm      夹爪开度  {pose['opening_mm']} mm"
-    label(draw, LEFT + 190, 676, readings, 615, 19, MUTED)
+    label(draw, 194, 676, f"{note}   XYZ ({xyz}) mm", 404, 19, MUTED)
+    before, after = item["before"]["opening_mm"], item["after"]["opening_mm"]
+    label(draw, 625, 676, f"回放统计   夹爪开度（执行前 → 后）  {before} → {after} mm",
+          438, 19, INK)
     elapsed = "人工选点用时" if info["policy"] == "operator" else "本轮实测决策耗时"
-    label(draw, RIGHT + SIZE, 676, f"{elapsed}   {item['elapsed_ms']:,.1f} ms",
+    label(draw, W - 30, 676, f"{elapsed}   {item['elapsed_ms']:,.1f} ms",
           325, 19, INK, right=True)
-    draw.line((LEFT, 697, RIGHT + SIZE, 697), "#314253")
+    draw.line((30, 697, W - 30, 697), "#314253")
     action = item["action"]
     args = ", ".join(f"{k}={json.dumps(v, ensure_ascii=False)}" for k, v in action["args"].items())
-    label(draw, LEFT, 720, "动作", 70, 20, color, True)
-    label(draw, LEFT + 80, 720, f"{action['skill']}({args})", 1064, 22, INK, True)
-    label(draw, LEFT, 760, "依据", 70, 20, color, True)
+    manual = info["policy"] == "operator"
+    label(draw, 30, 720, "控制动作", 142, 20, color, True)
+    label(draw, 194, 720, f"{action['skill']}({args})", 780, 22, INK, True)
+    label(draw, 30, 760, "人工说明" if manual else "模型公开理由", 142, 20, color, True)
     reason_lines(draw, item.get("reason"))
     return canvas
 
@@ -159,7 +179,7 @@ def render(folder, target):
     hz, steps = info["hz"], info["steps"]
     base = shell(info)
 
-    def frame(canvas, index, decision=None):
+    def frame(canvas, index, decision=None, selection=None):
         draw = ImageDraw.Draw(canvas)
         timer = f"仿真  {index / hz:.2f} s      步  {index:03d} / {steps:03d}"
         label(draw, RIGHT + SIZE, 68, timer, 340, 18, right=True)
@@ -180,6 +200,11 @@ def render(folder, target):
             label(draw, x + 14, 68, name, 195, 18, tint, True)
             with Image.open(path) as img:
                 scaled = ImageOps.contain(img.convert("RGB"), (SIZE, SIZE), Image.Resampling.LANCZOS)
+                if slot == 0 and selection is not None:
+                    mark_selection(scaled, selection)
+                    kind = "抓取" if selection["skill"] == "grasp" else "释放"
+                    label(draw, W - 30, 720, f"橙色准星 · {kind}选点 · 仅回放标记（0–999）",
+                          410, 19, ORANGE, True, right=True)
                 canvas.paste(scaled, (x + (SIZE - scaled.width) // 2, TOP + (SIZE - scaled.height) // 2))
         draw.rectangle((LEFT, 650, RIGHT + SIZE, 653), "#26394c")
         if steps and index:
@@ -200,10 +225,17 @@ def render(folder, target):
             for item in actions:
                 # Hold only the shared boundary. Never repeat a movement tick.
                 intro = panel(base, info, item, len(actions), "explain")
-                still = frame(intro, item["start"], item["seq"])
-                seconds = min(5.0, max(1.8, len(item.get("reason") or "") / 12))
+                still = frame(intro.copy(), item["start"], item["seq"])
+                seconds = min(6.0, max(2.2, len(item.get("reason") or "") / 12))
                 duration = round(hz * seconds)
-                for _ in range(duration):
+                raw = 0
+                if item["action"]["skill"] in ("grasp", "release"):
+                    # Let viewers inspect the original input before the replay marker appears.
+                    raw = round(hz * 0.6)
+                    for _ in range(raw):
+                        stream.write(still)
+                    still = frame(intro, item["start"], item["seq"], item["action"])
+                for _ in range(duration - raw):
                     stream.write(still)
                 stills += duration
                 moving = panel(base, info, item, len(actions), "move")

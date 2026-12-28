@@ -1,23 +1,30 @@
 # RUA CrossBench
 
-**LIBERO-Object　/　视觉抓取与故障恢复**　 · 　Panda　 · 　MuJoCo　 · 　单任务开发试跑
+**LIBERO-Object　/　字母汤罐入筐**　 · 　Panda　 · 　MuJoCo　 · 　DeepSeek V4.1 Flash
 
-> **模型成绩暂缺。** DeepSeek 首次视觉请求返回 HTTP 402，模型未给出动作，直连组尚未启动。以下视频均为 Codex 作为调试操作者逐步选点，经过真实仿真和官方成功判定。不能把它们计入模型成绩或排行榜。
+**同一初态的四次真实调用实验，全部用尽 280 个控制步，官方判分均未通过。** 两个干扰回合都出现了自主重试，两个系统都继续抓错了物体。没有使用人工动作、目标位置标签或隐藏故障标志。这里只报告单个开发初态的观察，未参加榜单。
 
-[正常抓取视频](docs/media/clean.mp4)　·　[重抓视频](docs/media/recovery.mp4)　·　[误抓视频](docs/media/misidentification.mp4)　·　[实验日志](docs/log.md)　·　[隔离边界](docs/isolation.md)　·　[评测口径](docs/protocol-sources.md)
+| 真实模型视频 | 正常工况 | 首次抓取屏蔽闭合 |
+|---|---|---|
+| RUA + Flash | [9 次决策 · 41.75 s](docs/flash01/clean-rua.mp4) | [8 次决策 · 38.80 s](docs/flash01/diagnostic-rua.mp4) |
+| Flash 直连 | [8 次决策 · 40.10 s](docs/flash01/clean-bare.mp4) | [8 次决策 · 41.15 s](docs/flash01/diagnostic-bare.mp4) |
 
-| 第 78 步 · 夹爪停在 80 mm，罐子仍在原地 | 第 203 步 · 重抓后蓝罐入筐 |
-|---|---|
-| [![抓空后的观测](docs/media/retry.jpg)](docs/media/recovery.mp4) | [![入筐时的主相机和腕相机](docs/media/delivered.jpg)](docs/media/recovery.mp4) |
+[实验记录与结论](docs/flash01/README.md)　·　[33 次决策和输入图](docs/flash01/decisions.md)　·　[隔离边界](docs/isolation.md)　·　[评测口径](docs/protocol-sources.md)　·　[早期人工调试](docs/log.md)
+
+[![第 64 步，RUA 的首次抓空后重试，橙色选点仅在回放时显示](docs/flash01/retry.jpg)](docs/flash01/diagnostic-rua.mp4)
+
+*干扰组第 2 次决策。图中前后开度和橙色准星是录像叠加信息。[原始主视图](docs/flash01/evidence/diagnostic-rua/input/01-0.png) · [原始腕部图](docs/flash01/evidence/diagnostic-rua/input/01-1.png)*
+
+下载仓库后用浏览器打开 [docs/flash01/steps.html](docs/flash01/steps.html) 逐步检查。GitHub 在线浏览可直接使用 [Markdown 记录](docs/flash01/decisions.md)。视频定格展示模型当轮所见、公开理由和实测耗时，动作画面按 20 Hz 原速播放。
 
 ## 测什么
 
 同一条公开指令 `pick up the alphabet soup and place it in the basket`。固定 [LIBERO 上游版本](https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01)，`libero_object` 的任务 0、初态 0、环境种子 0。正常回合与指定干扰回合分开报告。该初态已用于调试，不能作为未见样本。
 
-| 计划比较的系统 | 决策输入 | 常规工况 | 禁止首次闭合 |
+| 评测系统 | 决策输入 | 常规工况 | 禁止首次闭合 |
 |---|---|---|---|
-| RUA + DeepSeek Flash | 双路 RGB、夹爪与末端读数、最近两步、完整本局动作前后测量与最近变化 | 请求被拒，未计分 | 未运行 |
-| DeepSeek Flash 直连 | 同样的传感器与最近两步，无 RUA 记忆 | 未运行 | 未运行 |
+| RUA + DeepSeek Flash | 双路 RGB、夹爪与末端读数、最近两步、完整本局动作前后测量与最近变化 | 未通过 | 未通过 |
+| DeepSeek Flash 直连 | 同样的传感器与最近两步，无 RUA 记忆 | 未通过 | 未通过 |
 
 两组共享模型参数、系统说明、图像、无类别候选点、技能和预算。固定相机由公开的安装参数标定。模型可忽略视觉候选点，自行选像素和高度。两组都有同一个几何控制器，属于带工具的系统比较。直连组也能使用工具，不能把分差单独归因于 RUA 记忆。这里没有纯端到端 VLA 的成绩。
 
@@ -72,10 +79,15 @@ $env:CROSSBENCH_RUN_WSL = '1'
 
 校验依赖相同的渲染后端、数值和软件版本，跨设备可能有像素或动力学差异。离线重放不构成独立新样本。
 
-### 有额度时执行一轮配对
+### 再现本轮或新建一轮配对
 
 ```powershell
-# 一次只跑此任务、此初态。交互时输入密钥，不回显。已有目录会拒绝覆盖。
+# 无 API 的本轮审计、四组物理复现和单文件复盘页
+& $Python -B tools/audit_requests.py docs/flash01/evidence
+& $Python -B -m bench.replay docs/flash01/evidence/clean-rua docs/flash01/evidence/clean-bare docs/flash01/evidence/diagnostic-rua docs/flash01/evidence/diagnostic-bare
+& $Python -B tools/step_report.py docs/flash01 --portable runs/viewer.html
+
+# 以下会产生新的 API 费用。一次只跑此任务、此初态。交互时输入密钥，不回显。已有目录会拒绝覆盖。
 & $Python -B -m bench.run runs/pair01 --condition both
 
 # 仅在四个回合都完整结束后执行

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data:; script-src 'unsafe-inline'; base-uri 'none'">
+<title>RUA CrossBench / LIBERO · 逐步复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e9f2f9;background:#0a111b;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;--p:#63e3ca;--o:#ffb653;--l:#253949;--m:#a5b8c9}
+main{max-width:1400px;margin:0 auto;padding:24px 4vw 50px}h1{font-size:clamp(24px,3vw,34px);margin:4px 0;letter-spacing:.5px}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{margin-bottom:15px}small,summary,.low{font-size:13px;color:var(--m)}.brand{font:600 13px/1.4 Consolas,monospace;letter-spacing:1.6px;color:var(--p)}
+.box,button{background:#111e2c;border:1px solid var(--l);border-radius:10px;color:inherit}button,summary{cursor:pointer}button{font:inherit;text-align:left;padding:8px 14px}button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled),button:focus-visible{border-color:#d2dfec}
+button.on{background:#143536;border-color:var(--p);color:var(--p)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}nav button{font-weight:620}nav small{font-weight:400;display:block}#timeline{display:flex;gap:6px;margin:18px 0;flex-wrap:wrap}#timeline button{min-width:70px;flex:1;padding:6px;font-size:13px;text-align:center}#timeline b{display:block;font:15px/1.4 Consolas,monospace}
+.stage{display:grid;grid-template-columns:1fr 1fr minmax(310px,.95fr);gap:12px;margin:10px 0}figure{margin:0;overflow:hidden;position:relative}figure img{width:100%;display:block;aspect-ratio:1}figcaption{display:flex;justify-content:space-between;padding:9px 12px;font-size:13px}.frame{position:relative}#point{position:absolute;transform:translate(-50%,-50%);width:7%;aspect-ratio:1;border:2px solid var(--o);box-shadow:0 0 0 1px #412200,inset 0 0 0 1px #412200;border-radius:100%;pointer-events:none}
+#point:before,#point:after{content:"";background:var(--o);position:absolute;top:50%;height:2px;width:150%;left:-25%;filter:drop-shadow(0 0 1px black)}#point:after{transform:rotate(90deg)}.panel{padding:16px 18px}#reason{margin:3px 0 15px;font-size:16px;line-height:1.65}
+#action{font:600 16px/1.6 Consolas,monospace;color:var(--p);margin:4px 0 14px;overflow-wrap:anywhere}hr{border:none;border-top:1px solid var(--l);margin:12px 0}.measure{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:1.9}.measure span{color:var(--m)}.measure b{font-family:Consolas,monospace;font-weight:500}.accent{color:var(--o)}.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.controls button{font-size:14px;padding:6px 12px}.controls label{color:var(--o);font-size:13px}input{accent-color:var(--o);vertical-align:middle}
+details{margin-top:10px;padding:8px 14px}summary{color:#d1e1ed}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:400px;overflow:auto;font:13px/1.6 Consolas,monospace}
+#outcome{color:#ffbd9f}.foot{margin-top:14px;border-left:3px solid #3b647d;padding-left:12px}
+@media(max-width:980px){main{padding:18px}.stage{grid-template-columns:1fr 1fr}.panel{grid-column:1/-1}nav{grid-template-columns:1fr 1fr}}@media(max-width:580px){main{padding:12px}nav button{font-size:13px;padding:6px 7px}figcaption{font-size:12px;padding:6px}figcaption small{display:none}#timeline{gap:3px}#timeline button{font-size:12px;min-width:45px}.stage{gap:5px}}
+</style>
+<main>
+<header><div><div class="brand">RUA CROSSBENCH &nbsp; / &nbsp; LIBERO-OBJECT &nbsp; 00</div>
+<h1>字母汤罐入筐 · 决策复盘</h1><span class="low">pick up the alphabet soup and place it in the basket</span></div>
+<div style="text-align:right"><b>DeepSeek V4.1 Flash</b><br><small>初态 00　·　20 Hz　·　每回合 280 步上限</small></div></header>
+<nav id="episodes"></nav><div id="timeline"></div>
+<div class="row"><div class="controls"><button id="before" class="on">模型实际输入</button><button id="after">执行后画面</button>
+<label><input type="checkbox" id="mark">叠加模型选点</label></div>
+<div class="controls"><button id="prev">← 上一步</button><span id="counter"></span><button id="next">下一步 →</button></div></div>
+<div class="stage">
+<figure class="box"><figcaption>主相机 <small id="leftmode"></small></figcaption><div class="frame"><img id="main" alt="主相机"><i id="point" hidden></i></div></figure>
+<figure class="box"><figcaption>腕部相机 <small id="rightmode"></small></figcaption><div class="frame"><img id="wrist" alt="腕部相机"></div></figure>
+<aside class="box panel"><small>模型返回的公开依据</small><p id="reason"></p><small>选择的技能与参数</small><div id="action"></div>
+<hr><div class="measure"><span>控制步</span><b id="range"></b></div><div class="measure"><span>夹爪开度</span><b id="jaw"></b></div><div class="measure"><span>动作前位置 / mm</span><b id="xyz"></b></div><div class="measure"><span>API 往返</span><b id="api"></b></div><div class="measure"><span>本次调用总用量</span><b id="usage"></b></div>
+<hr><div class="low" id="mem"></div></aside></div>
+<div class="box panel"><div class="row"><b id="outcome"></b><small>以下为事后核对，模型不可见</small></div><div id="fault"></div></div>
+<div class="foot low">青色编号是当前 RGB 轮廓，可能漏检、粘连或变化。橙色选点仅供回放，默认关闭。执行后画面取自本次动作结束时的仿真记录。公开理由来自模型回复，可能误认物体。方向键可切换决策。</div>
+<details class="box"><summary>检查本次完整文本输入、历史和本局记忆</summary><pre id="request"></pre></details>
+<details class="box"><summary>检查原始回复、前后读数与请求摘要</summary><pre id="response"></pre></details>
+<details class="box"><summary>两组共用的系统说明和模型设置</summary><pre id="prompt"></pre></details>
+</main>
+<script id="data" type="application/json">__PAIR_DATA__</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
+const put=(id,s)=>{$(id).textContent=s}, show=(id,yes)=>$(id).classList.toggle('on',yes);
+const fmt=n=>String(n).padStart(2,'0'), labels={move:'移动',open:'张开',close:'闭合',wait:'等待',grasp:'抓取',release:'释放'};
+let active=0,index=0,after=false;
+function btn(host,a,b,fn){const el=document.createElement('button'),tag=document.createElement(host==='episodes'?'small':'b');
+  el.append(document.createTextNode(a));tag.textContent=b;el.append(tag);el.onclick=fn;$(host).append(el);return el}
+const eps=data.episodes;
+eps.forEach((ep,i)=>btn('episodes',ep.title,ep.items.length+' 次决策 · '+(ep.result.success?'通过':'未通过'),()=>choose(i)));
+function choose(n){active=n;index=0;after=false;$('timeline').replaceChildren();
+ Array.from($('episodes').children).forEach((el,i)=>el.classList.toggle('on',i===n));
+ eps[n].items.forEach(({d},i)=>btn('timeline',labels[d.action.skill],fmt(i+1),()=>go(i)));draw()}
+function go(n){if(n<0||n>=eps[active].items.length)return;index=n;after=false;draw()}
+function draw(){
+ const ep=eps[active],item=ep.items[index],d=item.d,a=d.action.args,s=d.action.skill,t=ep.result;
+ Array.from($('timeline').children).forEach((el,i)=>el.classList.toggle('on',i===index));
+ ['main','wrist'].forEach((id,i)=>$(id).src=item.pics[(after?2:0)+i]);
+ const hasPoint='u' in a && !after;
+ $('point').hidden=!hasPoint||!$('mark').checked;$('mark').disabled=!hasPoint;
+ if(hasPoint){$('point').style.left=a.u/999*100+'%';$('point').style.top=a.v/999*100+'%'}
+ $('next').disabled=index===ep.items.length-1;$('prev').disabled=index===0;show('before',!after);show('after',after);
+ put('counter',fmt(index+1)+' / '+fmt(ep.items.length));
+ for(let id of ['leftmode','rightmode'])put(id,after?'第 '+d.end+' 步 · 执行后':'第 '+d.start+' 步 · 输入');
+ put('action',s+'('+Object.entries(a).map(([k,v])=>k+'='+v).join(', ')+')');put('reason',d.reason);
+ put('range',d.start+' → '+d.end);put('jaw',d.before.opening_mm+' → '+d.after.opening_mm+' mm');
+ put('xyz',d.before.xyz_mm.join(' , '));put('api',(d.api_ms/1000).toFixed(3)+' s');put('usage',d.usage.total_tokens+' tokens');
+ put('mem','最近 '+item.input.history.length+' 次动作与观测'+(item.input.memory?' · RUA 本局记录 '+item.input.memory.experience.length+' 条':' · 无 RUA 记忆'));
+ put('outcome','LIBERO '+(t.success?'通过':(t.stop==='steps'?'步数用尽，未通过':'决策用尽，未通过'))+'　·　'+t.steps+' 步');
+ put('fault',ep.note+' '+(item.blocked?'本次动作有 '+item.blocked+' 个闭合指令被屏蔽。':'本次动作没有指令被屏蔽。'));
+ put('request',JSON.stringify(item.input,null,2));put('response',JSON.stringify(d,null,2))}
+$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);
+$('before').onclick=()=>{after=false;draw()};$('after').onclick=()=>{after=true;draw()};$('mark').onchange=draw;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)});
+put('prompt',JSON.stringify(data.settings,null,2)+'\n\n'+data.system);choose(0);
+</script></html>

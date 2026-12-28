@@ -1,0 +1,23 @@
+test_action_integrity (test_broker.TestBroker.test_action_integrity) ... ok
+test_copy_no_aliases (test_broker.TestBroker.test_copy_no_aliases) ... ok
+test_exact_two_images (test_broker.TestBroker.test_exact_two_images) ... ok
+test_eyes_required (test_broker.TestBroker.test_eyes_required) ... ok
+test_illegal_action (test_broker.TestBroker.test_illegal_action) ... ok
+test_opaque_hidden_state (test_broker.TestBroker.test_opaque_hidden_state) ... ok
+test_pixels_affect_request (test_broker.TestBroker.test_pixels_affect_request) ... ok
+test_reject_guest_fields (test_broker.TestBroker.test_reject_guest_fields) ... ok
+test_full_history_two_deltas (test_guest.TestPublicExperience.test_full_history_two_deltas) ... ok
+test_incomplete_measurement_is_unknown (test_guest.TestPublicExperience.test_incomplete_measurement_is_unknown) ... ok
+test_invalid_wire_values (test_guest.TestPublicExperience.test_invalid_wire_values) ... ok
+test_package_allowlist (test_guest.TestPublicExperience.test_package_allowlist) ... ok
+test_refuse_non_public_envelopes_before_write (test_guest.TestPublicExperience.test_refuse_non_public_envelopes_before_write) ... ok
+test_wrong_order (test_guest.TestPublicExperience.test_wrong_order) ... ok
+test_bare_and_rua_broker_equivalence (test_guest.TestRealGuests.test_bare_and_rua_broker_equivalence) ... ok
+test_end_before_first_frame (test_guest.TestRealGuests.test_end_before_first_frame) ... ok
+test_end_during_model_wait (test_guest.TestRealGuests.test_end_during_model_wait) ... ok
+test_isolation_and_clean_reset (test_guest.TestRealGuests.test_isolation_and_clean_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 10.704s
+
+OK
