@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汤罐入筐 · LIBERO 单场景复盘</title>
+<style>
+*{box-sizing:border-box}body{background:#101922;color:#e6eff7;font:15px/1.6 "Microsoft YaHei UI",sans-serif;margin:auto;padding:26px 3vw;max-width:1760px}h1,h2,p{margin:5px 0}h1{font-size:clamp(25px,3vw,38px)}.k,small{color:#aabad0}.k{font:600 13px monospace;letter-spacing:2px}
+nav,header,.side{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}nav{justify-content:start;margin:22px 0}button,a{color:#88ccff}button{cursor:pointer;background:#192938;border:1px solid #394f62;padding:9px 14px;font:inherit;border-radius:8px}button.active,button:hover{background:#d7edf8;color:#162631}
+main{display:grid;gap:18px;grid-template-columns:1fr 1fr}article{background:#192735;border-radius:12px;padding:15px;min-width:0}h2{color:#8bd0fc}article+article h2{color:#65dcb9}video{width:100%;background:#000;display:block;margin:10px 0;border-radius:7px}strong{color:#ffce85}.score{margin:12px 0;font-size:14px;color:#bfd1df}.events{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.events button{font-size:13px;padding:4px 7px}.events button.hit{border:2px solid #ffbd65}.detail{border-top:1px solid #3d5062;padding:10px 0;min-height:190px;font-size:14px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grid img{width:100%;border-radius:5px}.grid a:last-child{grid-column:1/3}summary{cursor:pointer;color:#90cffe}pre{white-space:pre-wrap;word-break:break-word;background:#13202b;padding:10px;max-height:310px;overflow:auto}footer{margin:20px auto;color:#adbfcd}a:focus,button:focus{outline:2px solid #ffc577}
+@media(max-width:900px){main{grid-template-columns:1fr}body{padding:16px 2vw}}
+</style>
+<header><div><div class="k">LIBERO · OBJECT / 00 &nbsp; · &nbsp; INITIAL 08</div><h1>汤罐入筐 <small>同初态对照</small></h1></div><a href="verified.json">校验记录与模型输入</a></header>
+<p>Qwen3.5 0.8B　·　CPU 推理　·　20 Hz　·　同一台 Panda　·　官方终局判定　·　每局至多 8 次决策</p>
+<nav><button id="clean">正常工况</button><button id="miss">首次闭爪受扰</button><button id="play">同时从头播放</button><button id="pause">全部暂停</button><span id="info"></span></nav>
+<main></main>
+<footer>两路视频完整保留初态和每个控制步。动作前后有阅读定格，模型推理期间仿真暂停。播放时间不代表真实墙钟耗时。两组决策时刻可能不同。<br>
+输入图只含公开传感器与视觉标记。故障提示和官方判分由录像器在事后添加。区域编号随画面重排，视觉相似度不证明物体身份。<br>
+本页只记录一个开发初态，不支持排行榜结论。原始模型回复为结构化选择，未生成内部思维过程。</footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const records=JSON.parse(document.querySelector('#data').textContent).results;
+const $=x=>document.querySelector(x), all=x=>Array.from(document.querySelectorAll(x));
+const status={blocked:'受阻',reached:'动作到位',empty_closure:'空闭',close_unconfirmed:'未确认闭合',insufficient_budget:'余量不足',out_of_bounds:'越界',timeout:'超时',interrupted_by_predicate:'触发官方判定'};
+function span(node,label,content){let p=document.createElement('p');let s=document.createElement('small');s.textContent=label+'　';p.append(s,document.createTextNode(String(content)));node.append(p)}
+function load(mode){
+ all('video').forEach(v=>v.pause());$('main').replaceChildren();
+ for(const m of ['miss','clean'])$('#'+m).classList.toggle('active',m===mode);
+ $('#info').textContent=mode==='miss'?'橙色边框标出实际注入。只有首次闭爪受到干扰。':'蓝色和绿色标记两组策略。点击决策编号查看输入。';
+ for(const policy of ['bare','rua']){
+ const r=records[mode+'-'+policy], a=document.createElement('article');$('main').append(a);
+ a.innerHTML='<div class="side"><h2></h2><strong></strong></div><video controls playsinline preload="metadata"></video><div class="score"></div><div class="events"></div><div class="detail"></div><details><summary>本轮 Qwen 看到的三张输入图与请求内容</summary><div class="grid"></div><pre></pre></details>';
+ const v=a.querySelector('video'),events=a.querySelector('.events'),detail=a.querySelector('.detail');
+ v.src='videos/'+r.name+'.mp4';a.querySelector('h2').textContent=policy==='bare'?'Qwen 直连':'Qwen + RUA';
+ a.querySelector('strong').textContent=r.success?'官方通过':'官方未通过';
+ a.querySelector('.score').textContent=r.steps+' 控制步　·　推理 '+(r.inference_ms/1000).toFixed(1)+' 秒　·　'+r.packets.length+' 次调用　·　'+(r.injected?'实际屏蔽 '+r.changed_ticks.length+' 步':mode==='miss'?'故障未触发':'无注入');
+ let chosen=-1;
+ function show(i){
+ if(chosen===i)return; chosen=i;
+ Array.from(events.children).forEach((b,j)=>b.classList.toggle('active',i===j));
+ const t=r.details[i],e=t.execution;detail.replaceChildren();
+ span(detail,'模型选择',t.choice+'　·　'+t.start+' → '+t.end+' 步　·　'+(t.ms/1000).toFixed(1)+' s');
+ span(detail,'夹爪开度',t.gap+' → '+t.after.opening_mm+' mm　·　'+e.stage+' / '+(status[e.status]||e.status));
+ if(t.identity)span(detail,'动作前外观证据',t.identity.status);
+ if(t.visual_candidate)span(detail,'视觉候选',t.visual_candidate);
+ if(t.alternatives.length)span(detail,'模型提案',t.alternatives.join(' / '));
+ if(t.evaluated)span(detail,'比较的动作',t.evaluated.map(x=>x.name+' ('+x.geometry+')').join(' / '));
+ if(t.memory)span(detail,'本局恢复记忆','已入库 '+t.memory.bank_size+' 条，召回 '+t.memory.recalled.length+' 条');
+ if(e.target_mm&&e.actual_mm)span(detail,'末端目标与实测',e.target_mm.join(', ')+' → '+e.actual_mm.join(', ')+' mm');
+ if(t.injected_steps)span(detail,'仅回放可见','评测器本轮屏蔽闭爪 '+t.injected_steps+' 步');
+ const grid=a.querySelector('.grid');grid.replaceChildren();
+ for(let j=0;j<3;j++){const img=new Image(),link=document.createElement('a');img.alt=['工作区','腕部','区域拼图'][j];img.src='inputs/'+r.name+'/'+String(i).padStart(2,'0')+'-'+j+'.png';link.href=img.src;link.target='_blank';link.append(img);grid.append(link)}
+ a.querySelector('pre').textContent=JSON.stringify(t.calls,null,2)
+ }
+ r.details.forEach((t,i)=>{let b=document.createElement('button');b.textContent=(i+1)+' · '+(status[t.execution.status]||t.execution.status);if(t.injected_steps)b.className='hit';b.onclick=()=>{v.pause();v.currentTime=t.offset_s+.1;show(i)};events.append(b)});
+ v.ontimeupdate=()=>{let index=0;r.details.forEach((t,i)=>{if(v.currentTime>=t.offset_s)index=i});show(index)};show(0)
+ }}
+$('#play').onclick=()=>all('video').forEach(v=>{v.currentTime=0;v.play()});$('#pause').onclick=()=>all('video').forEach(v=>v.pause());
+$('#clean').onclick=()=>load('clean');$('#miss').onclick=()=>load('miss');load('clean')
+</script></html>
