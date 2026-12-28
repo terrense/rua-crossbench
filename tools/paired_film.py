@@ -68,14 +68,14 @@ def _text(draw, x, y, text, width, size=17, color=INK, bold=False, right=False):
 
 
 def _shell(info, turns):
-    title = {"soup": "汤罐入筐", "bowl": "黑碗放盘"}.get(info["task"], info["task"])
+    title = {"soup": "汤罐入筐", "bowl": "黑碗放盘", "lift": "提起方块"}.get(info["task"], info["task"])
     rua = info["policy"] == "rua"
     team = "Qwen + RUA" if rua else "Qwen 直连"
     color = MINT if rua else BLUE
     fault = info["condition"] == "miss"
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    _text(d, 22, 32, "LIBERO", 100, 23, color, True)
+    _text(d, 22, 32, "robosuite" if info["task"]=="lift" else "LIBERO", 100, 23, color, True)
     d.line((133, 18, 133, 48), "#355068", 2)
     _text(d, 153, 32, title, 232, 26, INK, True)
     _text(d, 400, 32, f"初态  {info['init']:02d}", 120, 18, MUTED)

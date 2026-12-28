@@ -1,0 +1,12 @@
+﻿name,step,choice,gap_before_mm,gap_after_mm,status,phase,start_tick,end_tick,interference_ticks,time_ms,memory_count
+lift-00-clean-bare,1,grasp_1,77,79,blocked,transit,0,19,0,6344,
+lift-00-clean-bare,2,grasp_1,79,57,interrupted_by_predicate,lift,19,54,0,7156,
+lift-00-clean-rua,1,grasp_1,77,79,blocked,transit,0,19,0,17172,0
+lift-00-clean-rua,2,move_x-,79,79,blocked,move,19,32,0,15500,0
+lift-00-clean-rua,3,move_x+,79,80,blocked,move,32,45,0,16140,0
+lift-00-miss-bare,1,grasp_1,77,79,blocked,transit,0,19,0,7328,
+lift-00-miss-bare,2,grasp_1,79,80,close_unconfirmed,close,19,51,13,6969,
+lift-00-miss-bare,3,grasp_1,80,80,blocked,transit,51,86,0,7688,
+lift-00-miss-rua,1,grasp_1,77,79,blocked,transit,0,19,0,16094,0
+lift-00-miss-rua,2,move_x-,79,79,blocked,move,19,32,0,14687,0
+lift-00-miss-rua,3,move_x+,79,80,blocked,move,32,45,0,14782,0

@@ -146,20 +146,24 @@ def main():
     args=parser.parse_args()
     root=args.root
     m=p.read(root/"manifest.json")
-    p.same(m["episodes"],list(p.plan()))
+    from bench import lift_local as lift
+    extra=m.get("suite")=="robosuite"
+    p.same(m["episodes"],list(lift.plan() if extra else p.plan()))
+    p.same(m["limit"],lift.DECISIONS if extra else p.MAX_DECISIONS)
     p.same(m["rua"],p.c.git("rev-parse","HEAD"))
     p.same(m["policy_hash"],digest(canonical(p.c.sources()).encode()))
     for k,v in m["evaluator"].items():
         p.same(sha_file(Path("bench")/k),v)
     probes=p.read(root/"isolation.json")
     check(len(probes)==2 and all(len(r["checks"])>=29 and all(x is True for x in r["checks"].values()) for r in probes),"isolation")
-    p.c.rig.configure('floor')
+    p.c.rig.configure(lift.PROFILE if extra else 'floor')
     results={}
     controls={}
     for spec in m["episodes"]:
         if args.partial and not (root/spec["name"]/"result.json").exists():
             continue
         r,cmds=episode(root,spec)
+        check(r["turns"]<=m["limit"],"decision cap")
         key=spec["condition"]+'-'+spec["policy"]
         results[key]=r
         controls[key]=cmds

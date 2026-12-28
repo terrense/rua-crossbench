@@ -116,12 +116,12 @@ class FirstMiss:
                 sent[6]=-1.
         return sent
 
-def run(spec,folder,engine):
+def run(spec,folder,engine,*,profile=None,reset=suites.start,advance=env.step,decisions=MAX_DECISIONS):
     case=spec["case"]
     policy=spec["policy"]
-    profile=calibration(case)
+    if profile is None: profile=calibration(case)
     c.rig.configure(profile)
-    w,task,raw=suites.start(case)
+    w,task,raw=reset(case)
     client=None
     first=fingerprint(raw)
     sensor=c.rig.normalize(raw)
@@ -167,7 +167,7 @@ def run(spec,folder,engine):
                     sent=fault.apply(cmd,seq,row["action"],arm.receipt())
                     changes+=int(cmd[6]!=sent[6])
                     controls.append([cmd.tolist(),sent.tolist()])
-                    raw,done=env.step(w,sent)
+                    raw,done=advance(w,sent)
                     sensor=c.rig.normalize(raw)
                     record(movie,sensor)
                     n+=1
@@ -184,7 +184,7 @@ def run(spec,folder,engine):
                 save(folder/f'turn-{seq:02d}.json',dict(**row,start=start,end=n,execution=rec,injected_steps=changes,
                     controls=controls,after=env.readings(sensor),terminal=bool(done)))
                 print(spec["name"],seq,n,row["choice"],rec["status"],changes,flush=True)
-                if not done and n<limit and seq+1>=MAX_DECISIONS:
+                if not done and n<limit and seq+1>=decisions:
                     stop="decision_limit"
                     break
         client.send(dict(end=True))

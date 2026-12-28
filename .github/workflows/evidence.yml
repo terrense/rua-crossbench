@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "docs/cpu-single/**"
+      - "docs/cpu-lift/**"
       - "tools/check_single.py"
       - ".github/workflows/evidence.yml"
   pull_request:

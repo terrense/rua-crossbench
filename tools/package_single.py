@@ -16,10 +16,12 @@ def sha(path):
 
 def main(root,out,base):
     rows=json.loads((out/"verified.json").read_bytes())
-    with (base/"single-resources.csv").open(encoding="utf-8-sig",newline="") as stream:
+    lift=rows["manifest"].get("suite")=="robosuite"
+    label="lift" if lift else "single"
+    with (base/(label+"-resources.csv")).open(encoding="utf-8-sig",newline="") as stream:
         resources=list(csv.DictReader(stream))
     info={"python":platform.python_version(),"packages":{},"files":{},
-          "host":json.loads((base/"single-host.json").read_bytes()),
+          "host":json.loads((base/(label+"-host.json")).read_bytes()),
           "server":json.loads((base/"localq/single_cpu.json").read_bytes()),
           "samples":len(resources),"min_available_mib":min(int(x["available_mib"]) for x in resources),
           "max_mib":{k:max(int(x[k]) for x in resources) for k in ("server_mib","eval_mib","vram_device_mib")}}
@@ -32,7 +34,10 @@ def main(root,out,base):
         info["files"][path.relative_to(base).as_posix()]=sha(path)
     (out/"runtime.json").write_bytes((json.dumps(info,indent=2,ensure_ascii=False)+"\n").encode())
     print(info["samples"],info["min_available_mib"],info["max_mib"],info["packages"])
-    for name in ("single-boundary.log","single_tests.log","single_boundary.log","single_lint.log","cpu-single.log","single-resources.csv","cpu-film.log","localq/single_cpu.stderr"):
+    files=("single_tests.log","single_boundary.log","single_lint.log","cpu-single.log","single-resources.csv","cpu-film.log","localq/single_cpu.stderr")
+    if lift:
+        files=("lift-resources.csv","lift-probe.log","lift-local.log","lift-film.log","post_tests.log","post_lint.log")
+    for name in files:
         if (base/name).is_file():
             dest=out/Path(name).name
             dest.write_bytes((base/name).read_bytes().replace(b"\r\n",b"\n"))
@@ -50,6 +55,8 @@ def main(root,out,base):
                     shutil.copyfile(folder/name,inputs/name)
                 w.writerow([r["name"],t["seq"]+1,t["choice"],t["gap"],t["after"]["opening_mm"],t["execution"]["status"],t["execution"]["stage"],t["start"],t["end"],t["injected_steps"],t["ms"],(t.get("memory") or {}).get("bank_size","")])
     template=Path("tools/single_viewer.html").read_text(encoding="utf8")
+    if lift:
+        template=template.replace("汤罐入筐","提起方块").replace("LIBERO · OBJECT / 00 &nbsp; · &nbsp; INITIAL 08","ROBOSUITE 1.4 · LIFT / SEED 00").replace("LIBERO 单场景复盘","robosuite 复盘").replace("8 次决策","3 次决策")
     text=json.dumps(rows,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     (out/"index.html").write_bytes(template.replace("__DATA__",text).encode())
 

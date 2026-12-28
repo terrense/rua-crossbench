@@ -1,5 +1,24 @@
 # RUA CrossBench
 
+## 本地 CPU 对照 · 待审查
+
+[汤罐对照报告](docs/cpu-single/README.md) · [离线双视频复盘页](docs/cpu-single/index.html) · [逐轮记录](docs/cpu-single/steps.csv) · [实际运行入口](bench/paired_local.py)
+
+参评对象是独立 RUA 主库中锁定的本地策略以及同模型直连基线。CrossBench 持有官方 LIBERO 环境、传感器转接、故障与评分。LIBERO 实验使用初态 8，原生 256×256 双 RGB 加同源裁剪，Qwen3.5 0.8B 在本机 CPU 推理。每组 2 局，只检验开发流程。RUA 额外使用短语提取、视觉检索和候选比较。模型调用次数也不同，不能单独归因于记忆模块。
+
+打开本地复盘页时请保留同级 videos 和 inputs 目录。CI 草案只检查已保存记录的完整性、公开输入字段及配对关系。真实物理环境、隔离和模型推理需独立复现。
+
+| 单初态实测 | 直连正常 | RUA 正常 | 直连受扰 | RUA 受扰 |
+|---|---|---|---|---|
+| [LIBERO-Object](docs/cpu-single/README.md) | 未通过 | 未通过 | 未通过 | 未通过 |
+| [robosuite Lift](docs/cpu-lift/README.md) | 通过 | 未通过 | 未通过 | 未通过，故障未触发 |
+
+[Lift 双视频复盘](docs/cpu-lift/index.html) · [环境可用性和复核步骤](docs/local-review.md) · [CPU 启动器](tools/localq/single_cpu.py)
+
+两项运行的预算、环境与策略提交不同，各自进行同条件组内对照。每项各有一次初始布局。预置故障但未闭爪的局不进入恢复率分母。
+
+## 历史付费实验
+
 **付费评测已暂停 · [27 局诊断](docs/diagnosis/README.md) · [逐局统计](docs/diagnosis/episodes.csv) · [交互回放源码](docs/diagnosis/index.html) · [本地 Qwen](tools/localq/README.md)**
 
 13 个完整配对两组均未通过，另有 1 局直连。开发用例、人工指定技能试验和原始评分完全分开。新 RUA 分支未替换原始版本锁。
@@ -29,7 +48,7 @@
 
 下载仓库后打开 [交互复盘页](docs/flash02/steps.html)，保留其旁边的 evidence 目录。可切换双相机原图、执行后画面、RGB 拼图、候选分支、模型回复和记忆。橙色准星只在回放时叠加。视频保留 20 Hz 运动段，另插入便于阅读的定格。
 
-## 设计
+## 历史协议的设计 · Flash 02
 
 ```text
 LIBERO ── sensor allowlist ── RGB × 2 + proprioception ── public broker
@@ -52,7 +71,7 @@ LIBERO ── sensor allowlist ── RGB × 2 + proprioception ── public br
 - [模型代理](bench/visual_api.py) 只发送现场可见读数、目标指令、历史、技能说明和三张图。直连与 RUA 共用相同视觉和动作能力。直连每次选择用一次生成，RUA 每次用两次生成，额外的格式重试另计。这是系统比较，不能将差异单独归因于记忆。
 - 每步检查官方 `done` 与 `check_success()`。同步推理，280 个控制步及 12 次决策上限。采用较高分辨率、工具与独立干扰条件，不能当作标准排行榜成绩。
 
-## 复现
+## 历史协议的复现方法
 
 在新开的 Windows PowerShell 中进入仓库。所需环境包括 WSL2 Ubuntu 24.04、Python 3.11 和可用的 Windows OpenGL，详见[基础依赖](requirements-windows.txt)及[隔离说明](docs/isolation.md)。脚本只为当前进程设置工作目录与缓存环境变量。
 
