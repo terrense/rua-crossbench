@@ -1,0 +1,24 @@
+# Windows x64, CPython 3.11. See tools/setup.ps1 for the target directory.
+# This is a --no-deps overlay. Do not install it into the base interpreter.
+# Base observed: torch 2.9.1+cu130, scipy 1.17.1, matplotlib 3.10.8,
+# Pillow 12.0.0 and PyYAML 6.0.3, with their dependencies.
+absl-py==2.5.1
+bddl==1.0.1
+cloudpickle==3.1.3
+easydict==1.15
+einops==0.8.2
+etils==1.15.0
+future==1.0.0
+glfw==2.9.0
+gym==0.25.2
+gym-notices==0.1.0
+h5py==3.12.1
+imageio-ffmpeg==0.6.0
+llvmlite==0.44.0
+mujoco==3.2.6
+numba==0.61.2
+numpy==1.26.4
+opencv-python==4.10.0.84
+PyOpenGL==3.1.9
+robosuite==1.4.0
+termcolor==3.4.0

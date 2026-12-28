@@ -1,0 +1,17 @@
+{
+  "policy": "rua",
+  "provider": "DeepSeek",
+  "model_requested": "deepseek-flash",
+  "request": "chat/completions",
+  "http": 402,
+  "model_listed": true,
+  "is_available": false,
+  "decisions": 0,
+  "scored": false,
+  "success": null,
+  "bare_started": false,
+  "image_sha256": [
+    "13d0fbac809d10f3569f3bd3635c4b29f1d9749ec25cddcb291e774831f8eca1",
+    "9adb0976845310416e15ae9f323ce41ee34c9ea62f7cc259a587dfee885e2bf9"
+  ]
+}

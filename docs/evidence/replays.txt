@@ -1,0 +1,3 @@
+REPLAY OK runs\rig1\clean-operator 280 steps 5 decisions; success False
+REPLAY OK runs\rig1\diagnostic-operator 203 steps 4 decisions; success True
+REPLAY OK runs\rig2\clean-operator 170 steps 3 decisions; success True

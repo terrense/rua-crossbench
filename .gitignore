@@ -1,0 +1,9 @@
+runs/
+.env*
+.venv/
+*.pyc
+__pycache__/
+*.log
+*.key
+*.sqlite*
+*__temp*

@@ -1,0 +1,30 @@
+{
+  "upstream": "https://github.com/terrense/ros2-multimodal-robot-collab",
+  "commit": "1e33bea9cd762adf357afb35c35c5a4986427d38",
+  "files": {
+    "agent_harness/agent/__init__.py": "d16fa4361599f56ffd2374f344fc10f90c7e8e92",
+    "agent_harness/agent/budgets.py": "878728259e1b62c00bf5c442cd3d6471d4bc8dce",
+    "agent_harness/agent/conditions.py": "00c6b87c7ec5cfd0c6ffd2c009ba6b45c3d4a55b",
+    "agent_harness/agent/hosted_model.py": "0eaec0ded7c059b88ed290349da380451b52e091",
+    "agent_harness/agent/loop.py": "6bc54e1cccc2565811b32e9c144c7bc41db6ae32",
+    "agent_harness/agent/policies.py": "139020c8c045bb366c67d042731cb573c465e396",
+    "agent_harness/agent/policy.py": "a471d659d4ad5388ced160803fdf6eb322e02933",
+    "agent_harness/contracts/__init__.py": "13a66c2531185e49ada536fb6016258302ed0222",
+    "agent_harness/contracts/adapters.py": "88f5291ba0c2f2ea4b9434c670f770083b5b7df1",
+    "agent_harness/contracts/capabilities.py": "ace7890affc74dfc5c51b6076c164aeed04c7e77",
+    "agent_harness/contracts/ids.py": "6e86cd3c02870f4f9e251b72641f75fec484604f",
+    "agent_harness/contracts/schema.py": "88982d0a03988e4e34534d12ee52a7e1b595aa65",
+    "agent_harness/contracts/status.py": "05e07c7d87cebd1e59c8dc9d3d6981b84b640f3e",
+    "agent_harness/contracts/types.py": "411747d09ba9386c455707fc3b56447b916dd30a",
+    "agent_harness/contracts/vocab.py": "c150e3d960b004d3be955d4aab70dc997b3d0898",
+    "agent_harness/runtime/__init__.py": "98479dd8958ec8f9356d6832257b3147bc03b630",
+    "agent_harness/runtime/client.py": "3c6eb61083a7b81686fd9c7b9becd79e7eb51b8f",
+    "agent_harness/runtime/control.py": "dc4a8df854b3da760d12f402656abdf95a5de6df",
+    "agent_harness/runtime/fake_backend.py": "3e8f2c807f33662fc840ee3742c66ca838343d8f",
+    "agent_harness/runtime/ledger.py": "9b773de9cc6a979fa37ecd9f1e77d830392f19cd",
+    "agent_harness/runtime/policy.py": "85a237d2f1ba20f5648cd16e811320c4305f90eb",
+    "agent_harness/runtime/scheduler.py": "20273a67d1acc1fec36ff77bd28284b704530ab2",
+    "agent_harness/runtime/snapshots.py": "e755b2f783a0e0a58e5a2401fee573b3405af749",
+    "LICENSE": "c2a2f32b0e1019b442d02082acf6ceedb48514e8"
+  }
+}
