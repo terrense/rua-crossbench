@@ -39,6 +39,9 @@ def main():
         history.append(row)
     assert 3 in vetoes
     print("Previously selected proposals now excluded at zero-based indices",vetoes)
+    after_pick=read(Path("runs/postmortem/local-v2/turn-01.json"))["frame"]
+    assert compact.hold_state(after_pick["data"])=="uncertain"
+    print("Conflicting first pick is now marked uncertain")
     print("Fixed-prefix test only. No prediction about later trajectories.")
 
 if __name__=='__main__': main()
