@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 
 
@@ -53,6 +54,7 @@ def summarize(path):
                     "orientation_error_mrad jaw transport_gap_lost guarded_move min_gap_mm "
                     "extended_descent extended_lift extended_transit lift_z_gap_mm ramped_lift "
                     "track_samples track_start_tick track_expired velocity_um_per_tick "
+                    "track_age_ticks rejected_shift_um track_stale track_shift_exceeded "
                     "correction_mm finger_obstacle",
                 )
             )
@@ -77,6 +79,59 @@ def summarize(path):
         elif kind == "end":
             trace["remaining"] = row["remaining"]
     return trace
+
+
+def verify_gym_controls(row, ticks):
+    """RoboCasa reports success separately from Gym termination and truncation."""
+    if not ticks or len(ticks) != row["steps"] or len(ticks) > row["horizon"]:
+        raise ValueError("invalid Gym control count")
+    for i, tick in enumerate(ticks, 1):
+        if tick["step"] != i or not all(
+            type(tick.get(k)) is bool for k in ("success", "terminated", "truncated")
+        ):
+            raise ValueError("invalid Gym control")
+        end = next((k for k in ("success", "terminated", "truncated") if tick[k]), None)
+        if end and i < len(ticks):
+            raise ValueError("controls after Gym termination")
+    expected = end or ("horizon" if len(ticks) == row["horizon"] else "stopped")
+    if row["end"] != expected or row["success"] is not ticks[-1]["success"]:
+        raise ValueError("invalid Gym termination")
+
+
+def gym_activity(ticks):
+    """Count commanded motion without assuming that it was achieved."""
+    counts = {"arm_commands": 0, "base_commands": 0, "jaw_switches": 0}
+    previous = None
+    for tick in ticks:
+        action = tick["action"]
+        for key, size in (
+            ("end_effector_position", 3),
+            ("end_effector_rotation", 3),
+            ("base_motion", 4),
+            ("gripper_close", 1),
+            ("control_mode", 1),
+        ):
+            part = action.get("action." + key)
+            if (
+                not isinstance(part, list)
+                or len(part) != size
+                or not all(
+                    type(v) in (float, int) and math.isfinite(v) and abs(v) <= 1
+                    for v in part
+                )
+            ):
+                raise ValueError("invalid Gym action")
+        jaw = action["action.gripper_close"][0]
+        if jaw not in (0, 1) or action["action.control_mode"] != [0]:
+            raise ValueError("invalid Gym command mode")
+        counts["arm_commands"] += int(
+            any(action["action.end_effector_position"])
+            or any(action["action.end_effector_rotation"])
+        )
+        counts["base_commands"] += int(any(action["action.base_motion"]))
+        counts["jaw_switches"] += int(previous is not None and jaw != previous)
+        previous = jaw
+    return counts
 
 
 def export(args):
@@ -115,6 +170,10 @@ def export(args):
         episode = args.root / args.name / "episodes.jsonl"
         (row,) = lines(episode)
         result["trial"] = keep(row, "suite task_id trial seed horizon warmup")
+        if args.benchmark == "RoboCasa365":
+            result["trial"].update(
+                keep(row, "split registry_horizon development_cap robocasa")
+            )
         result["native"] = keep(row, "steps end success error")
         result["source_sha256"] = digest(episode)
         files = []
@@ -122,7 +181,10 @@ def export(args):
             folder = episode.parent / row["session"]
             controls = folder / "controls.jsonl"
             ticks = lines(controls)
-            if len(ticks) != row["steps"] or any(
+            if args.benchmark == "RoboCasa365":
+                verify_gym_controls(row, ticks)
+                result["command_counts"] = gym_activity(ticks)
+            elif len(ticks) != row["steps"] or any(
                 step["step"] != i
                 or step["done"] is not (i == len(ticks) and row["success"])
                 for i, step in enumerate(ticks, 1)
@@ -141,7 +203,9 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("name")
     parser.add_argument(
-        "--benchmark", choices=["RUABench", "LIBERO", "robosuite"], required=True
+        "--benchmark",
+        choices=["RUABench", "LIBERO", "robosuite", "RoboCasa365"],
+        required=True,
     )
     parser.add_argument("--rua")
     parser.add_argument("--driver")

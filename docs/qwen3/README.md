@@ -50,7 +50,7 @@ export RUA_MODEL_NAME=Qwen3-1.7B-Q8_0
 export RUA_MAX_TURNS=6
 ```
 
-The Linux clients used a loopback relay to that same Windows service. Use the [live runner conventions](../../bench/live/) for CLIP and per-episode directories. The RUABench driver takes the model name and URL as command-line arguments. The standard local protocol allows six high-level choices (ten for the separate lib20 budget diagnostic), a 600-tick control ceiling on RUABench and LIBERO, and 200 ticks on robosuite. The full native RUABench clock runs independently after the policy stops. Native token coverage is reported as recorded and can be partial.
+The Linux clients used a loopback relay to that same Windows service. Use the [live runner conventions](../../bench/live/) for CLIP and per-episode directories. The RUABench driver takes the model name and URL as command-line arguments. The first RoboCasa365 arm run follows the registered 450-tick horizon and the same six-decision limit. The standard local protocol allows six high-level choices (ten for the separate lib20 budget diagnostic), a 600-tick control ceiling on RUABench and LIBERO, and 200 ticks on robosuite. The full native RUABench clock runs independently after the policy stops. Native token coverage is reported as recorded and can be partial.
 
 ## Failure analysis
 

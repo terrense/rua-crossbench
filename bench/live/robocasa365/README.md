@@ -37,8 +37,11 @@ and OSMesa availability. It does not import the simulator.
 Synthetic tests cover input isolation, image orientation, projection, binary
 gripper memory, invalid commands and twelve RUA arm control ticks. Four OSC
 commands were also checked against the [official PandaOmron converter](https://github.com/robocasa/robocasa/blob/8471065f52d088a0070d310c0d6ed599d099089e/robocasa/wrappers/gym_wrapper.py#L33-L140).
-Native reset was blocked by a missing RoboCasa installation. No kitchen
-rollout, model inference or task score has been verified.
+The [first native kitchen trial](../../../docs/qwen3/retest.md#first-native-robocasa365-run)
+used a separate RoboCasa 1.0.1 environment and the registered horizon. The
+trial stopped after 72 commands without success. The fixed-base policy
+offered no arm translation from the high initial pose. More scenes and
+camera configurations still need validation.
 
 ## Native requirements and limits
 

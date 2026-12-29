@@ -40,8 +40,15 @@ A small gap alone cannot distinguish a slipped object from a thin retained edge.
 
 Two of three tested LIBERO conditions succeeded on `1bddfbc`. Both successes were initializations of the same task. The sample is too narrow for a suite success estimate.
 
+## First native RoboCasa365 run
+
+[OpenToasterOvenDoor](episodes/casa01.json) used RoboCasa 1.0.1, pretrain split, seed 0, [RUA 97907d5](https://github.com/terrense/ros2-multimodal-robot-collab/tree/97907d5e06ec4400c38e6471c63bf6edabfd1abf) and the registered horizon of 450. The Session stopped after six decisions and 72 commands. None of the Gym success flags was true. No extra horizon cap was applied.
+
+All seven observations had zero detected regions. Every proposal menu contained only open, close and wait. All six selections opened the gripper. Neither the arm nor the base received a nonzero motion command. The normalized starting hand height of 578 mm exceeded the 400 mm upper bound on desktop motion goals. This is a separate constraint on reaching, with no attempted arm command in this trace.
+
+The [adapter](../../bench/live/robocasa365/) uses a nominal work plane and keeps the base fixed. Gym issued an observation-space warning for the base position field, which the policy never sees. The arm task and a navigation reset used original assets. Other scenes may require additional assets. The navigation reset has no score.
+
 ## Other environments
 
 * [RoboTwin](../../bench/live/robotwin/) reached 480 dual-arm SAPIEN physics steps in a CPU diagnostic. The native visual evaluator still needs a working Vulkan ray-tracing device and the cuRobo CUDA extension. No task score.
 * [RoboDojo](../../bench/live/robodojo/) exposes a previous gripper command in the public X5 joint field. The experimental adapter abstains unless RGB estimation is explicitly enabled. Synthetic geometry and transport tests do not establish live calibration. No task score.
-* [RoboCasa365](../../bench/live/robocasa365/) is under asset and environment validation. No policy result is counted from an environment reset.
