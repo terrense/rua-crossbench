@@ -168,6 +168,82 @@ def plot(files):
     )
 
 
+def lift_profile(record):
+    """Every measured sample through the first loss, without smoothing or extrapolation."""
+    lifts = [
+        (i, s)
+        for i, s in enumerate(record["trace"]["steps"], 1)
+        if s.get("stage") == "lift" and s.get("transport_gap_lost")
+    ]
+    if not lifts:
+        raise ValueError("no interrupted lift")
+    svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" width="940" height="400" role="img" font-family="Segoe UI, DejaVu Sans, sans-serif">',
+        "<title>Pad opening by measured TCP height during interrupted lifts</title>",
+        '<rect width="100%" height="100%" fill="#fff"/>',
+    ]
+
+    def label(x, y, value, size=14, color=INK, anchor="start", weight=400):
+        svg.append(
+            f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}" fill="{color}">{escape(str(value))}</text>'
+        )
+
+    label(32, 38, "RUABench   /   Where the jaw gap narrowed", 25, weight=700)
+    label(
+        32,
+        67,
+        f"{record['id']}   ·   RUA {record['rua'][:7]}   ·   {record['trial']['trial_id']}   ·   20 Hz   ·   Local development",
+        15,
+        MUTED,
+    )
+    label(33, 104, "Pad opening (mm)", 14, weight=600)
+
+    def x(n):
+        return 72 + 12.0 * (n - 20)
+
+    def y(n):
+        return 332 - n * 5.4
+
+    svg.append(f'<rect x="72" y="{y(5)}" width="780" height="27" fill="#fbeae5"/>')
+    for gap in range(0, 41, 10):
+        svg.append(f'<path d="M72 {y(gap)}h780" stroke="#dae1e8"/>')
+        label(55, y(gap) + 5, gap, color=MUTED, anchor="end")
+    for height in range(20, 81, 10):
+        label(x(height), 354, height, color=MUTED, anchor="middle")
+    label(
+        464,
+        384,
+        "Measured tool-centre height above the nominal work plane (mm)",
+        15,
+        anchor="middle",
+    )
+    svg.append(f'<path d="M72 {y(5)}h780" stroke="#c1463b" stroke-dasharray="4 4"/>')
+    label(84, 323, "Stop threshold   ≤ 5 mm", 13, "#a3372c")
+    for i, ((decision, step), color) in enumerate(
+        zip(lifts, ["#087f78", "#334eaa"], strict=True)
+    ):
+        values = step["lift_z_gap_mm"]
+        if len(values) != 1 + step["stage_steps"]["lift"]:
+            raise ValueError("incomplete lift series")
+        coords = " ".join(f"{x(z)},{y(g)}" for z, g in values)
+        svg.append(
+            f'<polyline points="{coords}" fill="none" stroke="{color}" stroke-width="2.4"/>'
+        )
+        for tick, (z, g) in enumerate(values):
+            svg.append(
+                f'<circle cx="{x(z)}" cy="{y(g)}" r="4" fill="{color}" stroke="white"><title>Step {tick} · height {z} mm · gap {g} mm</title></circle>'
+            )
+        label(595 + i * 136, 103, f"●  Decision {decision}", 14, color, weight=600)
+    return "\n".join([*svg, "</svg>", ""])
+
+
 if __name__ == "__main__":
     chart = plot(sorted((ROOT / "episodes").glob("*.json")))
     (ROOT / "control-steps.svg").write_text(chart, encoding="utf8", newline="\n")
+
+    # Two interrupted lifts with complete traces from the same published run.
+    sample = ROOT / "episodes/rua06.json"
+    if sample.exists():
+        (ROOT / "lift-profile.svg").write_text(
+            lift_profile(json.loads(sample.read_bytes())), encoding="utf8", newline="\n"
+        )

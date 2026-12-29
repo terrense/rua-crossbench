@@ -48,6 +48,22 @@ def resolve_tier(name):
     return resolve(name)
 
 
+def native_budget(task, upstream):
+    """Resolve public actuator-independent limits from the pinned input files."""
+    import yaml
+
+    base = upstream / "ruabench"
+    catalogue = load(base / "task/catalogue.json")
+    (row,) = (r for r in catalogue if r["task_id"] == task)
+    require(1 <= row["number"] <= 42, "Expected a single-arm gripper task")
+    document = yaml.safe_load((base / "task" / row["config"]).read_bytes())
+    require(document["task_id"] == task, "Native task definition differs")
+    overrides = document["overrides"]
+    defaults = yaml.safe_load((base / "configs/simulation.yaml").read_bytes())
+    hz = overrides.get("simulation", {}).get("physics_hz", defaults["physics_hz"])
+    return overrides["runtime"]["max_env_steps"], hz
+
+
 def plan(config, requested):
     run = config["run"]
     env = config["environment"]
@@ -91,8 +107,11 @@ def plan(config, requested):
         require(
             steps == requested["diagnostic_steps"], "Unexpected diagnostic step count"
         )
-    elif task == "C-TR-01":
-        require(steps == 32000 and hz == 200, "Unexpected C-TR-01 budget")
+    else:
+        require(
+            (steps, hz) == native_budget(task, UPSTREAM),
+            "Unexpected native task budget",
+        )
     return {
         "task": task,
         "scene": scene,

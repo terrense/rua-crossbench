@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" width="940" height="400" role="img" font-family="Segoe UI, DejaVu Sans, sans-serif">
+<title>Pad opening by measured TCP height during interrupted lifts</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="32" y="38" font-size="25" font-weight="700" text-anchor="start" fill="#152b44">RUABench   /   Where the jaw gap narrowed</text>
+<text x="32" y="67" font-size="15" font-weight="400" text-anchor="start" fill="#51677e">rua06   ·   RUA 3ee5e7d   ·   C-TR-01/warehouse/0   ·   20 Hz   ·   Local development</text>
+<text x="33" y="104" font-size="14" font-weight="600" text-anchor="start" fill="#152b44">Pad opening (mm)</text>
+<rect x="72" y="305.0" width="780" height="27" fill="#fbeae5"/>
+<path d="M72 332.0h780" stroke="#dae1e8"/>
+<text x="55" y="337.0" font-size="14" font-weight="400" text-anchor="end" fill="#51677e">0</text>
+<path d="M72 278.0h780" stroke="#dae1e8"/>
+<text x="55" y="283.0" font-size="14" font-weight="400" text-anchor="end" fill="#51677e">10</text>
+<path d="M72 224.0h780" stroke="#dae1e8"/>
+<text x="55" y="229.0" font-size="14" font-weight="400" text-anchor="end" fill="#51677e">20</text>
+<path d="M72 170.0h780" stroke="#dae1e8"/>
+<text x="55" y="175.0" font-size="14" font-weight="400" text-anchor="end" fill="#51677e">30</text>
+<path d="M72 116.0h780" stroke="#dae1e8"/>
+<text x="55" y="121.0" font-size="14" font-weight="400" text-anchor="end" fill="#51677e">40</text>
+<text x="72.0" y="354" font-size="14" font-weight="400" text-anchor="middle" fill="#51677e">20</text>
+<text x="192.0" y="354" font-size="14" font-weight="400" text-anchor="middle" fill="#51677e">30</text>
+<text x="312.0" y="354" font-size="14" font-weight="400" text-anchor="middle" fill="#51677e">40</text>
+<text x="432.0" y="354" font-size="14" font-weight="400" text-anchor="middle" fill="#51677e">50</text>
+<text x="552.0" y="354" font-size="14" font-weight="400" text-anchor="middle" fill="#51677e">60</text>
+<text x="672.0" y="354" font-size="14" font-weight="400" text-anchor="middle" fill="#51677e">70</text>
+<text x="792.0" y="354" font-size="14" font-weight="400" text-anchor="middle" fill="#51677e">80</text>
+<text x="464" y="384" font-size="15" font-weight="400" text-anchor="middle" fill="#152b44">Measured tool-centre height above the nominal work plane (mm)</text>
+<path d="M72 305.0h780" stroke="#c1463b" stroke-dasharray="4 4"/>
+<text x="84" y="323" font-size="13" font-weight="400" text-anchor="start" fill="#a3372c">Stop threshold   ≤ 5 mm</text>
+<polyline points="132.0,148.39999999999998 144.0,148.39999999999998 192.0,143.0 264.0,137.6 324.0,137.6 384.0,137.6 456.0,143.0 516.0,186.2 564.0,213.2 636.0,267.2 696.0,310.4" fill="none" stroke="#087f78" stroke-width="2.4"/>
+<circle cx="132.0" cy="148.39999999999998" r="4" fill="#087f78" stroke="white"><title>Step 0 · height 25 mm · gap 34 mm</title></circle>
+<circle cx="144.0" cy="148.39999999999998" r="4" fill="#087f78" stroke="white"><title>Step 1 · height 26 mm · gap 34 mm</title></circle>
+<circle cx="192.0" cy="143.0" r="4" fill="#087f78" stroke="white"><title>Step 2 · height 30 mm · gap 35 mm</title></circle>
+<circle cx="264.0" cy="137.6" r="4" fill="#087f78" stroke="white"><title>Step 3 · height 36 mm · gap 36 mm</title></circle>
+<circle cx="324.0" cy="137.6" r="4" fill="#087f78" stroke="white"><title>Step 4 · height 41 mm · gap 36 mm</title></circle>
+<circle cx="384.0" cy="137.6" r="4" fill="#087f78" stroke="white"><title>Step 5 · height 46 mm · gap 36 mm</title></circle>
+<circle cx="456.0" cy="143.0" r="4" fill="#087f78" stroke="white"><title>Step 6 · height 52 mm · gap 35 mm</title></circle>
+<circle cx="516.0" cy="186.2" r="4" fill="#087f78" stroke="white"><title>Step 7 · height 57 mm · gap 27 mm</title></circle>
+<circle cx="564.0" cy="213.2" r="4" fill="#087f78" stroke="white"><title>Step 8 · height 61 mm · gap 22 mm</title></circle>
+<circle cx="636.0" cy="267.2" r="4" fill="#087f78" stroke="white"><title>Step 9 · height 67 mm · gap 12 mm</title></circle>
+<circle cx="696.0" cy="310.4" r="4" fill="#087f78" stroke="white"><title>Step 10 · height 72 mm · gap 4 mm</title></circle>
+<text x="595" y="103" font-size="14" font-weight="600" text-anchor="start" fill="#087f78">●  Decision 1</text>
+<polyline points="132.0,153.79999999999998 144.0,153.79999999999998 192.0,148.39999999999998 276.0,148.39999999999998 372.0,143.0 468.0,159.2 564.0,207.8 672.0,272.6 780.0,310.4" fill="none" stroke="#334eaa" stroke-width="2.4"/>
+<circle cx="132.0" cy="153.79999999999998" r="4" fill="#334eaa" stroke="white"><title>Step 0 · height 25 mm · gap 33 mm</title></circle>
+<circle cx="144.0" cy="153.79999999999998" r="4" fill="#334eaa" stroke="white"><title>Step 1 · height 26 mm · gap 33 mm</title></circle>
+<circle cx="192.0" cy="148.39999999999998" r="4" fill="#334eaa" stroke="white"><title>Step 2 · height 30 mm · gap 34 mm</title></circle>
+<circle cx="276.0" cy="148.39999999999998" r="4" fill="#334eaa" stroke="white"><title>Step 3 · height 37 mm · gap 34 mm</title></circle>
+<circle cx="372.0" cy="143.0" r="4" fill="#334eaa" stroke="white"><title>Step 4 · height 45 mm · gap 35 mm</title></circle>
+<circle cx="468.0" cy="159.2" r="4" fill="#334eaa" stroke="white"><title>Step 5 · height 53 mm · gap 32 mm</title></circle>
+<circle cx="564.0" cy="207.8" r="4" fill="#334eaa" stroke="white"><title>Step 6 · height 61 mm · gap 23 mm</title></circle>
+<circle cx="672.0" cy="272.6" r="4" fill="#334eaa" stroke="white"><title>Step 7 · height 70 mm · gap 11 mm</title></circle>
+<circle cx="780.0" cy="310.4" r="4" fill="#334eaa" stroke="white"><title>Step 8 · height 79 mm · gap 4 mm</title></circle>
+<text x="731" y="103" font-size="14" font-weight="600" text-anchor="start" fill="#334eaa">●  Decision 4</text>
+</svg>

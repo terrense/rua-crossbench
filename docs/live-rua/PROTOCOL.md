@@ -42,7 +42,7 @@ RUA_RUN_DIR="$NEW_SUITE_DIR" python -B -m bench.live.suite_osc \
 
 ## 覆盖与可视化
 
-\`python -I -B tools/panda_coverage.py "$RUABENCH_HOME"\` 校验公开任务目录的哈希，按 RUA 提交和原生检查点分别统计唯一任务与模式组合。无效启动不计入。Lift 的种子 1 对照仅把上面命令中的 \`--seeds 0\` 改为 \`--seeds 1\`，保持其他参数一致。运行 \`python -I -B tools/plot_live.py\` 可从已校验的分局 JSON 重新绘制控制时间线。
+\`python -I -B tools/panda_coverage.py "$RUABENCH_HOME"\` 校验公开任务目录的哈希，按 RUA 提交和原生检查点分别统计唯一任务与模式组合。无效启动不计入。额外的 LIBERO 抽查使用 \`--tasks 1 --trials 1 --seed 0\`，模型和步数预算不变。Lift 的种子 1 对照仅把上面命令中的 \`--seeds 0\` 改为 \`--seeds 1\`，保持其他参数一致。运行 \`python -I -B tools/plot_live.py\` 可从已校验的分局 JSON 重新绘制控制时间线。
 
 ## 记录的边界
 

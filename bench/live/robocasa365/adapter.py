@@ -6,7 +6,6 @@ No access to an environment, a task ID, an episode seed or the evaluator.
 """
 
 import numpy as np
-
 from agent_harness.manipulation import rig
 from agent_harness.manipulation.session import Session
 
@@ -19,7 +18,11 @@ def _vector(raw, size):
 
 
 def _image(frame):
-    if not isinstance(frame, np.ndarray) or frame.dtype != np.uint8 or frame.shape != (256, 256, 3):
+    if (
+        not isinstance(frame, np.ndarray)
+        or frame.dtype != np.uint8
+        or frame.shape != (256, 256, 3)
+    ):
         raise ValueError("expected 256 x 256 RGB8")
     return frame[:, ::-1].copy()
 
@@ -68,7 +71,12 @@ class CasaAdapter:
             self._drive = float(gap <= 0.005)
         self._ready = True
         return rig.normalize(
-            dict(pos=pos, quat=quat / norm, opening=float(np.clip(gap, 0, 0.080)), images=images)
+            {
+                "pos": pos,
+                "quat": quat / norm,
+                "opening": float(np.clip(gap, 0, 0.080)),
+                "images": images,
+            }
         )
 
     def action(self, osc):

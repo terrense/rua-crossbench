@@ -13,9 +13,8 @@ from math import radians, tan
 
 import cv2
 import numpy as np
-from scipy.spatial.transform import Rotation
-
 from agent_harness.manipulation import rig
+from scipy.spatial.transform import Rotation
 
 _NAMES = tuple(f"panda_joint{i}" for i in range(1, 8))
 _PAD_CENTER = 0.1034
@@ -204,15 +203,15 @@ class PandaAdapter:
         wrist, mount, wrist_axes, _, _ = _camera(request, "wrist", axes, base)
         instruction = request["instruction"]
         if not isinstance(instruction, str):
-            raise ValueError("public instruction must be text")
-        self._calibration = dict(
-            origin=_WORK_ORIGIN.tolist(),
-            camera=eye.tolist(),
-            wxyz=_wxyz(view),
-            span=span,
-            wrist_offset=(orientation.T @ (mount - tcp)).tolist(),
-            wrist_wxyz=_wxyz(orientation.T @ wrist_axes),
-        )
+            raise TypeError("public instruction must be text")
+        self._calibration = {
+            "origin": _WORK_ORIGIN.tolist(),
+            "camera": eye.tolist(),
+            "wxyz": _wxyz(view),
+            "span": span,
+            "wrist_offset": (orientation.T @ (mount - tcp)).tolist(),
+            "wrist_wxyz": _wxyz(orientation.T @ wrist_axes),
+        }
         self.activate()
         self._robot_id = robot_id
         self.instruction = instruction
@@ -221,12 +220,12 @@ class PandaAdapter:
             self._jaw = float(np.clip(opening, 0.0, maximum))
         self._ready = True
         sensors = rig.normalize(
-            dict(
-                pos=tcp,
-                quat=Rotation.from_matrix(orientation).as_quat(),
-                opening=float(np.clip(opening, 0.0, maximum)),
-                images=(front, wrist),
-            )
+            {
+                "pos": tcp,
+                "quat": Rotation.from_matrix(orientation).as_quat(),
+                "opening": float(np.clip(opening, 0.0, maximum)),
+                "images": (front, wrist),
+            }
         )
         if depth is not None:
             sensors["depth_m"] = depth
@@ -259,14 +258,14 @@ class PandaAdapter:
         self._ready = False
         return {
             "actions": [
-                dict(
-                    robot_id=self._robot_id,
-                    kind="joint_abs",
-                    joint_names=list(_NAMES),
-                    values=self._setpoint.tolist(),
-                    duration_s=self._dt,
-                    gripper_width_m=self._jaw,
-                )
+                {
+                    "robot_id": self._robot_id,
+                    "kind": "joint_abs",
+                    "joint_names": list(_NAMES),
+                    "values": self._setpoint.tolist(),
+                    "duration_s": self._dt,
+                    "gripper_width_m": self._jaw,
+                }
             ]
         }
 

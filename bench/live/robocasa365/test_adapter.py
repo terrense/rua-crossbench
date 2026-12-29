@@ -5,7 +5,6 @@ import unittest
 from unittest.mock import patch
 
 import numpy as np
-
 from agent_harness.manipulation import grounding, rig
 from agent_harness.manipulation.semantic import Semantic
 from agent_harness.manipulation.session import Session
@@ -15,7 +14,9 @@ from .adapter import CasaAdapter, Policy
 
 
 def reading(gap=0.08):
-    pattern = np.broadcast_to(np.arange(256, dtype=np.uint8)[None, :, None], (256, 256, 3))
+    pattern = np.broadcast_to(
+        np.arange(256, dtype=np.uint8)[None, :, None], (256, 256, 3)
+    )
     return {
         "annotation.human.task_description": "Observe the workspace.",
         "state.end_effector_position_relative": np.array([0.45, 0.0, 0.23]),
@@ -39,7 +40,9 @@ class AdapterTests(unittest.TestCase):
         np.testing.assert_allclose(s["pos"], [0, 0, 0.23])
         np.testing.assert_allclose(s["quat"], [1, 0, 0, 0])
         self.assertAlmostEqual(s["opening"], 0.08)
-        for i, key in enumerate(("video.robot0_agentview_left", "video.robot0_eye_in_hand")):
+        for i, key in enumerate(
+            ("video.robot0_agentview_left", "video.robot0_eye_in_hand")
+        ):
             self.assertFalse(np.shares_memory(s["images"][i], raw[key]))
             np.testing.assert_array_equal(s["images"][i], raw[key][:, ::-1])
         u, v = project([0, 0, 0.05], 999)
@@ -87,7 +90,10 @@ class AdapterTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             s = self.adapter.observe(reading())
             session = Session(
-                self.adapter.instruction, horizon=12, directory=directory, engine=Semantic(None)
+                self.adapter.instruction,
+                horizon=12,
+                directory=directory,
+                engine=Semantic(None),
             )
             try:
                 session.observer = grounding.Observer(session.engine, {})
@@ -95,7 +101,9 @@ class AdapterTests(unittest.TestCase):
                 self.assertEqual(view["instruction"], self.adapter.instruction)
                 self.assertEqual(view["opening_mm"], 80)
                 # Exercise RUA's real arm generator in isolation from planning.
-                controls = session.arm.execute(s, dict(skill="open", args={}), remaining=12)
+                controls = session.arm.execute(
+                    s, {"skill": "open", "args": {}}, remaining=12
+                )
                 cmd = next(controls)
                 for step in range(12):
                     action = self.adapter.action(cmd)
@@ -122,10 +130,14 @@ class AdapterTests(unittest.TestCase):
             policy.close()
             session.close.assert_called_once_with()
             factory.assert_called_once_with(
-                instruction=raw["annotation.human.task_description"], horizon=3, directory="unused"
+                instruction=raw["annotation.human.task_description"],
+                horizon=3,
+                directory="unused",
             )
             for call in session.step.call_args_list:
-                self.assertEqual(set(call.args[0]), {"pos", "quat", "images", "opening"})
+                self.assertEqual(
+                    set(call.args[0]), {"pos", "quat", "images", "opening"}
+                )
 
 
 if __name__ == "__main__":

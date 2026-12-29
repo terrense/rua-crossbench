@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 from agent_harness.manipulation import rig
 from agent_harness.manipulation.session import Session
+
 from bench.live.libero import action, observe
 
 VERSION = "1.4.0"
@@ -33,7 +34,9 @@ def _configure(env):
         raise ValueError("expected normalized OSC controls")
     origin, camera, quat = rig.PROFILES["suite_table"]
     arena = env.model.mujoco_arena
-    if type(arena).__name__ != "TableArena" or not np.allclose(arena.table_offset, origin):
+    if type(arena).__name__ != "TableArena" or not np.allclose(
+        arena.table_offset, origin
+    ):
         raise ValueError("unsupported work surface")
     view = arena.worldbody.find("camera[@name='agentview']")
     if (
@@ -98,7 +101,9 @@ def _environment(task, seed, horizon):
 
 def run_episode(task, instruction, *, seed, horizon=DEFAULT_HORIZON):
     if not task or not instruction.strip() or not 0 <= seed < 2**32 or horizon < 1:
-        raise ValueError("expected task, public instruction, uint32 seed and positive horizon")
+        raise ValueError(
+            "expected task, public instruction, uint32 seed and positive horizon"
+        )
     with _environment(task, seed, horizon) as (env, raw):
         session = Session(instruction=instruction, horizon=horizon)
         try:
@@ -140,7 +145,9 @@ def main(argv=None):
     parser.add_argument("--seeds", type=int, nargs="+", required=True)
     parser.add_argument("--horizon", type=int, default=DEFAULT_HORIZON)
     args = parser.parse_args(argv)
-    if len(set(args.seeds)) != len(args.seeds) or not all(0 <= s < 2**32 for s in args.seeds):
+    if len(set(args.seeds)) != len(args.seeds) or not all(
+        0 <= s < 2**32 for s in args.seeds
+    ):
         parser.error("seeds must be distinct uint32 values")
     if args.horizon < 1 or not args.task.strip() or not args.instruction.strip():
         parser.error("provide a task, public instruction and positive horizon")
@@ -161,7 +168,9 @@ def main(argv=None):
                 "instruction": args.instruction,
             }
             try:
-                result = run_episode(args.task, args.instruction, seed=seed, horizon=args.horizon)
+                result = run_episode(
+                    args.task, args.instruction, seed=seed, horizon=args.horizon
+                )
             # Record any simulator or policy error as unscored and exit nonzero.
             except Exception as exc:  # noqa: BLE001
                 counts["errors"] += 1

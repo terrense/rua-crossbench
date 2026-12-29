@@ -55,12 +55,12 @@ def observe(raw):
         raise ValueError("invalid hand quaternion")
     left, right = _vector(raw["robot0_gripper_qpos"], 2)
     return rig.normalize(
-        dict(
-            pos=_vector(raw["robot0_eef_pos"], 3),
-            quat=quat,
-            opening=float(left - right),
-            images=tuple(images),
-        )
+        {
+            "pos": _vector(raw["robot0_eef_pos"], 3),
+            "quat": quat,
+            "opening": float(left - right),
+            "images": tuple(images),
+        }
     )
 
 
@@ -125,17 +125,21 @@ def run_episode(suite, task_id, trial, *, horizon=600, seed=0):
                     command = action(osc)
                     raw, _, done, _ = env.step(command)
                     steps += 1
-                    record = dict(step=steps, osc=command.tolist(), done=bool(done))
+                    record = {
+                        "step": steps,
+                        "osc": command.tolist(),
+                        "done": bool(done),
+                    }
                     print(json.dumps(record, allow_nan=False), file=log)
                     if done:
                         end = "success"
                         break
-            return dict(
-                session=session.path.name,
-                steps=steps,
-                end=end,
-                success=end == "success",
-            )
+            return {
+                "session": session.path.name,
+                "steps": steps,
+                "end": end,
+                "success": end == "success",
+            }
         finally:
             session.close()
 
@@ -158,25 +162,29 @@ def main(argv=None):
     suite = benchmark.get_benchmark_dict()[args.suite]()
     root = Path(os.environ["RUA_RUN_DIR"])
     root.mkdir(parents=True, exist_ok=True)
-    counts = dict(
-        requested=len(args.tasks) * len(args.trials), successes=0, failures=0, errors=0
-    )
+    counts = {
+        "requested": len(args.tasks) * len(args.trials),
+        "successes": 0,
+        "failures": 0,
+        "errors": 0,
+    }
     with (root / "episodes.jsonl").open("x", encoding="utf8") as ledger:
         for task_id in args.tasks:
             for trial in args.trials:
-                row = dict(
-                    suite=args.suite,
-                    task_id=task_id,
-                    trial=trial,
-                    seed=args.seed,
-                    horizon=args.horizon,
-                    warmup=_WARMUP,
-                )
+                row = {
+                    "suite": args.suite,
+                    "task_id": task_id,
+                    "trial": trial,
+                    "seed": args.seed,
+                    "horizon": args.horizon,
+                    "warmup": _WARMUP,
+                }
                 try:
                     result = run_episode(
                         suite, task_id, trial, horizon=args.horizon, seed=args.seed
                     )
-                except Exception as error:
+                # Mark any upstream failure as unscored and return a nonzero exit code.
+                except Exception as error:  # noqa: BLE001
                     counts["errors"] += 1
                     row.update(end="error", error=type(error).__name__, success=None)
                     print(f"{type(error).__name__}: {error}", flush=True)

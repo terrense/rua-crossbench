@@ -16,7 +16,7 @@ from .native_env import (
     save,
     system_env,
 )
-from .run import flags, resolve_tier
+from .run import flags, native_budget, resolve_tier
 from .verify import recheck
 
 if UPSTREAM is not None:
@@ -24,6 +24,19 @@ if UPSTREAM is not None:
 
 
 class LocalChecks(unittest.TestCase):
+    def test_all_panda_budgets_from_public_configuration(self):
+        if UPSTREAM is None:
+            self.skipTest("Set RUABENCH_HOME to check public native budgets")
+        catalogue = load(UPSTREAM / "ruabench/task/catalogue.json")
+        panda = [r["task_id"] for r in catalogue if 1 <= r["number"] <= 42]
+        self.assertEqual(len(set(panda)), 42)
+        budgets = [native_budget(task, UPSTREAM) for task in panda]
+        self.assertTrue(all(steps > 0 and hz > 0 for steps, hz in budgets))
+        self.assertGreater(len(set(budgets)), 1)
+        foreign = next(r["task_id"] for r in catalogue if r["number"] > 42)
+        with self.assertRaisesRegex(ValueError, "single-arm"):
+            native_budget(foreign, UPSTREAM)
+
     def test_asset_metadata(self):
         base = asset_files("C-TR-01")
         expanded = asset_files("C-TR-02")

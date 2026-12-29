@@ -45,28 +45,28 @@ def observation(q=HOME, *, yaw=0.32, eye_x=1.2):
     mount = np.array([0.31, -0.07, 0.51])
     axes = Rotation.from_euler("z", yaw).as_matrix()
     hand, orientation = hand_pose(q)
-    state = dict(
-        hand_position=(mount + axes @ hand).tolist(),
-        hand_quaternion=wxyz(axes @ orientation),
-        finger_gap=0.06,
-        gripper_max_width_m=0.08,
-    )
-    robot = dict(
-        joint_names=NAMES,
-        positions=q.tolist(),
-        state=state,
-        base_pose=dict(position_m=mount.tolist(), orientation_wxyz=wxyz(axes)),
-    )
+    state = {
+        "hand_position": (mount + axes @ hand).tolist(),
+        "hand_quaternion": wxyz(axes @ orientation),
+        "finger_gap": 0.06,
+        "gripper_max_width_m": 0.08,
+    }
+    robot = {
+        "joint_names": NAMES,
+        "positions": q.tolist(),
+        "state": state,
+        "base_pose": {"position_m": mount.tolist(), "orientation_wxyz": wxyz(axes)},
+    }
 
     def camera(position, rotation, focal):
-        return dict(
-            intrinsic_matrix=[[focal, 0, 126], [0, focal, 83], [0, 0, 1]],
-            pose=(mount + axes @ position).tolist() + wxyz(axes @ rotation),
-            pose_frame="world",
-            pose_convention="opengl",
-            width=240,
-            height=160,
-        )
+        return {
+            "intrinsic_matrix": [[focal, 0, 126], [0, focal, 83], [0, 0, 1]],
+            "pose": (mount + axes @ position).tolist() + wxyz(axes @ rotation),
+            "pose_frame": "world",
+            "pose_convention": "opengl",
+            "width": 240,
+            "height": 160,
+        }
 
     front_rotation = Rotation.from_euler("ZX", [pi / 2, 0.85]).as_matrix()
     front = camera([eye_x, 0.08, 0.7], front_rotation, 200)
@@ -75,13 +75,13 @@ def observation(q=HOME, *, yaw=0.32, eye_x=1.2):
     )
     image = np.full((160, 240, 3), 192, np.uint8)
     image[94:101, 95:102] = [245, 32, 10]
-    return dict(
-        control_hz=20,
-        robots={"arm": robot},
-        instruction="Move the visible item",
-        cameras={"external": front, "wrist": wrist},
-        frames={"external": image, "wrist": image.copy()},
-    )
+    return {
+        "control_hz": 20,
+        "robots": {"arm": robot},
+        "instruction": "Move the visible item",
+        "cameras": {"external": front, "wrist": wrist},
+        "frames": {"external": image, "wrist": image.copy()},
+    }
 
 
 class PandaAdapterTests(unittest.TestCase):
@@ -93,7 +93,7 @@ class PandaAdapterTests(unittest.TestCase):
         obs = observation()
         source = np.full((160, 240), 1.41, dtype=np.float32)
         source[94:101, 95:102] = 0.57
-        obs["depth_frames"] = dict(external=source, wrist=np.zeros_like(source))
+        obs["depth_frames"] = {"external": source, "wrist": np.zeros_like(source)}
         obs["depth_units"] = "m"
         obs["cameras"]["external"].update(
             depth_enabled=True, depth_type="distance_to_image_plane", depth_units="m"
@@ -285,7 +285,7 @@ class PandaAdapterTests(unittest.TestCase):
         p = self.adapter
         arm = Arm()
         state = p.observe(observation(q))
-        move = dict(skill="move", args=dict(x=-35, y=45, z=-30))
+        move = {"skill": "move", "args": {"x": -35, "y": 45, "z": -30}}
         stream = arm.execute(state, move, remaining=40)
         cmd = next(stream)
         for _ in range(40):

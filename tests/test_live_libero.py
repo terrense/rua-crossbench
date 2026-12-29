@@ -23,16 +23,16 @@ class Driver(unittest.TestCase):
         self.path = Path(self.fs.name)
 
     def test_observation(self):
-        raw = dict(
-            robot0_eef_pos=[0.0, 0.0, 0.95],
-            robot0_eef_quat=[0, 0, 0, 1],
-            robot0_gripper_qpos=[0.01, -0.02],
-            agentview_image=np.arange(256 * 256 * 3, dtype=np.uint8).reshape(
+        raw = {
+            "robot0_eef_pos": [0.0, 0.0, 0.95],
+            "robot0_eef_quat": [0, 0, 0, 1],
+            "robot0_gripper_qpos": [0.01, -0.02],
+            "agentview_image": np.arange(256 * 256 * 3, dtype=np.uint8).reshape(
                 256, 256, 3
             ),
-            robot0_eye_in_hand_image=np.ones((256, 256, 3), dtype=np.uint8),
-            private_state=object(),
-        )
+            "robot0_eye_in_hand_image": np.ones((256, 256, 3), dtype=np.uint8),
+            "private_state": object(),
+        }
         libero.rig.configure("table")
         s = libero.observe(raw)
         self.assertEqual(set(s), {"images", "opening", "pos", "quat"})
@@ -89,10 +89,10 @@ class Driver(unittest.TestCase):
 
     def test_group(self):
         outputs = [
-            dict(success=True),
-            dict(success=False),
+            {"success": True},
+            {"success": False},
             ValueError(),
-            dict(success=False),
+            {"success": False},
         ]
         benchmark = MagicMock()
         with (

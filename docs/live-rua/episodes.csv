@@ -6,11 +6,13 @@ lib04,LIBERO,q4_k_m,22308f4,stopped,0,137,13,grasp/lift/reached move/move/reache
 lib05,LIBERO,q4_k_m,8f55c4f,stopped,0,181,13,grasp/lift/reached move/move/reached close/close/reached move/move/reached open/open/reached grasp/descend/blocked,749febb95755971969a7c41995a36e933533c1d4140fa565a9b77717807f062d
 lib06,LIBERO,q4_k_m,f7f2356,stopped,0,196,13,grasp/lift/reached move/move/reached close/close/reached move/move/reached release/raise/empty_closure grasp/lift/empty_closure,fbfb5c5d716ecf42f63c1eb00c2e767c784a1d007a3c85eec94f3bd781ca77ec
 lib07,LIBERO,q4_k_m,3ee5e7d,stopped,0,137,13,grasp/lift/reached move/move/reached move/move/reached close/close/reached move/move/reached release/raise/empty_closure,6cda027977c0378b7dc3d163647a295bf189e81c95152352f562c8a6c8163738
+lib08,LIBERO,q4_k_m,3ee5e7d,stopped,0,160,13,grasp/descend/blocked move/move/reached grasp/lift/reached move/move/reached move/move/reached move/move/reached,bdde45fd52bd360ddc3cedab868b44a4b56a71604e0e8c7a39b417af71fcf164
 rua01,RUABench,bf16,,invalid,,,,,35e0446c68e7e50ea922f335cf0b44cde3dcd882b60b65e082999ae46d7dfdcb
 rua02,RUABench,q4_k_m,bc1b3fb,failure,0,122,13,move/move/reached move/move/reached move/move/reached move/move/reached move/move/reached grasp/descend/timeout,ec7d5e7c450900087a73e65ad1693c566380bae031c2fd678504d1a284117bcb
 rua03,RUABench,q4_k_m,22308f4,failure,0,422,13,grasp/lift/empty_closure move/move/reached grasp/descend/blocked grasp/lift/empty_closure grasp/descend/blocked move/move/reached,1555de3ca9f0dc1981dc6c9da77d4e8a053715afe88539063a167e828b4605e6
 rua04,RUABench,q4_k_m,8f55c4f,failure,0,118,13,move/move/reached move/move/reached move/move/reached move/move/reached move/move/reached grasp/transit/timeout,4f0b7a1e0c2d218e424d64290c52ea79ae0dc93c0039eabc8c596745e7971a33
 rua05,RUABench,q4_k_m,f7f2356,failure,0,358,13,grasp/lift/empty_closure move/move/reached grasp/descend/blocked move/move/reached grasp/descend/blocked move/move/reached,b53d385fb7c3c08a4748e50bcb01f783785412a97c422a709c39d0793ad7ea04
+rua06,RUABench,q4_k_m,3ee5e7d,failure,0,422,13,grasp/lift/empty_closure move/move/reached grasp/descend/blocked grasp/lift/empty_closure grasp/descend/blocked move/move/reached,6f279dcab9f5cb0c072f37c417685ab2c44da2ac729ebc5ea62ec2c2195b6b51
 suite01,robosuite,q4_k_m,bc1b3fb,success,1,54,3,grasp/-/unverified,1d993b2528c025f4cf181e632fca67f7752b7f50c74b41db97a30c5d65d525fb
 suite02,robosuite,q4_k_m,22308f4,success,1,54,3,grasp/-/unverified,b93683c1a9ac96ef5c9e6214477cce8ca3782b501022e257c5082582bfd164bf
 suite03,robosuite,q4_k_m,8f55c4f,success,1,63,3,grasp/-/unverified,a5f759a01b7e2badd7afc6d180d943a1a3eb7d3425a0a9d81406f31a2565a36d
