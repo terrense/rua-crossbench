@@ -52,6 +52,12 @@ def step(folder, row, policy, hist, t):
         act,options=p.c.reason.deliberate(req,hist,frame,transact)
         p.same(calls[0]["reply"],dict(zip(("first","second"),row["alternatives"],strict=True)))
         p.same(row['evaluated'],calls[-1]["context"]["estimates"])
+        rejected={}
+        p.grounding.actions(req,rejected=rejected)
+        p.same(row["filtered_actions"],rejected)
+        p.same(row["basis_seq"],seq)
+        comparison=p.c.reason.review(hist,frame,options)
+        p.same(row["counterfactual"],{k:comparison[k] for k in ("state_hash","baseline")})
     else:
         act=p.c.protocol.interpret(transact("direct",req))
         options=[act]

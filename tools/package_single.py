@@ -17,9 +17,18 @@ def sha(path):
 def main(root,out,base):
     rows=json.loads((out/"verified.json").read_bytes())
     lift=rows["manifest"].get("suite")=="robosuite"
-    label="lift" if lift else "single"
+    fresh=root.name.startswith(("recheck-","release-"))
+    label=root.name.split("-")[0] if fresh else ("lift" if lift else "single")
     with (base/(label+"-resources.csv")).open(encoding="utf-8-sig",newline="") as stream:
         resources=list(csv.DictReader(stream))
+    if fresh:
+        phase="lift" if lift else "object"
+        resources=[r for r in resources if r["phase"]==phase]
+        if not resources:raise ValueError("no resource samples")
+        with (out/"resources.csv").open("w",encoding="utf8",newline="") as f:
+            writer=csv.DictWriter(f,fieldnames=list(resources[0]),lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(resources)
     info={"python":platform.python_version(),"packages":{},"files":{},
           "host":json.loads((base/(label+"-host.json")).read_bytes()),
           "server":json.loads((base/"localq/single_cpu.json").read_bytes()),
@@ -30,6 +39,8 @@ def main(root,out,base):
         except md.PackageNotFoundError:pass
     for rel in ("tools/localq/single_cpu.py","bench/paired_local.py","bench/provider.py","tools/paired_film.py","tools/render_local.py","tools/audit_single.py","tools/single_viewer.html"):
         info["files"][rel]=sha(Path(rel))
+    if lift:
+        info["files"]["bench/lift_local.py"]=sha(Path("bench/lift_local.py"))
     for path in [base/"localq/native/llama-server.exe",base/"localq/launch.py",*sorted((base/"localq/model").glob("*.gguf"))]:
         info["files"][path.relative_to(base).as_posix()]=sha(path)
     (out/"runtime.json").write_bytes((json.dumps(info,indent=2,ensure_ascii=False)+"\n").encode())
@@ -37,6 +48,8 @@ def main(root,out,base):
     files=("single_tests.log","single_boundary.log","single_lint.log","cpu-single.log","single-resources.csv","cpu-film.log","localq/single_cpu.stderr")
     if lift:
         files=("lift-resources.csv","lift-probe.log","lift-local.log","lift-film.log","post_tests.log","post_lint.log")
+    if fresh:
+        files=(root.name+".log",root.name+"-film.log")
     for name in files:
         if (base/name).is_file():
             dest=out/Path(name).name

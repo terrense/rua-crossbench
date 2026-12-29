@@ -54,16 +54,41 @@ class Boundary:
         if set(frame)!={'seq','data'} or set(frame['data'])-cls.DATA: raise ValueError('non-public fields')
         d=frame['data']
         if len(images)!=3 or d["images"]!=[digest(x) for x in images]:raise ValueError('image binding')
-        private={'task_id','case','init_index','condition','injected','success','target_id','reward','object_pos',
-                 'qpos','qvel','contacts','segmentation','segmentation_image','state','environment','score','predicate','bddl'}
-        def walk(x):
+        # Fail closed on extra nested records, including renamed private fields.
+        keys = {
+            "": cls.DATA,
+            ".regions[]": set(("id u v width_px height_px width_mm xyz_mm z_hint_mm kind split "
+                "center_span_exceeds_jaw edge_hypotheses surface grasp_mode grasp_xyz_mm "
+                "stereo_confidence stereo_matches stereo_top_mm grasp_hypotheses prior_region unmatched_number").split()),
+            ".regions[].grasp_hypotheses[]": {"u", "v", "height", "yaw"},
+            ".regions[].edge_hypotheses[]": {"u", "v", "height", "yaw"},
+            ".regions[].surface": {"u", "v", "height", "clearance"},
+            ".execution": set(("skill status stage steps estimated_steps actual_mm target_mm error_mm "
+                "opening_mm orientation_error_mrad grip_changed retreat_mm settling_steps "
+                "transport_gap_lost correction_mm").split()),
+            ".language": {"subject","destination"},
+            ".matches": {"subject","destination"},
+            ".stroke": {"lift_mm","low_xyz_mm"},
+            ".identity": set(("status gap_mm front_color held_text_milli similarity_milli source_change "
+               "source_text_milli wrist_change wrist_color").split()),
+        }
+        for role in ("subject","destination"):
+            prefix=".matches."+role
+            keys[prefix]={"best_id","margin_milli","ranking","status"}
+            keys[prefix+".ranking[]"]={"id","score_milli"}
+        def walk(x,path=""):
             if type(x) is dict:
-                if set(x)&private:raise ValueError('hidden field')
-                for k in x:walk(x[k])
+                if path not in keys or set(x)-keys[path]:
+                    raise ValueError("non-public field at "+path)
+                for k,v in x.items():
+                    walk(v,path+"."+k)
             elif type(x) is list:
-                for y in x:walk(y)
-            elif type(x) not in (str,int,bool,type(None)):raise ValueError('not a sensor value')
+                for y in x:
+                    walk(y,path+"[]")
+            elif type(x) not in (str,int,bool,type(None)):
+                raise ValueError("not a sensor value")
         walk(d)
+
 
 def choose(client,policy,history,frame,images,folder):
     Boundary.check(frame,images)
@@ -74,6 +99,11 @@ def choose(client,policy,history,frame,images,folder):
         same(client.recv(25),dict(op='ask' if stage=='direct' else stage,**payload))
         spec=grounding.prepare(stage,payload)
         if stage=="selection":
+            exclusions={}
+            grounding.actions(payload,rejected=exclusions)
+            details["filtered_actions"]=exclusions
+            details["basis_seq"]=payload["view"]["seq"]
+            details["counterfactual"]={k:payload["comparison"][k] for k in ("state_hash","baseline")}
             details['evaluated']=spec[1]['estimates']
             details['visual_candidate']=spec[1].get('visual_candidate')
             details['memory']={k:payload['memory'][k] for k in ('bank_size','accepted','suspect','recalled')}
@@ -148,6 +178,10 @@ def run(spec,folder,engine,*,profile=None,reset=suites.start,advance=env.step,de
         with (folder/'frames.rgb').open('wb') as movie:
             record(movie,sensor)
             while n<limit and not done:
+                # Both policies stop with less than two ticks for distinct observation options.
+                if limit-n<2:
+                    stop="budget"
+                    break
                 seq=len(history)
                 frame,images=public(sensor,task,seq,limit-n,stroke)
                 if seq:frame["data"]["execution"]=arm.receipt()
@@ -213,7 +247,7 @@ def main():
     cases=list(plan())
     meta=dict(guest="Ubuntu-22.04/python3.10",rua=c.git('rev-parse','HEAD'),policy_hash=digest(canonical(c.sources()).encode()),
               evaluator={k:digest(Path(__file__).with_name(k).read_bytes()) for k in
-                         ('paired_local.py','jail.py','contestant.py','full.py','env.py','suites.py')},
+                         ('paired_local.py','jail.py','contestant.py','full.py','env.py','suites.py','provider.py')},
               seed=SEED,episodes=cases,libero=env.PIN,model=MODEL,clip=semantic.FILES,
               hz=env.HZ,limit=MAX_DECISIONS,official=False)
     manifest=a.root/'manifest.json'

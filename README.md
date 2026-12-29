@@ -1,6 +1,12 @@
 # RUA CrossBench
 
-## 本地 CPU 对照 · 待审查
+## 动作与感知复核 · 本地 CPU
+
+[完整报告](docs/recheck-report.md) · [LIBERO 最新四局](docs/release-object/index.html) · [修复前的四局](docs/recheck-object/index.html) · [Lift 四局](docs/recheck-lift/index.html) · [逐轮 CSV](docs/release-object/steps.csv)
+
+同一初态下分别运行正常和首次闭爪受扰。LIBERO 的最新一组直连 0/2、RUA 2/2。Lift 的对照双方均为 2/2。两项实验使用不同 RUA 提交，均为调试样例，不能用来估计全量成绩。模型推理期间物理暂停。报告区分已实测的控制器、后续的离线修正、基准判定和协议测试。
+
+## 早期 CPU 对照
 
 [汤罐对照报告](docs/cpu-single/README.md) · [离线双视频复盘页](docs/cpu-single/index.html) · [逐轮记录](docs/cpu-single/steps.csv) · [实际运行入口](bench/paired_local.py)
 

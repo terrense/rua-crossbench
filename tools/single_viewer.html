@@ -40,6 +40,11 @@ function load(mode){
  span(detail,'模型选择',t.choice+'　·　'+t.start+' → '+t.end+' 步　·　'+(t.ms/1000).toFixed(1)+' s');
  span(detail,'夹爪开度',t.gap+' → '+t.after.opening_mm+' mm　·　'+e.stage+' / '+(status[e.status]||e.status));
  if(t.identity)span(detail,'动作前外观证据',t.identity.status);
+ const fb=t.calls[0].context.last_motion;
+ if(fb)span(detail,'收到的上轮反馈',fb.phase+' · 移动 '+fb.moved_mm+' mm · 夹爪变化 '+fb.jaw_delta_mm+' mm');
+ if(e.correction_mm)span(detail,'本轮悬停校正',e.correction_mm.join(', ')+' mm');
+ if(e.settling_steps)span(detail,'附加回稳步数',e.settling_steps);
+ if(t.filtered_actions&&Object.keys(t.filtered_actions).length){const log=document.createElement('details');const label=document.createElement('summary');label.textContent='被过滤的动作与原因（审计）';log.append(label);for(const [k,v] of Object.entries(t.filtered_actions))span(log,k,v);detail.append(log)}
  if(t.visual_candidate)span(detail,'视觉候选',t.visual_candidate);
  if(t.alternatives.length)span(detail,'模型提案',t.alternatives.join(' / '));
  if(t.evaluated)span(detail,'比较的动作',t.evaluated.map(x=>x.name+' ('+x.geometry+')').join(' / '));

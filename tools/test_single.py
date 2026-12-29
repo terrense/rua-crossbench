@@ -28,7 +28,7 @@ def test_no_close_no_recovery_denominator():
     assert fault.turn is None
 
 
-@pytest.mark.parametrize("bad",["bddl","condition","reward","qpos","object_pos","contacts","init_index","score","target_id","injected"])
+@pytest.mark.parametrize("bad",["arbitrary_note","future_pose","bddl","condition","reward","qpos","object_pos","contacts","init_index","score","target_id","injected"])
 def test_hidden_nested(bad):
     pics=[b"a",b"b",b"c"]
     frame=dict(seq=0,data=dict(images=list(map(p.digest,pics)),regions=[dict(id=1)]))
@@ -46,3 +46,27 @@ def test_bounded_local_eval():
     assert p.ENDPOINT=="http://127.0.0.1:18089/v1/chat/completions"
     assert "ProxyHandler({})" in inspect.getsource(p.ask)
     assert "NoRedirect" in inspect.getsource(p.ask)
+
+
+def test_detect_edited_decisions():
+    """Stored fixture only. Never contact the guest, robot or model."""
+    import json
+    from pathlib import Path
+    from tools.check_single import check_decisions
+
+    page = Path(__file__).resolve().parents[1]/"docs/recheck-lift/verified.json"
+    source=json.loads(page.read_bytes())["results"]["miss-rua"]
+    check_decisions(source, detailed=True)
+
+    def verify(change, error):
+        row=copy.deepcopy(source)
+        change(row["details"][-1])
+        with pytest.raises(ValueError, match=error):
+            check_decisions(row, detailed=True)
+
+    verify(lambda t: t.update(basis_seq=0), "observation version")
+    verify(lambda t: t["calls"][0]["context"].update(previous="reached"), "stale receipt")
+    verify(lambda t: t["calls"][0]["context"].update(remaining=1000), "stale budget")
+    verify(lambda t: t["filtered_actions"].update({t["choice"]:"blocked"}), "rejected option")
+    verify(lambda t: t.update(action={"skill":"wait","args":{"steps":1}}), "choice mismatch")
+    verify(lambda t: t.update(terminal=False), "false terminal")

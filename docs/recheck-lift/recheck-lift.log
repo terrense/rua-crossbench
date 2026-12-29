@@ -1,0 +1,15 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python D:\CodexBench\2026-12-26\new-chat\work\libero_eval\lib\robosuite/scripts/setup_macros.py (__init__.py:9)
+lift-00-clean-bare 0 54 grasp_1 interrupted_by_predicate 0
+END lift-00-clean-bare True predicate
+phrases {'destination': 'table', 'subject': 'cube'}
+lift-00-clean-rua 0 54 grasp_1 interrupted_by_predicate 0
+END lift-00-clean-rua True predicate
+lift-00-miss-bare 0 51 grasp_1 close_unconfirmed 13
+lift-00-miss-bare 1 119 grasp_1 interrupted_by_predicate 0
+END lift-00-miss-bare True predicate
+phrases {'destination': 'table', 'subject': 'cube'}
+lift-00-miss-rua 0 51 grasp_1 close_unconfirmed 13
+lift-00-miss-rua 1 119 grasp_1 interrupted_by_predicate 0
+END lift-00-miss-rua True predicate

@@ -1,0 +1,39 @@
+Isolation probes passed
+START soup-08-clean-bare 2026-12-29T08:22:47+0800
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python D:\CodexBench\2026-12-26\new-chat\work\libero_eval\lib\robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+soup-08-clean-bare 0 47 grasp_5 blocked 0
+soup-08-clean-bare 1 135 grasp_2 reached 0
+soup-08-clean-bare 2 163 grasp_5 blocked 0
+soup-08-clean-bare 3 189 grasp_5 blocked 0
+soup-08-clean-bare 4 239 grasp_2 blocked 0
+soup-08-clean-bare 5 240 grasp_9 insufficient_budget 0
+soup-08-clean-bare 6 241 grasp_8 insufficient_budget 0
+soup-08-clean-bare 7 242 grasp_9 insufficient_budget 0
+END soup-08-clean-bare False decision_limit
+START soup-08-clean-rua 2026-12-29T08:24:43+0800
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-08-clean-rua 0 80 grasp_6 reached 0
+soup-08-clean-rua 1 136 release_1 interrupted_by_predicate 0
+END soup-08-clean-rua True predicate
+START soup-08-miss-bare 2026-12-29T08:25:41+0800
+soup-08-miss-bare 0 47 grasp_5 blocked 0
+soup-08-miss-bare 1 116 grasp_2 close_unconfirmed 13
+soup-08-miss-bare 2 162 grasp_10 blocked 0
+soup-08-miss-bare 3 242 grasp_2 reached 0
+soup-08-miss-bare 4 243 grasp_5 insufficient_budget 0
+soup-08-miss-bare 5 244 grasp_5 insufficient_budget 0
+soup-08-miss-bare 6 245 grasp_5 insufficient_budget 0
+soup-08-miss-bare 7 246 grasp_5 insufficient_budget 0
+END soup-08-miss-bare False decision_limit
+START soup-08-miss-rua 2026-12-29T08:27:06+0800
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-08-miss-rua 0 64 grasp_6 close_unconfirmed 13
+soup-08-miss-rua 1 125 grasp_previous_site reached 0
+soup-08-miss-rua 2 181 release_1 interrupted_by_predicate 0
+END soup-08-miss-rua True predicate

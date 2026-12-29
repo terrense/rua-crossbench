@@ -4,6 +4,8 @@ on:
     paths:
       - "docs/cpu-single/**"
       - "docs/cpu-lift/**"
+      - "docs/recheck-*/**"
+      - "docs/release-object/**"
       - "tools/check_single.py"
       - ".github/workflows/evidence.yml"
   pull_request:

@@ -1,0 +1,7 @@
+﻿name,step,choice,gap_before_mm,gap_after_mm,status,phase,start_tick,end_tick,interference_ticks,time_ms,memory_count
+lift-00-clean-bare,1,grasp_1,77,56,interrupted_by_predicate,lift,0,54,0,5032,
+lift-00-clean-rua,1,grasp_1,77,56,interrupted_by_predicate,lift,0,54,0,11000,0
+lift-00-miss-bare,1,grasp_1,77,80,close_unconfirmed,close,0,51,13,4516,
+lift-00-miss-bare,2,grasp_1,80,36,interrupted_by_predicate,lift,51,119,0,5078,
+lift-00-miss-rua,1,grasp_1,77,80,close_unconfirmed,close,0,51,13,10813,0
+lift-00-miss-rua,2,grasp_1,80,36,interrupted_by_predicate,lift,51,119,0,13156,0
