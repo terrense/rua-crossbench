@@ -211,7 +211,7 @@ class Jail:
         # Do not expose arbitrary top-level metadata to the guest. Sensor fields
         # themselves must already be projected by the benchmark's public adapter.
         if type(msg) is not dict or not (
-                (set(msg)=={"policy","budget"} and msg["policy"] in ("bare","rua")
+                (set(msg)=={"policy","budget"} and msg["policy"] in ("bare","rua","nomem","nocf")
                  and type(msg["budget"]) is int and msg["budget"]>0) or
                 (set(msg)=={"seq","data"} and type(msg["seq"]) is int and msg["seq"]>=0
                  and type(msg["data"]) is dict) or

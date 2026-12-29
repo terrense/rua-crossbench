@@ -92,7 +92,9 @@ class Boundary:
 
 def choose(client,policy,history,frame,images,folder):
     Boundary.check(frame,images)
-    request=c.reason.public(history,frame,policy=='rua')
+    if policy not in ("bare", *c.recovery.VARIANTS):
+        raise ValueError("unknown policy")
+    request=c.reason.public(history,frame,policy!='bare',variant=policy)
     client.send(frame)
     details=dict(ms=0,alternatives=[])
     def call(stage,payload):
@@ -103,8 +105,15 @@ def choose(client,policy,history,frame,images,folder):
             grounding.actions(payload,rejected=exclusions)
             details["filtered_actions"]=exclusions
             details["basis_seq"]=payload["view"]["seq"]
-            details["counterfactual"]={k:payload["comparison"][k] for k in ("state_hash","baseline")}
-            details['evaluated']=spec[1]['estimates']
+            comparison=payload["comparison"]
+            details["counterfactual"]=({k:comparison[k] for k in ("state_hash","baseline")}
+                                        if comparison is not None else None)
+            details["evaluated"]=spec[1].get("estimates",[])
+            details["memory_trace"]=c.recovery.trace(history,frame,policy)
+            if (policy=="nocf") != (comparison is None):
+                raise ValueError("counterfactual isolation failed")
+            if policy=="nomem" and (payload["memory"]["bank_size"] or payload["memory"]["recalled"]):
+                raise ValueError("memory isolation failed")
             details['visual_candidate']=spec[1].get('visual_candidate')
             details['memory']={k:payload['memory'][k] for k in ('bank_size','accepted','suspect','recalled')}
         token,ms=ask(*spec,images,folder/f"{frame['seq']:02d}-{stage}.json")
@@ -117,8 +126,8 @@ def choose(client,policy,history,frame,images,folder):
             details['choice']=msg['first']
         client.send(dict(raw=raw))
         return raw
-    if policy=='rua':
-        act,options=c.reason.deliberate(request,history,frame,call)
+    if policy!='bare':
+        act,options=c.reason.deliberate(request,history,frame,call,variant=policy)
     else:
         act=c.protocol.interpret(call('direct',request))
         options=[act]
@@ -166,12 +175,12 @@ def run(spec,folder,engine,*,profile=None,reset=suites.start,advance=env.step,de
     inference=0
     try:
         phrases={}
-        if policy=='rua':
+        if policy!='bare':
             reply,ms=ask(*grounding.language_request(task),[],folder/'mentions.json')
             phrases=grounding.queries(task,reply)
             inference+=ms
             print("phrases",phrases,flush=True)
-        observer=grounding.Observer(engine if policy=='rua' else None,phrases)
+        observer=grounding.Observer(engine if policy!='bare' else None,phrases)
         client=jail.Jail(c.bundle(profile),folder/'guest.err')
         client.send(dict(policy=policy,budget=limit+1))
         same(client.recv(),dict(listening=True))

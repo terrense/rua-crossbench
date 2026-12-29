@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; base-uri 'none'">
+<title>LIBERO · 四组逐轮复盘</title>
+<style>
+:root{--ink:#f1f7ff;--weak:#aabacf;--line:#314457;--ok:#60e2b7;--cold:#86ceff;--amber:#ffc275;--fail:#ffac99;--panel:#122335;--bg:#081321}
+*{box-sizing:border-box}
+body{max-width:1750px;margin:auto;padding:28px clamp(12px,3vw,56px) 42px;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.35;letter-spacing:1px}
+h2{font-size:19px}
+a,summary{color:var(--cold)}
+summary{cursor:pointer}
+button,select{font:inherit;border-radius:7px;background:#152538;color:var(--ink);border:1px solid var(--line);padding:6px 12px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#dcefff;color:#102235;border-color:#dcefff}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+small,.muted,footer{font-size:14px;color:var(--weak)}
+header,nav,.row,.terms{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;justify-content:space-between}
+header{padding-bottom:21px;border-bottom:1px solid var(--line)}
+.brand{color:var(--ok);font:bold 13px/1.7 Consolas,monospace;letter-spacing:2px}
+.progress{text-align:right}
+#done{display:block;color:var(--ink);font:700 22px/1.5 Consolas,monospace}
+.terms{justify-content:start;margin-top:7px}
+.band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.stat{padding:12px 16px;background:#102032;border-radius:10px;border-top:3px solid var(--key)}
+.stat b{font-size:16px;color:var(--key)}
+.metrics{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:7px}
+.metrics strong{font:700 20px/1.4 Consolas,monospace;display:block}
+.metrics small{font-size:13px}
+nav{margin:22px 0 8px;justify-content:start}
+#description{margin-bottom:15px;color:var(--weak);overflow-wrap:anywhere}
+#show{margin-left:auto}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+article{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--key);border-radius:12px;padding:16px;min-width:0}
+article h2{color:var(--key)}
+article video{display:block;width:100%;aspect-ratio:16/9;border-radius:7px;background:var(--bg);margin-top:12px}
+article header{padding-bottom:0;border:none}
+article header strong{font-size:16px}
+.good{color:var(--ok)}
+.bad{color:var(--fail)}
+.amber{color:var(--amber)}
+.result{margin:9px 0}
+.result a{margin-right:6px}
+.events{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:9px 0 13px}
+.events button{padding:4px 8px;font-size:13px}
+.events .hit{box-shadow:inset 0 0 0 2px var(--amber)}
+.turn{border-top:1px solid var(--line);padding-top:10px;overflow-wrap:anywhere}
+.turn p{margin:4px 0}
+.turn b{color:var(--key);font-family:Consolas,monospace;font-size:18px}
+.turn small{display:inline-block;min-width:95px}
+details{margin-top:10px}
+pre{margin:10px 0 0;background:#091828;max-height:350px;overflow:auto;padding:10px;border-radius:6px;white-space:pre-wrap;word-break:break-word;font:13px/1.65 Consolas,monospace}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.gallery figure:last-child{grid-column:1/-1}
+.gallery img{display:block;width:100%;border-radius:6px}
+figcaption{font-size:13px;color:var(--weak);margin-bottom:5px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+footer p{margin-top:6px}
+code{font-family:Consolas,monospace}
+@media(min-width:1440px){body{font-size:16px}}
+@media(max-width:1150px){.band{grid-template-columns:1fr 1fr}#show{margin-left:0}}
+@media(max-width:820px){body{padding:14px}main{grid-template-columns:1fr}.progress{text-align:left}.stat{padding:10px}.band{gap:8px}.metrics{gap:5px 12px}article{padding:12px}}
+@media(max-width:480px){.band{grid-template-columns:1fr}.metrics strong{display:inline;margin-left:6px}}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="brand">LIBERO　 /　 LOCAL QWEN</div>
+<h1>四组逐轮复盘</h1>
+<div class="terms muted"><span>原生终局判分</span><span>单臂 Panda</span><span>CPU 推理</span><span id="build"></span></div>
+</div>
+<div class="progress"><strong id="done"></strong><div class="terms"><a href="replay.csv">逐轮 CSV</a><a href="replay.json">复盘 JSON</a></div></div>
+</header>
+<section id="summary" class="band" aria-label="全批次统计"></section>
+<p class="muted" id="protocol"></p>
+<p class="muted">上表汇总已完成的实测。恢复仅统计实际受到闭爪干扰，随后获得原生成功判定的局。未触发的局保留在受扰组。每项显示成功数与对应分母。</p>
+<nav aria-label="选择对照">
+<label>任务及初态　<select id="case"></select></label>
+<button id="clean">正常工况</button>
+<button id="miss">首次闭爪受扰</button>
+<button id="show">四组从头播放</button>
+<button id="pause">全部暂停</button>
+</nav>
+<p id="description"></p>
+<main></main>
+<footer>
+<p>每个视频保留初始双 RGB 与每个 20 Hz 控制步。决策和回执画面增加阅读定格，推理期间仿真暂停。不同的决策次数会导致播放时间轴不同，请按物理步数比较。橙色描边表示该轮实际遭遇闭爪干扰。</p>
+<p>动作编号指向本帧区域，跨帧编号可能改变。视频中的高亮、干扰信息、执行后数据和终局标记只用于复盘。各轮可展开原始模型输入与结构化回复，查看它当时看到了什么。非直连组有额外的任务短语提取。几何分只评价近似可行性，不能决定物体身份或任务得分。召回一个候选不表示模型使用了它。写入检查依据下一轮新观测，最后一轮没有新决策时无法从决策前快照推断后续写入。</p>
+<p>这是离线录像与日志检查入口。配对、观测权限、结果和时间应另行审计。局数有限，不能作为官方排行榜成绩。</p>
+</footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const {manifest,results,labels}=JSON.parse(document.querySelector('#data').textContent);
+const $=s=>document.querySelector(s);
+const palette={bare:'#8bcaff',rua:'#5fe2be',nomem:'#ffc678',nocf:'#c4adff'};
+const status={blocked:'受阻',reached:'已到位',empty_closure:'空闭',close_unconfirmed:'闭合未确认',open_unconfirmed:'张开未确认',insufficient_budget:'预算不足',out_of_bounds:'越界',timeout:'超时',interrupted_by_predicate:'原生通过',running:'未结束',horizon:'控制步耗尽',decision_limit:'达到决策上限',budget:'预算耗尽',predicate:'满足任务要求'};
+const task={soup:'汤罐入筐',bowl:'黑碗放盘'};
+const list=Object.values(results), pad=i=>String(i).padStart(2,'0'), slug=s=>s.task+'-'+pad(s.init);
+const strategies=Object.keys(labels).filter(k=>manifest.episodes.some(s=>s.policy===k));
+const examples=new Map(manifest.episodes.map(s=>[slug(s),s]));
+const code=x=>JSON.stringify(x,null,2);
+function add(parent,tag,text,cls){
+ const el=document.createElement(tag);
+ if(text!=null)el.textContent=text;
+ if(cls)el.className=cls;
+ parent.append(el);
+ return el;
+}
+function disclosure(parent,title){
+ const d=add(parent,'details');
+ add(d,'summary',title);
+ return d;
+}
+function field(parent,label,text,cls){
+ const p=add(parent,'p');
+ add(p,'small',label);
+ add(p,'span',text,cls);
+}
+function tally(items){
+ return items.length?items.filter(r=>r.success).length+' / '+items.length:'—';
+}
+function memoryDecision(trace){
+ if(!trace.read_enabled)return '本组关闭恢复记忆，仍保留上轮反馈';
+ if(!trace.verified_writes_enabled)return '未进行反事实验证，禁止写入未经验证的经验';
+ const last=trace.last;
+ if(!last)return '初始观测，还没有可核验的动作';
+ if(last.written)return '上一轮恢复通过了本局记忆写入条件';
+ if(last.guard)return '仅预检拒绝，不纳入物理恢复';
+ if(!last.previous_failure)return '上一轮动作之前没有合格的异常记录';
+ if(!last.local_retry)return '异常后的动作未通过相同位置与轮廓连续性检查';
+ if(!last.measured_hold)return '新观测未确认有效持物';
+ if(last.verified_gain!=null && last.verified_gain<=0)return '与保持不动相比，近似模型没有给出正增益';
+ return '未通过经验写入条件，详见审计信息';
+}
+function strategiesSummary(){
+ if(manifest.variants)$('#protocol').textContent='关闭记忆时保留短期反馈。关闭反事实时不计算候选分数，也不能写入未经验证的经验。完整 RUA 的记忆只保留在本局内。';
+ $('#done').textContent=list.length+' / '+manifest.episodes.length+' 局';
+ $('#build').textContent='RUA '+manifest.rua.slice(0,8)+' · '+manifest.model;
+ for(const k of strategies){
+  const rows=list.filter(r=>r.policy===k);
+  const s=add($('#summary'),'div',null,'stat');
+  s.style.setProperty('--key',palette[k]);
+  add(s,'b',labels[k]);
+  const stats=add(s,'div',null,'metrics');
+  for(const [label,items] of [['正常',rows.filter(r=>r.condition==='clean')],['受扰组',rows.filter(r=>r.condition==='miss')],['恢复',rows.filter(r=>r.injected)]]){
+   const block=add(stats,'div');
+   add(block,'small',label);
+   add(block,'strong',tally(items));
+  }
+ }
+ for(const [id,s] of examples){
+  const opt=add($('#case'),'option',(task[s.task]||s.task)+'　·　'+pad(s.init));
+  opt.value=id;
+ }
+}
+function card(policy,r){
+ const a=add($('main'),'article');
+ a.style.setProperty('--key',palette[policy]);
+ const top=add(a,'header');
+ add(top,'h2',labels[policy]);
+ if(!r){add(top,'small','尚无完整记录');return}
+ add(top,'strong',r.success?'原生通过':'未通过',r.success?'good':'bad');
+ const v=add(a,'video');
+ v.preload='metadata';v.controls=true;v.playsInline=true;
+ v.src='videos/'+r.name+'.mp4';
+ v.setAttribute('aria-label',labels[policy]+' 双相机全程录像');
+ const counts=add(a,'div',null,'row result');
+ const calls=r.details.reduce((n,t)=>n+t.calls.length,r.mentions?1:0);
+ add(counts,'small',r.steps+' 控制步　·　'+r.turns+' 次决策　·　'+calls+' 个请求　·　'+(r.inference_ms/1000).toFixed(1)+' s');
+ add(counts,'a','打开 MP4').href=v.src;
+ const altered=r.details.reduce((n,t)=>n+t.injected_steps,0);
+ const fault=r.condition==='clean'?'正常工况':altered?'实际屏蔽闭爪 '+altered+' 步':'故障未触发';
+ add(a,'span',fault+'　·　'+(status[r.stop]||r.stop),altered?'amber':'muted');
+ const events=add(a,'div',null,'events');
+ const detail=add(a,'div',null,'turn');
+ const req=disclosure(a,'Qwen 的三张输入图、请求和实际回复');
+ const gallery=add(req,'div',null,'gallery');
+ const previews=['工作区相机','腕部相机','候选区域拼图'].map(title=>{
+  const fig=add(gallery,'figure');add(fig,'figcaption',title);
+  const open=add(fig,'a');open.target='_blank';open.rel='noopener';
+  const im=add(open,'img');im.alt=title;im.loading='lazy';
+  return im;
+ });
+ const transcript=add(req,'pre');
+ const diagnostics=disclosure(a,'审计信息 · 估计、动作过滤、记忆和执行回执');
+ const audit=add(diagnostics,'pre');
+ let selected=-1;
+ function show(i){
+  if(selected===i)return;
+  selected=i;
+  const t=r.details[i],ctx=t.calls.at(-1).context,exe=t.execution;
+  [...events.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  detail.replaceChildren();
+  const title=add(detail,'div',null,'row');
+  add(title,'b',t.choice);
+  add(title,'small','第 '+(i+1)+' 轮　·　'+t.start+' → '+t.end+' 步　·　'+(t.ms/1000).toFixed(2)+' s');
+  field(detail,'上轮状态',status[ctx.previous]||(ctx.previous==='none'?'初始观测':ctx.previous));
+  if(ctx.last_motion)field(detail,'运动反馈',ctx.last_motion.phase+'　位移 '+ctx.last_motion.moved_mm+' mm　开度变化 '+ctx.last_motion.jaw_delta_mm+' mm');
+  if(t.alternatives?.length)field(detail,'模型提案',t.alternatives.join(' / '));
+  if(ctx.visual_candidate)field(detail,'视觉候选',ctx.visual_candidate);
+  if(policy==='nocf')field(detail,'反事实比较','已关闭');
+  if(t.evaluated?.length)field(detail,'几何评分',t.evaluated.map(x=>x.name+' ('+x.geometry+')').join('　'));
+  if(policy==='nomem')field(detail,'恢复记忆','已关闭');
+  else if(t.memory)field(detail,'决策前记忆','已入库 '+t.memory.bank_size+' 条　召回 '+(t.memory.recalled||[]).length+' 条');
+  field(detail,'夹爪开度',t.frame.data.opening_mm+' → '+t.after.opening_mm+' mm　·　'+exe.stage+' / '+(status[exe.status]||exe.status));
+  if(t.memory_trace){
+   field(detail,'记忆审计',memoryDecision(t.memory_trace));
+   if(t.memory_trace.query_after_anomaly)field(detail,'异常后检索','返回 '+t.memory_trace.recalled_count+' 条');
+  }
+  if(exe.correction_mm)field(detail,'悬停校正',exe.correction_mm.join(', ')+' mm');
+  if(t.injected_steps)field(detail,'仅复盘可见','本轮干扰闭合 '+t.injected_steps+' 个控制步','amber');
+  const stem='inputs/'+r.name+'/'+pad(i)+'-';
+  previews.forEach((image,j)=>{image.parentElement.href=image.src=stem+j+'.png'});
+  transcript.textContent=code(r.mentions&&i===0?[r.mentions,...t.calls]:t.calls);
+  const {calls,frame,...other}=t;
+  audit.textContent=code({before:frame.data,...other});
+ }
+ r.details.forEach((t,i)=>{
+  const b=add(events,'button',(i+1)+' · '+(status[t.execution.status]||t.execution.status),t.injected_steps?'hit':'');
+  b.onclick=()=>{v.pause();v.currentTime=t.offset_s+.08;show(i)};
+ });
+ v.ontimeupdate=()=>{let i=0;r.details.forEach((t,j)=>{if(v.currentTime>=t.offset_s)i=j});show(i)};
+ show(0);
+}
+function videos(){return [...document.querySelectorAll('video')]}
+function pause(){videos().forEach(v=>v.pause())}
+function draw(){
+ pause();
+ const match=location.hash.slice(1).match(/^([A-Za-z0-9_-]+)-(clean|miss)$/);
+ const id=match&&examples.has(match[1])?match[1]:slug(list[0]||manifest.episodes[0]);
+ const cond=match?match[2]:(list[0]?.condition||'clean');
+ $('#case').value=id;
+ $('#case').onchange=()=>{location.hash=$('#case').value+'-'+cond};
+ for(const key of ['clean','miss']){
+  const btn=$('#'+key);
+  btn.setAttribute('aria-pressed',String(cond===key));
+  btn.onclick=()=>{location.hash=id+'-'+key};
+ }
+ const sample=examples.get(id);
+ const rows=list.filter(r=>slug(r)===id&&r.condition===cond);
+ const fingerprint=rows[0]?.initial?.slice(0,12);
+ const c=sample.case;
+ const goal=rows[0]?.details[0]?.calls[0]?.context?.goal;
+ $('#description').textContent=c.suite+' / '+pad(c.task_index)+' · 初态 '+pad(sample.init)+' · 上限 '+c.limit+' 步'+(fingerprint?' · 初始观测 '+fingerprint:'')+(goal?'　/　'+goal:'');
+ $('main').replaceChildren();
+ for(const k of strategies)card(k,rows.find(r=>r.policy===k));
+}
+$('#show').onclick=()=>videos().forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});
+$('#pause').onclick=pause;
+window.addEventListener('hashchange',draw);
+strategiesSummary();draw();
+</script>
+</body>
+</html>

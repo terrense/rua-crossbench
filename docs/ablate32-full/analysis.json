@@ -1,0 +1,149 @@
+{
+  "build": "3c827acc077f67e060825838532bc37d7b0e5ef7",
+  "resources": {
+    "server_mib": 1192,
+    "eval_mib": 1629,
+    "vram_device_mib": 2075,
+    "min_free_mib": 968,
+    "samples": 294
+  },
+  "policies": {
+    "bare": {
+      "totals": {
+        "trials": 8,
+        "passed": 0,
+        "calls": 64,
+        "turns": 64,
+        "inference_ms": 516432,
+        "max_credits": 0,
+        "injected": 4,
+        "passed_after_injection": 0,
+        "grip_lift_receipt": 6
+      },
+      "statuses": {
+        "blocked": 16,
+        "empty_closure": 4,
+        "reached": 8,
+        "insufficient_budget": 32,
+        "close_unconfirmed": 4
+      },
+      "memory": {}
+    },
+    "nocf": {
+      "totals": {
+        "trials": 8,
+        "passed": 1,
+        "calls": 116,
+        "turns": 54,
+        "inference_ms": 984835,
+        "max_credits": 0,
+        "injected": 4,
+        "passed_after_injection": 0,
+        "unobserved_final": 8,
+        "reads_with_nonempty_bank": 0,
+        "following_anomaly": 28,
+        "grip_lift_receipt": 4,
+        "transport_calls": 3
+      },
+      "statuses": {
+        "blocked": 12,
+        "empty_closure": 7,
+        "insufficient_budget": 4,
+        "reached": 26,
+        "close_unconfirmed": 4,
+        "interrupted_by_predicate": 1
+      },
+      "memory": {
+        "no_matching_local_retry": 28
+      }
+    },
+    "nomem": {
+      "totals": {
+        "trials": 8,
+        "passed": 1,
+        "calls": 114,
+        "turns": 53,
+        "inference_ms": 1068089,
+        "max_credits": 0,
+        "injected": 4,
+        "passed_after_injection": 0,
+        "grip_lift_receipt": 5,
+        "unobserved_final": 8,
+        "transport_gap_stop": 1,
+        "transport_calls": 4,
+        "following_anomaly": 27
+      },
+      "statuses": {
+        "reached": 25,
+        "empty_closure": 9,
+        "blocked": 11,
+        "insufficient_budget": 3,
+        "close_unconfirmed": 4,
+        "interrupted_by_predicate": 1
+      },
+      "memory": {
+        "no_matching_local_retry": 27
+      }
+    },
+    "rua": {
+      "totals": {
+        "trials": 8,
+        "passed": 1,
+        "calls": 114,
+        "turns": 53,
+        "inference_ms": 994268,
+        "max_credits": 0,
+        "injected": 4,
+        "passed_after_injection": 0,
+        "grip_lift_receipt": 5,
+        "unobserved_final": 8,
+        "transport_gap_stop": 1,
+        "transport_calls": 4,
+        "reads_with_nonempty_bank": 0,
+        "following_anomaly": 27
+      },
+      "statuses": {
+        "reached": 25,
+        "empty_closure": 9,
+        "blocked": 11,
+        "insufficient_budget": 3,
+        "close_unconfirmed": 4,
+        "interrupted_by_predicate": 1
+      },
+      "memory": {
+        "no_matching_local_retry": 27
+      }
+    }
+  },
+  "paired": {
+    "nomem": {
+      "paired": 8,
+      "equal_control": 8,
+      "equal_prompts": 7,
+      "delta": {
+        "0": 8
+      }
+    },
+    "nocf": {
+      "paired": 8,
+      "equal_control": 6,
+      "equal_prompts": 0,
+      "delta": {
+        "0": 8
+      }
+    }
+  },
+  "distinct_cf_outcomes": {
+    "disagree": 4,
+    "unscored": 17,
+    "agree": 3,
+    "abstain": 2
+  },
+  "paired_prefix_matches": 16,
+  "before_handshake": "856d321bf01219120c8b6b277bc0f197e999e4c8dcdb07d0a468b8d7150896e8",
+  "resume_handshake": "06124402a2fa66e8ce511421329e56c0c64e80ec589571cc3b75f95607f80d14",
+  "inference_s": 3563.624,
+  "calls": 408,
+  "controls": 7226,
+  "total_decisions": 224
+}

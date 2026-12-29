@@ -1,0 +1,3 @@
+﻿full,other,decision,matched_proposals,full_choice,other_choice,score_full,score_other,full_result,other_result,full_edits,other_edits,full_gap,other_gap,proposal_full,proposal_other
+bowl-10-clean-rua,bowl-10-clean-nocf,1,True,rim_2,grasp_5,0,-2,lift/reached,descend/blocked,0,0,7,79,5c50b3ce33abb9bc55258c3debd57b0dd223218d094055c335c5bcda3380cc7d,5c50b3ce33abb9bc55258c3debd57b0dd223218d094055c335c5bcda3380cc7d
+bowl-10-miss-rua,bowl-10-miss-nocf,1,True,rim_2,grasp_5,0,-2,close/close_unconfirmed,descend/blocked,13,0,80,79,5c50b3ce33abb9bc55258c3debd57b0dd223218d094055c335c5bcda3380cc7d,5c50b3ce33abb9bc55258c3debd57b0dd223218d094055c335c5bcda3380cc7d

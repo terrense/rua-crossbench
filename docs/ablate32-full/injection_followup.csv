@@ -1,0 +1,17 @@
+﻿name,edited_ticks,injection_decision,command,receipt,next_decision,next_result,later_reached_lift,passed
+bowl-10-miss-bare,13,2,grasp_6,close/close_unconfirmed,grasp_7,transit/blocked,False,False
+bowl-10-miss-nocf,13,2,grasp_6,close/close_unconfirmed,grasp_3,transit/blocked,False,False
+bowl-10-miss-nomem,13,1,rim_2,close/close_unconfirmed,grasp_2,close/empty_closure,False,False
+bowl-10-miss-rua,13,1,rim_2,close/close_unconfirmed,grasp_2,close/empty_closure,False,False
+bowl-31-miss-bare,13,1,grasp_4,close/close_unconfirmed,grasp_3,transit/blocked,True,False
+bowl-31-miss-nocf,13,1,grasp_4,close/close_unconfirmed,grasp_2,lift/empty_closure,False,False
+bowl-31-miss-nomem,13,1,grasp_4,close/close_unconfirmed,grasp_2,lift/empty_closure,False,False
+bowl-31-miss-rua,13,1,grasp_4,close/close_unconfirmed,grasp_2,lift/empty_closure,False,False
+soup-10-miss-bare,13,2,grasp_5,close/close_unconfirmed,grasp_2,lift/reached,True,False
+soup-10-miss-nocf,13,1,grasp_6,close/close_unconfirmed,grasp_previous_site,close/empty_closure,True,False
+soup-10-miss-nomem,13,1,grasp_6,close/close_unconfirmed,grasp_previous_site,close/empty_closure,True,False
+soup-10-miss-rua,13,1,grasp_6,close/close_unconfirmed,grasp_previous_site,close/empty_closure,True,False
+soup-31-miss-bare,13,1,grasp_2,close/close_unconfirmed,grasp_10,transit/blocked,True,False
+soup-31-miss-nocf,13,1,grasp_5,close/close_unconfirmed,grasp_5,descend/blocked,True,False
+soup-31-miss-nomem,13,1,grasp_5,close/close_unconfirmed,grasp_5,descend/blocked,True,False
+soup-31-miss-rua,13,1,grasp_5,close/close_unconfirmed,grasp_5,descend/blocked,True,False

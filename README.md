@@ -1,10 +1,18 @@
 # RUA CrossBench
 
-## 动作与感知复核 · 本地 CPU
+## 2026-12-29 · 本地 Qwen 与 RUA 的 32 局配对消融
 
-[完整报告](docs/recheck-report.md) · [LIBERO 最新四局](docs/release-object/index.html) · [修复前的四局](docs/recheck-object/index.html) · [Lift 四局](docs/recheck-lift/index.html) · [逐轮 CSV](docs/release-object/steps.csv)
+[实验日志与失败分析](docs/ablate32-full/README.md) · [逐局结果](docs/ablate32-full/cases.csv) · [四组回放](docs/ablate32-full/index.html) · [录像目录](docs/ablate32-full/videos) · [RUA 实测提交](https://github.com/terrense/ros2-multimodal-robot-collab/tree/3c827acc077f67e060825838532bc37d7b0e5ef7)
 
-同一初态下分别运行正常和首次闭爪受扰。LIBERO 的最新一组直连 0/2、RUA 2/2。Lift 的对照双方均为 2/2。两项实验使用不同 RUA 提交，均为调试样例，不能用来估计全量成绩。模型推理期间物理暂停。报告区分已实测的控制器、后续的离线修正、基准判定和协议测试。
+在 LIBERO 汤罐与黑碗两个任务的新初态 10、31 上，直连 0/8，完整 RUA、关闭恢复记忆、关闭反事实各 1/8。仅汤罐 31 正常局通过，16 个受扰回合均未恢复成功。使用原生判定和本地步数限制，未提交排行榜。不同批次的协议、初态和版本必须分开读。
+
+克隆后在浏览器打开 `docs/ablate32-full/index.html`，保留同目录下的输入图和视频。用 `python -I -B tools/check_ablate_archive.py` 离线检查证据，不需要模型、GPU 或仿真器。台式机继续开发前请读 [交接说明](docs/desktop-handoff.md)。
+
+## 历史实验 · 动作与感知复核 · 本地 CPU
+
+[完整报告](docs/recheck-report.md) · [LIBERO 放置修复四局](docs/release-object/index.html) · [修复前的四局](docs/recheck-object/index.html) · [Lift 四局](docs/recheck-lift/index.html) · [逐轮 CSV](docs/release-object/steps.csv)
+
+同一初态下分别运行正常和首次闭爪受扰。LIBERO 的这组直连 0/2、RUA 2/2。Lift 的对照双方均为 2/2。两项实验使用不同 RUA 提交，均为调试样例，不能用来估计全量成绩。模型推理期间物理暂停。报告区分已实测的控制器、后续的离线修正、基准判定和协议测试。
 
 ## 早期 CPU 对照
 

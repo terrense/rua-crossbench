@@ -1,0 +1,17 @@
+﻿clean,controls_match,miss,packets_match,prefix_packets,prefix_ticks
+soup-10-clean-nomem,True,soup-10-miss-nomem,True,3,41
+soup-10-clean-nocf,True,soup-10-miss-nocf,True,3,41
+soup-10-clean-rua,True,soup-10-miss-rua,True,3,41
+soup-10-clean-bare,True,soup-10-miss-bare,True,2,102
+bowl-10-clean-nocf,True,bowl-10-miss-nocf,True,5,111
+bowl-10-clean-rua,True,bowl-10-miss-rua,True,3,47
+bowl-10-clean-bare,True,bowl-10-miss-bare,True,2,111
+bowl-10-clean-nomem,True,bowl-10-miss-nomem,True,3,47
+soup-31-clean-rua,True,soup-31-miss-rua,True,3,45
+soup-31-clean-bare,True,soup-31-miss-bare,True,1,32
+soup-31-clean-nomem,True,soup-31-miss-nomem,True,3,45
+soup-31-clean-nocf,True,soup-31-miss-nocf,True,3,45
+bowl-31-clean-bare,True,bowl-31-miss-bare,True,1,43
+bowl-31-clean-nomem,True,bowl-31-miss-nomem,True,3,43
+bowl-31-clean-nocf,True,bowl-31-miss-nocf,True,3,43
+bowl-31-clean-rua,True,bowl-31-miss-rua,True,3,43

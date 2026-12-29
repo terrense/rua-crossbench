@@ -7,6 +7,8 @@ on:
       - "docs/recheck-*/**"
       - "docs/release-object/**"
       - "tools/check_single.py"
+      - "tools/check_ablate_archive.py"
+      - "docs/ablate32-full/**"
       - ".github/workflows/evidence.yml"
   pull_request:
   workflow_dispatch:
@@ -22,3 +24,5 @@ jobs:
           persist-credentials: false
       - name: Check evidence with the runner's Python standard library
         run: python3 -I -B tools/check_single.py
+      - name: Verify 32 paired CPU episodes and media
+        run: python3 -I -B tools/check_ablate_archive.py

@@ -1,0 +1,17 @@
+﻿all_controls_equal,first_action_divergence,full,model_requests_equal,other,pass_delta
+True,,soup-10-clean-rua,True,soup-10-clean-nomem,0
+True,,soup-10-clean-rua,False,soup-10-clean-nocf,0
+True,,soup-10-miss-rua,True,soup-10-miss-nomem,0
+True,,soup-10-miss-rua,False,soup-10-miss-nocf,0
+True,,bowl-10-clean-rua,True,bowl-10-clean-nomem,0
+False,1,bowl-10-clean-rua,False,bowl-10-clean-nocf,0
+True,,bowl-10-miss-rua,True,bowl-10-miss-nomem,0
+False,1,bowl-10-miss-rua,False,bowl-10-miss-nocf,0
+True,,soup-31-clean-rua,True,soup-31-clean-nomem,0
+True,,soup-31-clean-rua,False,soup-31-clean-nocf,0
+True,,soup-31-miss-rua,True,soup-31-miss-nomem,0
+True,,soup-31-miss-rua,False,soup-31-miss-nocf,0
+True,,bowl-31-clean-rua,True,bowl-31-clean-nomem,0
+True,,bowl-31-clean-rua,False,bowl-31-clean-nocf,0
+True,,bowl-31-miss-rua,False,bowl-31-miss-nomem,0
+True,,bowl-31-miss-rua,False,bowl-31-miss-nocf,0

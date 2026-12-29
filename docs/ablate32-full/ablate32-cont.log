@@ -1,0 +1,303 @@
+PROBES 2 [29, 29]
+END 1 soup-10-clean-rua False decision_limit
+END 2 soup-10-clean-bare False decision_limit
+START 3 soup-10-clean-nomem 2026-12-29T13:20:58+0800
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python <WORK>\lib\robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-10-clean-nomem 0 54 grasp_6 empty_closure 0
+soup-10-clean-nomem 1 103 grasp_5 blocked 0
+soup-10-clean-nomem 2 190 grasp_2 reached 0
+soup-10-clean-nomem 3 215 release_1 blocked 0
+soup-10-clean-nomem 4 223 move_x- reached 0
+soup-10-clean-nomem 5 229 move_x- reached 0
+soup-10-clean-nomem 6 235 move_x- reached 0
+soup-10-clean-nomem 7 242 move_x- reached 0
+END 3 soup-10-clean-nomem False decision_limit
+START 4 soup-10-clean-nocf 2026-12-29T13:24:52+0800
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-10-clean-nocf 0 54 grasp_6 empty_closure 0
+soup-10-clean-nocf 1 103 grasp_5 blocked 0
+soup-10-clean-nocf 2 190 grasp_2 reached 0
+soup-10-clean-nocf 3 215 release_1 blocked 0
+soup-10-clean-nocf 4 223 move_x- reached 0
+soup-10-clean-nocf 5 229 move_x- reached 0
+soup-10-clean-nocf 6 235 move_x- reached 0
+soup-10-clean-nocf 7 242 move_x- reached 0
+END 4 soup-10-clean-nocf False decision_limit
+START 5 soup-10-miss-nomem 2026-12-29T13:28:01+0800
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-10-miss-nomem 0 54 grasp_6 close_unconfirmed 13
+soup-10-miss-nomem 1 97 grasp_previous_site empty_closure 0
+soup-10-miss-nomem 2 147 grasp_5 blocked 0
+soup-10-miss-nomem 3 239 grasp_2 reached 0
+soup-10-miss-nomem 4 264 release_1 blocked 0
+soup-10-miss-nomem 5 273 move_x- reached 0
+soup-10-miss-nomem 6 279 move_x- reached 0
+END 5 soup-10-miss-nomem False budget
+START 6 soup-10-miss-nocf 2026-12-29T13:30:44+0800
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-10-miss-nocf 0 54 grasp_6 close_unconfirmed 13
+soup-10-miss-nocf 1 97 grasp_previous_site empty_closure 0
+soup-10-miss-nocf 2 147 grasp_5 blocked 0
+soup-10-miss-nocf 3 239 grasp_2 reached 0
+soup-10-miss-nocf 4 264 release_1 blocked 0
+soup-10-miss-nocf 5 273 move_x- reached 0
+soup-10-miss-nocf 6 279 move_x- reached 0
+END 6 soup-10-miss-nocf False budget
+START 7 soup-10-miss-rua 2026-12-29T13:33:06+0800
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-10-miss-rua 0 54 grasp_6 close_unconfirmed 13
+soup-10-miss-rua 1 97 grasp_previous_site empty_closure 0
+soup-10-miss-rua 2 147 grasp_5 blocked 0
+soup-10-miss-rua 3 239 grasp_2 reached 0
+soup-10-miss-rua 4 264 release_1 blocked 0
+soup-10-miss-rua 5 273 move_x- reached 0
+soup-10-miss-rua 6 279 move_x- reached 0
+END 7 soup-10-miss-rua False budget
+START 8 soup-10-miss-bare 2026-12-29T13:35:38+0800
+soup-10-miss-bare 0 47 grasp_5 blocked 0
+soup-10-miss-bare 1 115 grasp_5 close_unconfirmed 13
+soup-10-miss-bare 2 219 grasp_2 reached 0
+soup-10-miss-bare 3 256 grasp_5 insufficient_budget 0
+soup-10-miss-bare 4 257 grasp_5 insufficient_budget 0
+soup-10-miss-bare 5 258 grasp_2 insufficient_budget 0
+soup-10-miss-bare 6 259 grasp_4 insufficient_budget 0
+soup-10-miss-bare 7 260 grasp_5 insufficient_budget 0
+END 8 soup-10-miss-bare False decision_limit
+START 9 bowl-10-clean-bare 2026-12-29T13:36:53+0800
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+bowl-10-clean-bare 0 41 grasp_5 blocked 0
+bowl-10-clean-bare 1 124 grasp_6 empty_closure 0
+bowl-10-clean-bare 2 195 grasp_4 reached 0
+bowl-10-clean-bare 3 196 grasp_5 insufficient_budget 0
+bowl-10-clean-bare 4 197 grasp_5 insufficient_budget 0
+bowl-10-clean-bare 5 198 grasp_5 insufficient_budget 0
+bowl-10-clean-bare 6 199 grasp_6 insufficient_budget 0
+bowl-10-clean-bare 7 200 grasp_6 insufficient_budget 0
+END 9 bowl-10-clean-bare False decision_limit
+START 10 bowl-10-clean-nomem 2026-12-29T13:38:12+0800
+phrases {'destination': 'plate', 'subject': 'black bowl'}
+bowl-10-clean-nomem 0 78 rim_2 reached 0
+bowl-10-clean-nomem 1 92 release_1 empty_closure 0
+bowl-10-clean-nomem 2 125 grasp_4 blocked 0
+bowl-10-clean-nomem 3 206 grasp_6 empty_closure 0
+bowl-10-clean-nomem 4 220 move_x- insufficient_budget 0
+END 10 bowl-10-clean-nomem False horizon
+START 11 bowl-10-clean-nocf 2026-12-29T13:40:45+0800
+phrases {'destination': 'plate', 'subject': 'black bowl'}
+bowl-10-clean-nocf 0 41 grasp_5 blocked 0
+bowl-10-clean-nocf 1 124 grasp_6 empty_closure 0
+bowl-10-clean-nocf 2 157 grasp_3 blocked 0
+bowl-10-clean-nocf 3 194 grasp_5 insufficient_budget 0
+bowl-10-clean-nocf 4 201 move_x- reached 0
+bowl-10-clean-nocf 5 210 move_x+ reached 0
+bowl-10-clean-nocf 6 219 move_x- reached 0
+END 11 bowl-10-clean-nocf False budget
+START 12 bowl-10-clean-rua 2026-12-29T13:43:20+0800
+phrases {'destination': 'plate', 'subject': 'black bowl'}
+bowl-10-clean-rua 0 78 rim_2 reached 0
+bowl-10-clean-rua 1 92 release_1 empty_closure 0
+bowl-10-clean-rua 2 125 grasp_4 blocked 0
+bowl-10-clean-rua 3 206 grasp_6 empty_closure 0
+bowl-10-clean-rua 4 220 move_x- insufficient_budget 0
+END 12 bowl-10-clean-rua False horizon
+START 13 bowl-10-miss-nocf 2026-12-29T13:45:25+0800
+phrases {'destination': 'plate', 'subject': 'black bowl'}
+bowl-10-miss-nocf 0 41 grasp_5 blocked 0
+bowl-10-miss-nocf 1 124 grasp_6 close_unconfirmed 13
+bowl-10-miss-nocf 2 156 grasp_3 blocked 0
+bowl-10-miss-nocf 3 194 grasp_5 insufficient_budget 0
+bowl-10-miss-nocf 4 201 move_x- reached 0
+bowl-10-miss-nocf 5 210 move_x+ reached 0
+bowl-10-miss-nocf 6 219 move_x- reached 0
+END 13 bowl-10-miss-nocf False budget
+START 14 bowl-10-miss-rua 2026-12-29T13:48:01+0800
+phrases {'destination': 'plate', 'subject': 'black bowl'}
+bowl-10-miss-rua 0 60 rim_2 close_unconfirmed 13
+bowl-10-miss-rua 1 115 grasp_2 empty_closure 0
+bowl-10-miss-rua 2 162 grasp_2 blocked 0
+bowl-10-miss-rua 3 192 grasp_3 blocked 0
+bowl-10-miss-rua 4 200 move_x- reached 0
+bowl-10-miss-rua 5 209 move_x+ reached 0
+bowl-10-miss-rua 6 218 move_x- reached 0
+bowl-10-miss-rua 7 220 wait reached 0
+END 14 bowl-10-miss-rua False horizon
+START 15 bowl-10-miss-bare 2026-12-29T13:50:45+0800
+bowl-10-miss-bare 0 41 grasp_5 blocked 0
+bowl-10-miss-bare 1 124 grasp_6 close_unconfirmed 13
+bowl-10-miss-bare 2 153 grasp_7 blocked 0
+bowl-10-miss-bare 3 169 grasp_6 blocked 0
+bowl-10-miss-bare 4 170 grasp_5 insufficient_budget 0
+bowl-10-miss-bare 5 171 grasp_5 insufficient_budget 0
+bowl-10-miss-bare 6 194 grasp_5 insufficient_budget 0
+bowl-10-miss-bare 7 195 grasp_4 insufficient_budget 0
+END 15 bowl-10-miss-bare False decision_limit
+START 16 bowl-10-miss-nomem 2026-12-29T13:51:53+0800
+phrases {'destination': 'plate', 'subject': 'black bowl'}
+bowl-10-miss-nomem 0 60 rim_2 close_unconfirmed 13
+bowl-10-miss-nomem 1 115 grasp_2 empty_closure 0
+bowl-10-miss-nomem 2 162 grasp_2 blocked 0
+bowl-10-miss-nomem 3 192 grasp_3 blocked 0
+bowl-10-miss-nomem 4 200 move_x- reached 0
+bowl-10-miss-nomem 5 209 move_x+ reached 0
+bowl-10-miss-nomem 6 218 move_x- reached 0
+bowl-10-miss-nomem 7 220 wait reached 0
+END 16 bowl-10-miss-nomem False horizon
+START 17 soup-31-clean-nomem 2026-12-29T13:54:42+0800
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-31-clean-nomem 0 74 grasp_5 reached 0
+soup-31-clean-nomem 1 130 release_1 interrupted_by_predicate 0
+END 17 soup-31-clean-nomem True predicate
+START 18 soup-31-clean-nocf 2026-12-29T13:55:31+0800
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-31-clean-nocf 0 74 grasp_5 reached 0
+soup-31-clean-nocf 1 130 release_1 interrupted_by_predicate 0
+END 18 soup-31-clean-nocf True predicate
+START 19 soup-31-clean-rua 2026-12-29T13:56:11+0800
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-31-clean-rua 0 74 grasp_5 reached 0
+soup-31-clean-rua 1 130 release_1 interrupted_by_predicate 0
+END 19 soup-31-clean-rua True predicate
+START 20 soup-31-clean-bare 2026-12-29T13:56:52+0800
+soup-31-clean-bare 0 64 grasp_2 reached 0
+soup-31-clean-bare 1 92 grasp_5 blocked 0
+soup-31-clean-bare 2 119 grasp_5 blocked 0
+soup-31-clean-bare 3 169 grasp_2 blocked 0
+soup-31-clean-bare 4 225 grasp_1 blocked 0
+soup-31-clean-bare 5 226 grasp_2 insufficient_budget 0
+soup-31-clean-bare 6 227 grasp_2 insufficient_budget 0
+soup-31-clean-bare 7 254 grasp_1 insufficient_budget 0
+END 20 soup-31-clean-bare False decision_limit
+START 21 soup-31-miss-rua 2026-12-29T13:57:57+0800
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-31-miss-rua 0 58 grasp_5 close_unconfirmed 13
+soup-31-miss-rua 1 113 grasp_5 blocked 0
+soup-31-miss-rua 2 143 grasp_7 blocked 0
+soup-31-miss-rua 3 173 grasp_5 blocked 0
+soup-31-miss-rua 4 260 grasp_2 reached 0
+soup-31-miss-rua 5 268 move_x- reached 0
+soup-31-miss-rua 6 274 move_x- reached 0
+soup-31-miss-rua 7 280 move_x- insufficient_budget 0
+END 21 soup-31-miss-rua False horizon
+START 22 soup-31-miss-bare 2026-12-29T14:00:21+0800
+soup-31-miss-bare 0 45 grasp_2 close_unconfirmed 13
+soup-31-miss-bare 1 92 grasp_10 blocked 0
+soup-31-miss-bare 2 172 grasp_2 reached 0
+soup-31-miss-bare 3 200 grasp_5 blocked 0
+soup-31-miss-bare 4 226 grasp_5 blocked 0
+soup-31-miss-bare 5 227 grasp_2 insufficient_budget 0
+soup-31-miss-bare 6 228 grasp_5 insufficient_budget 0
+soup-31-miss-bare 7 229 grasp_6 insufficient_budget 0
+END 22 soup-31-miss-bare False decision_limit
+START 23 soup-31-miss-nomem 2026-12-29T14:01:32+0800
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-31-miss-nomem 0 58 grasp_5 close_unconfirmed 13
+soup-31-miss-nomem 1 113 grasp_5 blocked 0
+soup-31-miss-nomem 2 143 grasp_7 blocked 0
+soup-31-miss-nomem 3 173 grasp_5 blocked 0
+soup-31-miss-nomem 4 260 grasp_2 reached 0
+soup-31-miss-nomem 5 268 move_x- reached 0
+soup-31-miss-nomem 6 274 move_x- reached 0
+soup-31-miss-nomem 7 280 move_x- insufficient_budget 0
+END 23 soup-31-miss-nomem False horizon
+START 24 soup-31-miss-nocf 2026-12-29T14:03:55+0800
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-31-miss-nocf 0 58 grasp_5 close_unconfirmed 13
+soup-31-miss-nocf 1 113 grasp_5 blocked 0
+soup-31-miss-nocf 2 143 grasp_7 blocked 0
+soup-31-miss-nocf 3 173 grasp_5 blocked 0
+soup-31-miss-nocf 4 260 grasp_2 reached 0
+soup-31-miss-nocf 5 268 move_x- reached 0
+soup-31-miss-nocf 6 274 move_x- reached 0
+soup-31-miss-nocf 7 280 move_x- insufficient_budget 0
+END 24 soup-31-miss-nocf False horizon
+START 25 bowl-31-clean-nocf 2026-12-29T14:06:18+0800
+phrases {'destination': 'plate', 'subject': 'black bowl'}
+bowl-31-clean-nocf 0 56 grasp_4 empty_closure 0
+bowl-31-clean-nocf 1 137 grasp_4 empty_closure 0
+bowl-31-clean-nocf 2 177 grasp_5 blocked 0
+bowl-31-clean-nocf 3 187 move_x- reached 0
+bowl-31-clean-nocf 4 194 move_x- reached 0
+bowl-31-clean-nocf 5 205 move_x+ reached 0
+bowl-31-clean-nocf 6 215 move_x- reached 0
+bowl-31-clean-nocf 7 220 move_x+ insufficient_budget 0
+END 25 bowl-31-clean-nocf False horizon
+START 26 bowl-31-clean-rua 2026-12-29T14:08:36+0800
+phrases {'destination': 'plate', 'subject': 'black bowl'}
+bowl-31-clean-rua 0 56 grasp_4 empty_closure 0
+bowl-31-clean-rua 1 137 grasp_4 empty_closure 0
+bowl-31-clean-rua 2 177 grasp_5 blocked 0
+bowl-31-clean-rua 3 187 move_x- reached 0
+bowl-31-clean-rua 4 194 move_x- reached 0
+bowl-31-clean-rua 5 205 move_x+ reached 0
+bowl-31-clean-rua 6 215 move_x- reached 0
+bowl-31-clean-rua 7 220 move_x+ insufficient_budget 0
+END 26 bowl-31-clean-rua False horizon
+START 27 bowl-31-clean-bare 2026-12-29T14:11:24+0800
+bowl-31-clean-bare 0 56 grasp_4 empty_closure 0
+bowl-31-clean-bare 1 114 grasp_1 blocked 0
+bowl-31-clean-bare 2 176 grasp_1 blocked 0
+bowl-31-clean-bare 3 177 grasp_5 insufficient_budget 0
+bowl-31-clean-bare 4 178 grasp_5 insufficient_budget 0
+bowl-31-clean-bare 5 179 grasp_8 insufficient_budget 0
+bowl-31-clean-bare 6 180 grasp_8 insufficient_budget 0
+bowl-31-clean-bare 7 181 grasp_5 insufficient_budget 0
+END 27 bowl-31-clean-bare False decision_limit
+START 28 bowl-31-clean-nomem 2026-12-29T14:12:54+0800
+phrases {'destination': 'plate', 'subject': 'black bowl'}
+bowl-31-clean-nomem 0 56 grasp_4 empty_closure 0
+bowl-31-clean-nomem 1 137 grasp_4 empty_closure 0
+bowl-31-clean-nomem 2 177 grasp_5 blocked 0
+bowl-31-clean-nomem 3 187 move_x- reached 0
+bowl-31-clean-nomem 4 194 move_x- reached 0
+bowl-31-clean-nomem 5 205 move_x+ reached 0
+bowl-31-clean-nomem 6 215 move_x- reached 0
+bowl-31-clean-nomem 7 220 move_x+ insufficient_budget 0
+END 28 bowl-31-clean-nomem False horizon
+START 29 bowl-31-miss-bare 2026-12-29T14:16:07+0800
+bowl-31-miss-bare 0 56 grasp_4 close_unconfirmed 13
+bowl-31-miss-bare 1 93 grasp_3 blocked 0
+bowl-31-miss-bare 2 152 grasp_5 reached 0
+bowl-31-miss-bare 3 162 move_x- reached 0
+bowl-31-miss-bare 4 209 grasp_4 empty_closure 0
+bowl-31-miss-bare 5 217 move_x- reached 0
+bowl-31-miss-bare 6 218 move_x- insufficient_budget 0
+bowl-31-miss-bare 7 219 move_x- insufficient_budget 0
+END 29 bowl-31-miss-bare False decision_limit
+START 30 bowl-31-miss-nomem 2026-12-29T14:17:29+0800
+phrases {'destination': 'plate', 'subject': 'black bowl'}
+bowl-31-miss-nomem 0 56 grasp_4 close_unconfirmed 13
+bowl-31-miss-nomem 1 137 grasp_2 empty_closure 0
+bowl-31-miss-nomem 2 191 grasp_4 empty_closure 0
+bowl-31-miss-nomem 3 199 move_x- reached 0
+bowl-31-miss-nomem 4 205 move_x- reached 0
+bowl-31-miss-nomem 5 212 move_x- reached 0
+bowl-31-miss-nomem 6 219 move_x- reached 0
+END 30 bowl-31-miss-nomem False budget
+START 31 bowl-31-miss-nocf 2026-12-29T14:20:28+0800
+phrases {'destination': 'plate', 'subject': 'black bowl'}
+bowl-31-miss-nocf 0 56 grasp_4 close_unconfirmed 13
+bowl-31-miss-nocf 1 137 grasp_2 empty_closure 0
+bowl-31-miss-nocf 2 191 grasp_4 empty_closure 0
+bowl-31-miss-nocf 3 199 move_x- reached 0
+bowl-31-miss-nocf 4 205 move_x- reached 0
+bowl-31-miss-nocf 5 212 move_x- reached 0
+bowl-31-miss-nocf 6 219 move_x- reached 0
+END 31 bowl-31-miss-nocf False budget
+START 32 bowl-31-miss-rua 2026-12-29T14:23:39+0800
+phrases {'destination': 'plate', 'subject': 'black bowl'}
+bowl-31-miss-rua 0 56 grasp_4 close_unconfirmed 13
+bowl-31-miss-rua 1 137 grasp_2 empty_closure 0
+bowl-31-miss-rua 2 191 grasp_4 empty_closure 0
+bowl-31-miss-rua 3 199 move_x- reached 0
+bowl-31-miss-rua 4 205 move_x- reached 0
+bowl-31-miss-rua 5 212 move_x- reached 0
+bowl-31-miss-rua 6 219 move_x- reached 0
+END 32 bowl-31-miss-rua False budget
+COMPLETE 32

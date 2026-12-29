@@ -1,0 +1,15 @@
+﻿full,variant,raw_frames_changed,peak_changed_pixels,peak_channel_delta,model_image_diffs_turn_camera_pixels_peak
+soup-10-clean-rua,soup-10-clean-nomem,0,0,0,[]
+soup-10-clean-rua,soup-10-clean-nocf,0,0,0,[]
+soup-10-miss-rua,soup-10-miss-nomem,0,0,0,[]
+soup-10-miss-rua,soup-10-miss-nocf,0,0,0,[]
+bowl-10-clean-rua,bowl-10-clean-nomem,13,6,1,[]
+bowl-10-miss-rua,bowl-10-miss-nomem,31,6,1,[]
+soup-31-clean-rua,soup-31-clean-nomem,0,0,0,[]
+soup-31-clean-rua,soup-31-clean-nocf,0,0,0,[]
+soup-31-miss-rua,soup-31-miss-nomem,0,0,0,[]
+soup-31-miss-rua,soup-31-miss-nocf,0,0,0,[]
+bowl-31-clean-rua,bowl-31-clean-nomem,24,3,1,[]
+bowl-31-clean-rua,bowl-31-clean-nocf,32,2,1,[]
+bowl-31-miss-rua,bowl-31-miss-nomem,26,3,1,"[(4, 0, 2, 1)]"
+bowl-31-miss-rua,bowl-31-miss-nocf,22,2,1,"[(4, 0, 2, 1)]"

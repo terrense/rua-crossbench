@@ -1,0 +1,63 @@
+soup-10-clean-rua | 243 sensor frames | 554 MP4 frames | decision_limit
+soup-10-clean-bare | 261 sensor frames | 572 MP4 frames | decision_limit
+2/32 episodes available at <WORK>\ablate32-view
+soup-10-clean-nomem | 243 sensor frames | 554 MP4 frames | decision_limit
+3/32 episodes available at <WORK>\ablate32-view
+soup-10-clean-nocf | 243 sensor frames | 554 MP4 frames | decision_limit
+4/32 episodes available at <WORK>\ablate32-view
+soup-10-miss-nomem | 280 sensor frames | 565 MP4 frames | budget
+5/32 episodes available at <WORK>\ablate32-view
+soup-10-miss-nocf | 280 sensor frames | 565 MP4 frames | budget
+6/32 episodes available at <WORK>\ablate32-view
+soup-10-miss-rua | 280 sensor frames | 565 MP4 frames | budget
+7/32 episodes available at <WORK>\ablate32-view
+soup-10-miss-bare | 261 sensor frames | 579 MP4 frames | decision_limit
+8/32 episodes available at <WORK>\ablate32-view
+bowl-10-clean-bare | 201 sensor frames | 512 MP4 frames | decision_limit
+9/32 episodes available at <WORK>\ablate32-view
+bowl-10-clean-nomem | 221 sensor frames | 433 MP4 frames | horizon
+10/32 episodes available at <WORK>\ablate32-view
+bowl-10-clean-nocf | 220 sensor frames | 498 MP4 frames | budget
+11/32 episodes available at <WORK>\ablate32-view
+bowl-10-clean-rua | 221 sensor frames | 433 MP4 frames | horizon
+12/32 episodes available at <WORK>\ablate32-view
+bowl-10-miss-nocf | 220 sensor frames | 505 MP4 frames | budget
+13/32 episodes available at <WORK>\ablate32-view
+bowl-10-miss-rua | 221 sensor frames | 539 MP4 frames | horizon
+14/32 episodes available at <WORK>\ablate32-view
+bowl-10-miss-bare | 196 sensor frames | 514 MP4 frames | decision_limit
+15/32 episodes available at <WORK>\ablate32-view
+bowl-10-miss-nomem | 221 sensor frames | 539 MP4 frames | horizon
+16/32 episodes available at <WORK>\ablate32-view
+soup-31-clean-nomem | 131 sensor frames | 244 MP4 frames | predicate
+17/32 episodes available at <WORK>\ablate32-view
+soup-31-clean-nocf | 131 sensor frames | 244 MP4 frames | predicate
+18/32 episodes available at <WORK>\ablate32-view
+soup-31-clean-rua | 131 sensor frames | 244 MP4 frames | predicate
+19/32 episodes available at <WORK>\ablate32-view
+soup-31-clean-bare | 255 sensor frames | 566 MP4 frames | decision_limit
+20/32 episodes available at <WORK>\ablate32-view
+soup-31-miss-rua | 281 sensor frames | 599 MP4 frames | horizon
+21/32 episodes available at <WORK>\ablate32-view
+soup-31-miss-bare | 230 sensor frames | 548 MP4 frames | decision_limit
+22/32 episodes available at <WORK>\ablate32-view
+soup-31-miss-nomem | 281 sensor frames | 599 MP4 frames | horizon
+23/32 episodes available at <WORK>\ablate32-view
+soup-31-miss-nocf | 281 sensor frames | 599 MP4 frames | horizon
+24/32 episodes available at <WORK>\ablate32-view
+bowl-31-clean-nocf | 221 sensor frames | 532 MP4 frames | horizon
+25/32 episodes available at <WORK>\ablate32-view
+bowl-31-clean-rua | 221 sensor frames | 532 MP4 frames | horizon
+26/32 episodes available at <WORK>\ablate32-view
+bowl-31-clean-bare | 182 sensor frames | 493 MP4 frames | decision_limit
+27/32 episodes available at <WORK>\ablate32-view
+bowl-31-clean-nomem | 221 sensor frames | 532 MP4 frames | horizon
+28/32 episodes available at <WORK>\ablate32-view
+bowl-31-miss-bare | 220 sensor frames | 538 MP4 frames | decision_limit
+29/32 episodes available at <WORK>\ablate32-view
+bowl-31-miss-nomem | 220 sensor frames | 505 MP4 frames | budget
+30/32 episodes available at <WORK>\ablate32-view
+bowl-31-miss-nocf | 220 sensor frames | 505 MP4 frames | budget
+31/32 episodes available at <WORK>\ablate32-view
+bowl-31-miss-rua | 220 sensor frames | 505 MP4 frames | budget
+32/32 episodes available at <WORK>\ablate32-view

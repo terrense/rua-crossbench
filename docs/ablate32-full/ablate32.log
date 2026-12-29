@@ -1,0 +1,45 @@
+PROBES 2 [29, 29]
+START 1 soup-10-clean-rua 2026-12-29T08:56:33+0800
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python <WORK>\lib\robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+soup-10-clean-rua 0 54 grasp_6 empty_closure 0
+soup-10-clean-rua 1 103 grasp_5 blocked 0
+soup-10-clean-rua 2 190 grasp_2 reached 0
+soup-10-clean-rua 3 215 release_1 blocked 0
+soup-10-clean-rua 4 223 move_x- reached 0
+soup-10-clean-rua 5 229 move_x- reached 0
+soup-10-clean-rua 6 235 move_x- reached 0
+soup-10-clean-rua 7 242 move_x- reached 0
+END 1 soup-10-clean-rua False decision_limit
+START 2 soup-10-clean-bare 2026-12-29T08:59:54+0800
+soup-10-clean-bare 0 47 grasp_5 blocked 0
+soup-10-clean-bare 1 115 grasp_5 empty_closure 0
+soup-10-clean-bare 2 219 grasp_2 reached 0
+soup-10-clean-bare 3 256 grasp_5 insufficient_budget 0
+soup-10-clean-bare 4 257 grasp_5 insufficient_budget 0
+soup-10-clean-bare 5 258 grasp_2 insufficient_budget 0
+soup-10-clean-bare 6 259 grasp_4 insufficient_budget 0
+soup-10-clean-bare 7 260 grasp_5 insufficient_budget 0
+END 2 soup-10-clean-bare False decision_limit
+START 3 soup-10-clean-nomem 2026-12-29T09:01:16+0800
+phrases {'destination': 'basket', 'subject': 'alphabet soup'}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<CROSSBENCH>\bench\ablate.py", line 92, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "<CROSSBENCH>\bench\ablate.py", line 85, in main
+    record=p.run(job,folder,engine,decisions=LIMIT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<CROSSBENCH>\bench\paired_local.py", line 185, in run
+    client.send(dict(policy=policy,budget=limit+1))
+  File "<CROSSBENCH>\bench\jail.py", line 220, in send
+    raise ValueError("not a public message")
+ValueError: not a public message

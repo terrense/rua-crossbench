@@ -42,22 +42,34 @@ def step(folder, row, policy, hist, t):
     p.same(row['end']-t,len(row['controls']))
     imgs=[(folder/f"{seq:02d}-{i}.png").read_bytes() for i in range(3)]
     p.Boundary.check(frame,imgs)
-    req=p.c.reason.public(hist,frame,policy=="rua")
+    variant = policy if "memory_trace" in row else None
+    if policy in ("nomem","nocf") and variant is None:
+        raise ValueError("missing module trace")
+    req=(p.c.reason.public(hist,frame,True,variant=variant) if variant
+         else p.c.reason.public(hist,frame,policy=="rua"))
     calls=[]
     def transact(stage,payload):
         log=folder/f"{seq:02d}-{stage}.json"
         calls.append(packet(log,stage,p.grounding.prepare(stage,payload),imgs))
         return p.grounding.expand(stage,payload,p.read(log)["reply"])
-    if policy=="rua":
-        act,options=p.c.reason.deliberate(req,hist,frame,transact)
+    if policy!="bare":
+        flags={"variant":variant} if variant else {}
+        act,options=p.c.reason.deliberate(req,hist,frame,transact,**flags)
         p.same(calls[0]["reply"],dict(zip(("first","second"),row["alternatives"],strict=True)))
-        p.same(row['evaluated'],calls[-1]["context"]["estimates"])
+        p.same(row['evaluated'],calls[-1]["context"].get("estimates",[]))
         rejected={}
         p.grounding.actions(req,rejected=rejected)
         p.same(row["filtered_actions"],rejected)
         p.same(row["basis_seq"],seq)
-        comparison=p.c.reason.review(hist,frame,options)
-        p.same(row["counterfactual"],{k:comparison[k] for k in ("state_hash","baseline")})
+        if variant:
+            p.same(row["memory_trace"],p.c.recovery.trace(hist,frame,variant))
+            p.same(row["memory"],{k:req["memory"][k] for k in ("bank_size","accepted","suspect","recalled")})
+        if policy=="nocf":
+            check(row["counterfactual"] is None and "estimates" not in calls[-1]["context"],"score leak")
+        else:
+            comparison=(p.c.recovery.compare(hist,frame,options,variant) if variant
+                        else p.c.reason.review(hist,frame,options))
+            p.same(row["counterfactual"],{k:comparison[k] for k in ("state_hash","baseline")})
     else:
         act=p.c.protocol.interpret(transact("direct",req))
         options=[act]
@@ -91,7 +103,7 @@ def episode(root,spec):
         row=p.read(folder/f"turn-{i:02d}.json")
         d=row['frame']['data']
         if not i:
-            if spec['policy']=='rua':
+            if spec['policy']!='bare':
                 f=folder/"mentions.json"
                 r=packet(f,'mentions',p.grounding.language_request(d["instruction"]),[])
                 p.same(p.grounding.queries(d["instruction"],p.read(f)["reply"]),d["language"])
