@@ -2,5 +2,10 @@ id,benchmark,model,rua,outcome,score,commands,model_calls,receipts,record_sha256
 lib01,LIBERO,bf16,,stopped,0,218,13,grasp/lift/reached move/move/reached release/transit/empty_closure grasp/descend/timeout grasp/raise/blocked grasp/transit/blocked,49ae1953948fca73debe2be75f11cb434d56724d837b518a4a4ddaaba2365400
 lib02,LIBERO,q4_k_m,bc1b3fb,stopped,0,322,13,grasp/lift/reached move/move/reached open/open/reached grasp/close/empty_closure grasp/close/empty_closure grasp/lift/reached,83bb34595eb4212a4513f8ff9bc0d71146223e35ca11e796636b7e33316a609e
 lib03,LIBERO,q4_k_m,7fce6a1,stopped,0,188,13,grasp/lift/reached move/move/reached open/open/reached grasp/descend/blocked grasp/descend/blocked move/move/reached,7ac2d637dbff21c4dc28f917ba7ad906717a3e8b704cf9af76fe4d2abbab43d8
+lib04,LIBERO,q4_k_m,22308f4,stopped,0,137,13,grasp/lift/reached move/move/reached move/move/reached close/close/reached move/move/reached release/raise/empty_closure,edc800a1a5608e61f71f02e61286c87cfa803aad45ec7e09e43a682b77bbe638
 rua01,RUABench,bf16,,invalid,,,,,35e0446c68e7e50ea922f335cf0b44cde3dcd882b60b65e082999ae46d7dfdcb
 rua02,RUABench,q4_k_m,bc1b3fb,failure,0,122,13,move/move/reached move/move/reached move/move/reached move/move/reached move/move/reached grasp/descend/timeout,ec7d5e7c450900087a73e65ad1693c566380bae031c2fd678504d1a284117bcb
+rua03,RUABench,q4_k_m,22308f4,failure,0,422,13,grasp/lift/empty_closure move/move/reached grasp/descend/blocked grasp/lift/empty_closure grasp/descend/blocked move/move/reached,404a00c8d313b6a119846deaaa952947a3490eab4013f8b0b1aa7a33d16079b4
+suite01,robosuite,q4_k_m,bc1b3fb,success,1,54,3,grasp/-/unverified,1d993b2528c025f4cf181e632fca67f7752b7f50c74b41db97a30c5d65d525fb
+suite02,robosuite,q4_k_m,22308f4,success,1,54,3,grasp/-/unverified,b93683c1a9ac96ef5c9e6214477cce8ca3782b501022e257c5082582bfd164bf
+suite03,robosuite,q4_k_m,8f55c4f,success,1,63,3,grasp/-/unverified,a5f759a01b7e2badd7afc6d180d943a1a3eb7d3425a0a9d81406f31a2565a36d

@@ -49,7 +49,7 @@ def summarize(path):
                     row["receipt"],
                     "status stage steps stage_steps error_mm opening_mm "
                     "orientation_error_mrad jaw transport_gap_lost guarded_move min_gap_mm "
-                    "extended_descent",
+                    "extended_descent extended_lift lift_z_gap_mm",
                 )
             )
         elif kind == "observe":

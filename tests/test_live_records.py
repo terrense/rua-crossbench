@@ -1,0 +1,47 @@
+"""Negative checks on copies of the public summaries. Never mutate archived data."""
+import json
+import unittest
+
+from tools.check_live import ROOT, validate
+
+
+def episode(name):
+    return json.loads((ROOT / "episodes" / f"{name}.json").read_text(encoding="utf8"))
+
+
+class PublicRecordTests(unittest.TestCase):
+    def test_infrastructure_failure_cannot_be_scored(self):
+        invalid = episode("rua01")
+        self.assertEqual(validate(invalid), ("invalid", ""))
+        invalid["native"]["score"] = 0
+        with self.assertRaisesRegex(ValueError, "infra score"):
+            validate(invalid)
+
+    def test_success_cannot_replace_stopped_episode(self):
+        row = episode("lib02")
+        row["native"]["success"] = True
+        with self.assertRaisesRegex(ValueError, "success mismatch"):
+            validate(row)
+
+    def test_dropped_stage_or_jaw_samples(self):
+        for field, reason in [("stage_steps", "motion breakdown"), ("jaw", "jaw samples")]:
+            row = episode("lib03")
+            step = row["trace"]["steps"][0]
+            if field == "stage_steps":
+                step[field]["transit"] -= 1
+            else:
+                step[field]["samples_mm"].pop()
+            with self.assertRaisesRegex(ValueError, reason):
+                validate(row)
+
+    def test_token_summary_must_match_observed_usage(self):
+        row = episode("rua02")
+        row["trace"]["calls"][0]["input_tokens"] += 1
+        with self.assertRaisesRegex(ValueError, "input_tokens"):
+            validate(row)
+
+    def test_incomplete_trial_cannot_claim_success(self):
+        row = episode("rua02")
+        row["native"]["official_summary_rechecked"] = False
+        with self.assertRaisesRegex(ValueError, "validation missing"):
+            validate(row)

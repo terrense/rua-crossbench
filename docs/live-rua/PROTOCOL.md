@@ -6,7 +6,7 @@
 
 | 项目 | 复现用版本 |
 |---|---|
-| RUA | [基线](https://github.com/terrense/ros2-multimodal-robot-collab/tree/bc1b3fb9b7cd3adb2c19e5f9464b9d678089a2e0) · [运动与开度](https://github.com/terrense/ros2-multimodal-robot-collab/tree/7fce6a15182a56bbff9f0919e3739fa12e3a4b4f) · [恢复与可选深度](https://github.com/terrense/ros2-multimodal-robot-collab/tree/22308f48edfa1f30dfc5230984766e859f1351a3) |
+| RUA | [基线](https://github.com/terrense/ros2-multimodal-robot-collab/tree/bc1b3fb9b7cd3adb2c19e5f9464b9d678089a2e0) · [运动与开度](https://github.com/terrense/ros2-multimodal-robot-collab/tree/7fce6a15182a56bbff9f0919e3739fa12e3a4b4f) · [恢复与可选深度](https://github.com/terrense/ros2-multimodal-robot-collab/tree/22308f48edfa1f30dfc5230984766e859f1351a3) · [缓启动](https://github.com/terrense/ros2-multimodal-robot-collab/tree/8f55c4f405d9f894f7cdc290f4070de7914f4d8a) |
 | 原生环境 | [RUABench](https://github.com/RLinf/RUABench/tree/136e2f3a9f2f96f3555da96b5bf4e19ed114d116) · [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01) · robosuite 1.4.0 |
 | 视觉 | [CLIP ViT-B/32](https://huggingface.co/Xenova/clip-vit-base-patch32/tree/6b7c523703ae26e39be4b03774966f8571c7f523) 量化 ONNX，RUA 对两个编码器和分词器逐文件校验 |
 | 语言 | Qwen2.5-3B-Instruct Q4_K_M，GGUF SHA-256 为 `5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6` |

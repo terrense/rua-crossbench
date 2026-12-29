@@ -96,6 +96,14 @@ def validate(record):
                 len(action["jaw"]["samples_mm"]) == action["stage_steps"][stage],
                 "jaw samples",
             )
+        if "lift_z_gap_mm" in action:
+            samples = action["lift_z_gap_mm"]
+            require(
+                len(samples) == min(24, action["stage_steps"].get("lift", 0)) + 1
+                and all(len(p) == 2 and all(type(x) is int for x in p) for p in samples)
+                and samples[0][1] == action["jaw"]["samples_mm"][-1],
+                "lift feedback",
+            )
         if action.get("transport_gap_lost"):
             require(
                 action["status"] in {"empty_closure", "close_unconfirmed"}, "false hold"
