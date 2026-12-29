@@ -6,13 +6,13 @@ These are local development trials with the full [RUA Session](https://github.co
 
 All rows use seed 0 and six decisions. The command ceiling is 600 ticks for RUABench and LIBERO and 200 for robosuite. Entries give the native result and commands sent. RUABench continues to its own native stop. A dash indicates an untested combination. The same initial condition tested across revisions still counts as one condition.
 
-| Condition | [a55319c](https://github.com/terrense/ros2-multimodal-robot-collab/tree/a55319c261c7146a6e3356d3a511250a4e7271d3) | [c3ebe9f](https://github.com/terrense/ros2-multimodal-robot-collab/tree/c3ebe9f90071390bef6df31183903336a3b414a3) | [1bddfbc](https://github.com/terrense/ros2-multimodal-robot-collab/tree/1bddfbcf18adff4910520213c32643b902379a76) |
-| --- | --- | --- | --- |
-| RUABench C-TR-01, warehouse | [0/100 · 124](episodes/rua14.json) | [0/100 · 185](episodes/rua15.json) | — |
-| LIBERO spatial 0, trial 0 | [fail · 324](episodes/lib16.json) | [success · 130](episodes/lib17.json) | [success · 130](episodes/lib23.json) |
-| LIBERO spatial 0, trial 1 | — | [fail · 127](episodes/lib19.json) | [success · 179](episodes/lib22.json) |
-| LIBERO spatial 1, trial 0 | — | [fail · 343](episodes/lib18.json) | [fail · 207](episodes/lib21.json) |
-| robosuite Lift | — | [success · 54](episodes/suite21.json) | [success · 54](episodes/suite22.json) |
+| Condition | [a55319c](https://github.com/terrense/ros2-multimodal-robot-collab/tree/a55319c261c7146a6e3356d3a511250a4e7271d3) | [c3ebe9f](https://github.com/terrense/ros2-multimodal-robot-collab/tree/c3ebe9f90071390bef6df31183903336a3b414a3) | [1bddfbc](https://github.com/terrense/ros2-multimodal-robot-collab/tree/1bddfbcf18adff4910520213c32643b902379a76) | [97907d5](https://github.com/terrense/ros2-multimodal-robot-collab/tree/97907d5e06ec4400c38e6471c63bf6edabfd1abf) |
+| --- | --- | --- | --- | --- |
+| RUABench C-TR-01, warehouse | [0/100 · 124](episodes/rua14.json) | [0/100 · 185](episodes/rua15.json) | — | [0/100 · 148](episodes/rua16.json) |
+| LIBERO spatial 0, trial 0 | [fail · 324](episodes/lib16.json) | [success · 130](episodes/lib17.json) | [success · 130](episodes/lib23.json) | — |
+| LIBERO spatial 0, trial 1 | — | [fail · 127](episodes/lib19.json) | [success · 179](episodes/lib22.json) | — |
+| LIBERO spatial 1, trial 0 | — | [fail · 343](episodes/lib18.json) | [fail · 207](episodes/lib21.json) | — |
+| robosuite Lift | — | [success · 54](episodes/suite21.json) | [success · 54](episodes/suite22.json) | — |
 
 ## What changed on LIBERO
 
@@ -30,6 +30,7 @@ A small gap alone cannot distinguish a slipped object from a thin retained edge.
 * **Merged guard.** In [rua13](episodes/rua13.json), the wrist image showed a basket handle between the fingers. In [rua14](episodes/rua14.json), five open-jaw translations preceded a 52-tick approach timeout. The sixth action stopped with a residual of 7, −3, 4 mm before descent. No closure occurred. The trace cannot attribute that difference to the new veto.
 * **Early tracking.** [rua15](episodes/rua15.json) made a different error. Distinct phrases selected the same region without an independent pinch. The jaw closed from 80 to 0 mm. On the next attempt tracking started at tick 21 of the action and used eight samples for a 74 mm correction. A finger obstacle stopped descent with 125 mm of height remaining. Three further free motions used the remaining decisions.
 * **Offline menu check.** On saved public frames at ticks 30 and 90, paired with recorded role matches at ticks 29 and 89, the next guard withheld three unsupported proposals including the empty grasp. It withheld zero proposals in the second view. These are adjacent frames sampled every ten ticks, so this check cannot establish how a live trajectory would unfold.
+* **Live retest.** In [rua16](episodes/rua16.json), the two noun phrases selected the same region after decisions three and four. Each view excluded three unsupported candidates. After five free moves, the sixth decision selected a depth pinch. Tracking began on tick 12 of this action. During descent, the final accepted XY correction was 2 and 94 mm. The arm stopped 35 mm above the requested height with the jaws still at 80 mm. Public frames sampled every ten ticks showed a moving patch through tick 140. The recorded stop flag combined two limits, more than 18 ticks since the last usable motion estimate or a total requested shift over 95 mm. The failed request itself was not logged. The flags are separate in [the follow-up telemetry change](https://github.com/terrense/ros2-multimodal-robot-collab/commit/0fc1f2008d0f31e9df07a41c27f0bbcec4370bca), without changing either limit. Differences between the first views prevent an isolated causal claim for this guard.
 
 ## Repeat after the pickup and placement changes
 

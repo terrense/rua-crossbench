@@ -90,5 +90,10 @@
     "trace_sha256": "4b444ecbb95f4ed15d25325413a865fa791f2d2b28f9d86e0a0ac61550b1c5ea",
     "native_events_sha256": "71ee6f76361d73371f05694be7bd1387263dd81564f6c78adfe206564b8077a4",
     "lifts": []
+  },
+  "rua16": {
+    "trace_sha256": "192138734d53c5cf409978174a5fe5c7d47270c030da38d7efcef75d3535c8c9",
+    "native_events_sha256": "3eebfa3bdcafdefdd4c86302847756cd240ff64dba19a691d3655ca4512aca63",
+    "lifts": []
   }
 }
