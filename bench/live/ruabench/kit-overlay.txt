@@ -1,0 +1,10 @@
+# Extra packages for the Windows Isaac Sim 5.1 Python. Install with --no-deps
+# in an independent target directory, together with the pinned Isaac Lab extension.
+antlr4-python3-runtime==4.9.3
+gymnasium==1.2.1
+omegaconf==2.3.0
+onnxruntime==1.21.1
+coloredlogs==15.0.1
+flatbuffers==26.12.11
+humanfriendly==10.1
+pyreadline3==5.0.5
