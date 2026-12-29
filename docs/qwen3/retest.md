@@ -6,13 +6,13 @@ These are local development trials with the full [RUA Session](https://github.co
 
 All rows use seed 0 and six decisions. The command ceiling is 600 ticks for RUABench and LIBERO and 200 for robosuite. Entries give the native result and commands sent. RUABench continues to its own native stop. A dash indicates an untested combination. The same initial condition tested across revisions still counts as one condition.
 
-| Condition | [a55319c](https://github.com/terrense/ros2-multimodal-robot-collab/tree/a55319c261c7146a6e3356d3a511250a4e7271d3) | [c3ebe9f](https://github.com/terrense/ros2-multimodal-robot-collab/tree/c3ebe9f90071390bef6df31183903336a3b414a3) |
-| --- | --- | --- |
-| RUABench C-TR-01, warehouse | [0/100 · 124](episodes/rua14.json) | [0/100 · 185](episodes/rua15.json) |
-| LIBERO spatial 0, trial 0 | [fail · 324](episodes/lib16.json) | [success · 130](episodes/lib17.json) |
-| LIBERO spatial 0, trial 1 | — | [fail · 127](episodes/lib19.json) |
-| LIBERO spatial 1, trial 0 | — | [fail · 343](episodes/lib18.json) |
-| robosuite Lift | — | [success · 54](episodes/suite21.json) |
+| Condition | [a55319c](https://github.com/terrense/ros2-multimodal-robot-collab/tree/a55319c261c7146a6e3356d3a511250a4e7271d3) | [c3ebe9f](https://github.com/terrense/ros2-multimodal-robot-collab/tree/c3ebe9f90071390bef6df31183903336a3b414a3) | [1bddfbc](https://github.com/terrense/ros2-multimodal-robot-collab/tree/1bddfbcf18adff4910520213c32643b902379a76) |
+| --- | --- | --- | --- |
+| RUABench C-TR-01, warehouse | [0/100 · 124](episodes/rua14.json) | [0/100 · 185](episodes/rua15.json) | — |
+| LIBERO spatial 0, trial 0 | [fail · 324](episodes/lib16.json) | [success · 130](episodes/lib17.json) | [success · 130](episodes/lib23.json) |
+| LIBERO spatial 0, trial 1 | — | [fail · 127](episodes/lib19.json) | [success · 179](episodes/lib22.json) |
+| LIBERO spatial 1, trial 0 | — | [fail · 343](episodes/lib18.json) | [fail · 207](episodes/lib21.json) |
+| robosuite Lift | — | [success · 54](episodes/suite21.json) | [success · 54](episodes/suite22.json) |
 
 ## What changed on LIBERO
 
@@ -30,6 +30,15 @@ A small gap alone cannot distinguish a slipped object from a thin retained edge.
 * **Merged guard.** In [rua13](episodes/rua13.json), the wrist image showed a basket handle between the fingers. In [rua14](episodes/rua14.json), five open-jaw translations preceded a 52-tick approach timeout. The sixth action stopped with a residual of 7, −3, 4 mm before descent. No closure occurred. The trace cannot attribute that difference to the new veto.
 * **Early tracking.** [rua15](episodes/rua15.json) made a different error. Distinct phrases selected the same region without an independent pinch. The jaw closed from 80 to 0 mm. On the next attempt tracking started at tick 21 of the action and used eight samples for a 74 mm correction. A finger obstacle stopped descent with 125 mm of height remaining. Three further free motions used the remaining decisions.
 * **Offline menu check.** On saved public frames at ticks 30 and 90, paired with recorded role matches at ticks 29 and 89, the next guard withheld three unsupported proposals including the empty grasp. It withheld zero proposals in the second view. These are adjacent frames sampled every ten ticks, so this check cannot establish how a live trajectory would unfold.
+
+## Repeat after the pickup and placement changes
+
+* [Spatial 0, trial 0](episodes/lib23.json) repeated the 130-tick success. Its control digest equals that of lib17. This checks for a regression and adds no new initial condition.
+* [Spatial 0, trial 1](episodes/lib22.json) went from failure to native success during release at tick 179. The [replay](lib22-contacts.json) matched four completed motion endpoints. On choice three, both fingers contacted the same free body in 18 of 18 lift samples. Hand rise was 194.91 mm and peak touched-body rise was 191.73 mm. Contact persisted for another 51 ticks until opening.
+* [Spatial 1, trial 0](episodes/lib21.json) failed after 207 ticks. Two blocked descents preceded a lift on choice three. The [replay](lib21-contacts.json) matched all six endpoints. At closure the fingers touched different bodies, so the strict same-body-at-closure metric has no reference and reads zero. Among the bodies touched at closure, peak rise was 199.87 mm and terminal rise was 193.81 mm. During the release attempt the hand stopped 12, 3 and 11 mm from the transit target along the three axes with a 14 mm jaw gap. It did not open. This points to an unsettled transport and does not establish a drop or the identity of the raised body.
+* [Lift](episodes/suite22.json) repeated the 54-tick native success on seed 0.
+
+Two of three tested LIBERO conditions succeeded on `1bddfbc`. Both successes were initializations of the same task. The sample is too narrow for a suite success estimate.
 
 ## Other environments
 
