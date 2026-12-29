@@ -1,10 +1,12 @@
 """Sensor and action regressions with synthetic measurements. No simulator imports."""
 
 import json
+import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextvars import copy_context
 from math import pi, radians, tan
+from pathlib import Path
 from threading import Barrier
 
 import numpy as np
@@ -13,6 +15,7 @@ from agent_harness.manipulation.arm import Arm
 from scipy.spatial.transform import Rotation
 
 from bench.live.ruabench.panda import PandaAdapter, _jacobian
+from bench.live.ruabench.policy import capture
 
 NAMES = [f"panda_joint{n}" for n in range(1, 8)]
 HOME = np.array([0.0, 0.2, 0.0, -2.0, 0.0, 2.2, pi / 4])
@@ -85,6 +88,21 @@ def observation(q=HOME, *, yaw=0.32, eye_x=1.2):
 
 
 class PandaAdapterTests(unittest.TestCase):
+    def test_capture_only_serializes_public_sensors(self):
+        panda = PandaAdapter()
+        data = panda.observe(observation())
+        data["forbidden"] = object()
+        with tempfile.TemporaryDirectory() as directory:
+            capture(Path(directory), 0, data, panda.calibration)
+            with np.load(
+                Path(directory) / "public-00000.npz", allow_pickle=False
+            ) as saved:
+                self.assertNotIn("forbidden", saved.files)
+                self.assertEqual(
+                    panda.calibration, json.loads(str(saved["calibration"]))
+                )
+                np.testing.assert_array_equal(saved["images"], data["images"])
+
     def setUp(self):
         self.addCleanup(rig.configure, "floor")
         self.adapter = PandaAdapter()
@@ -298,3 +316,18 @@ class PandaAdapterTests(unittest.TestCase):
                 break
         self.assertEqual(arm.receipt()["status"], "reached")
         np.testing.assert_allclose(tcp(q) - start, [-0.035, 0.045, -0.03], atol=0.006)
+
+    def test_retract_near_elbow_stop_uses_remaining_motion(self):
+        q = np.array([-0.2, 1.68, 0.08, -0.0698, -0.1, 1.49, 0.59])
+        p = self.adapter
+        p.observe(observation(q))
+        (cmd,) = p.action([0, 0, 1, 0, 0, 0, -1])["actions"]
+        target = np.asarray(cmd["values"])
+        self.assertLessEqual(target[1], float(np.float32(1.7628)))
+        self.assertLessEqual(target[3], -0.0698)
+        self.assertLessEqual(np.max(np.abs(target - q)), 0.100001)
+        hand, rotation = hand_pose(q)
+        next_hand, next_rotation = hand_pose(target)
+        start = hand + rotation[:, 2] * 0.1034
+        finish = next_hand + next_rotation[:, 2] * 0.1034
+        self.assertGreater(finish[2] - start[2], 0.01)

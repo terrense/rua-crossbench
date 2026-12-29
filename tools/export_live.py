@@ -51,13 +51,16 @@ def summarize(path):
                     row["receipt"],
                     "status stage steps stage_steps error_mm opening_mm "
                     "orientation_error_mrad jaw transport_gap_lost guarded_move min_gap_mm "
-                    "extended_descent extended_lift extended_transit lift_z_gap_mm ramped_lift",
+                    "extended_descent extended_lift extended_transit lift_z_gap_mm ramped_lift "
+                    "track_samples track_expired velocity_um_per_tick correction_mm finger_obstacle",
                 )
             )
         elif kind == "observe":
             trace.setdefault("views", []).append(
                 keep(
-                    row, "seq regions depth_available depth_contacts graspable_regions"
+                    row,
+                    "seq regions depth_available depth_contacts graspable_regions "
+                    "destination_conflicts obstructed_regions",
                 )
             )
             if row["seq"]:
@@ -84,6 +87,8 @@ def export(args):
         "driver": args.driver,
         "model": args.model,
     }
+    if getattr(args, "weights_sha256", None):
+        result["weights_sha256"] = args.weights_sha256
     if args.benchmark == "RUABench":
         checked = args.root / "runs" / args.name / "checked.json"
         native = read(checked)
@@ -140,6 +145,7 @@ if __name__ == "__main__":
     parser.add_argument("--rua")
     parser.add_argument("--driver")
     parser.add_argument("--model", required=True)
+    parser.add_argument("--weights-sha256")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     doc = export(args)

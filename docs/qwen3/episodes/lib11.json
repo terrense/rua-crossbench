@@ -1,0 +1,520 @@
+{
+  "id": "lib11",
+  "benchmark": "LIBERO",
+  "submitted": false,
+  "rua": "65ec3f3958241ab84f31936e592a9852dd22c71e",
+  "driver": "96cc0a35882e4a84cfe2059e5aaf1c0cfd4ffbc2",
+  "model": "Qwen3-1.7B-Q8_0",
+  "weights_sha256": "0fad595ab9c88f3e99395ba9ef904266aa375b3e098357d7ff366e0f187105e1",
+  "trial": {
+    "suite": "libero_spatial",
+    "task_id": 0,
+    "trial": 0,
+    "seed": 0,
+    "horizon": 600,
+    "warmup": 5
+  },
+  "native": {
+    "steps": 324,
+    "end": "stopped",
+    "success": false
+  },
+  "source_sha256": "5276ea1ebe9e68c6f842e8b57d68ab83c5159eb92e59793ce10b6a08770aef65",
+  "controls_sha256": "53badb342f2d413eb40a4488ade1fce18e026b2bcf697a6c56eb6768ed101f16",
+  "trace": {
+    "horizon": 600,
+    "turns": 6,
+    "sha256": "37f8826e3cd20438c2c785e413090186c258c9611a7026f13ba5ee92d51e8510",
+    "calls": [
+      {
+        "seq": 0,
+        "stage": "language",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 77,
+        "output_tokens": 24,
+        "seconds": 2.4132
+      },
+      {
+        "seq": 0,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 434,
+        "output_tokens": 23,
+        "seconds": 4.1833
+      },
+      {
+        "seq": 0,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 556,
+        "output_tokens": 15,
+        "seconds": 4.409
+      },
+      {
+        "seq": 1,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 461,
+        "output_tokens": 22,
+        "seconds": 4.3913
+      },
+      {
+        "seq": 1,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 593,
+        "output_tokens": 9,
+        "seconds": 6.5118
+      },
+      {
+        "seq": 2,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 476,
+        "output_tokens": 22,
+        "seconds": 4.6163
+      },
+      {
+        "seq": 2,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 586,
+        "output_tokens": 13,
+        "seconds": 4.7874
+      },
+      {
+        "seq": 3,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 475,
+        "output_tokens": 22,
+        "seconds": 4.935
+      },
+      {
+        "seq": 3,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 577,
+        "output_tokens": 10,
+        "seconds": 4.5784
+      },
+      {
+        "seq": 4,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 476,
+        "output_tokens": 22,
+        "seconds": 4.8969
+      },
+      {
+        "seq": 4,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 575,
+        "output_tokens": 12,
+        "seconds": 4.6397
+      },
+      {
+        "seq": 5,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 464,
+        "output_tokens": 22,
+        "seconds": 6.7826
+      },
+      {
+        "seq": 5,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 565,
+        "output_tokens": 14,
+        "seconds": 4.6799
+      }
+    ],
+    "steps": [
+      {
+        "skill": "grasp",
+        "end_z_mm": 100,
+        "status": "empty_closure",
+        "stage": "lift",
+        "steps": 59,
+        "stage_steps": {
+          "transit": 23,
+          "descend": 19,
+          "close": 13,
+          "lift": 4
+        },
+        "error_mm": [
+          0,
+          -1,
+          125
+        ],
+        "opening_mm": 4,
+        "orientation_error_mrad": 4,
+        "jaw": {
+          "start_mm": 80,
+          "target_mm": 0,
+          "tolerance_mm": 2,
+          "samples_mm": [
+            80,
+            80,
+            79,
+            78,
+            73,
+            70,
+            65,
+            59,
+            50,
+            38,
+            29,
+            25,
+            22
+          ],
+          "tracking": "pending"
+        },
+        "transport_gap_lost": true,
+        "min_gap_mm": 4,
+        "lift_z_gap_mm": [
+          [
+            58,
+            22
+          ],
+          [
+            63,
+            16
+          ],
+          [
+            74,
+            10
+          ],
+          [
+            87,
+            6
+          ],
+          [
+            100,
+            4
+          ]
+        ],
+        "ramped_lift": false,
+        "correction_mm": [
+          0,
+          0,
+          0
+        ],
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "blocked",
+        "stage": "descend",
+        "steps": 49,
+        "stage_steps": {
+          "raise": 10,
+          "transit": 17,
+          "descend": 22
+        },
+        "error_mm": [
+          6,
+          -1,
+          3
+        ],
+        "opening_mm": 79,
+        "orientation_error_mrad": 7,
+        "correction_mm": [
+          0,
+          0,
+          0
+        ],
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "empty_closure",
+        "stage": "close",
+        "steps": 51,
+        "stage_steps": {
+          "raise": 17,
+          "transit": 7,
+          "descend": 14,
+          "close": 13
+        },
+        "error_mm": [
+          -2,
+          -3,
+          -11
+        ],
+        "opening_mm": 5,
+        "orientation_error_mrad": 6,
+        "jaw": {
+          "start_mm": 80,
+          "target_mm": 0,
+          "tolerance_mm": 2,
+          "samples_mm": [
+            80,
+            80,
+            79,
+            77,
+            67,
+            51,
+            37,
+            25,
+            16,
+            10,
+            6,
+            6,
+            5
+          ],
+          "tracking": "pending"
+        },
+        "correction_mm": [
+          0,
+          0,
+          0
+        ],
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "blocked",
+        "stage": "descend",
+        "steps": 57,
+        "stage_steps": {
+          "raise": 15,
+          "transit": 21,
+          "descend": 21
+        },
+        "error_mm": [
+          23,
+          9,
+          13
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 52,
+        "correction_mm": [
+          0,
+          0,
+          0
+        ],
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "blocked",
+        "stage": "transit",
+        "steps": 58,
+        "stage_steps": {
+          "raise": 28,
+          "transit": 30
+        },
+        "error_mm": [
+          -8,
+          -5,
+          -7
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 41,
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "end_z_mm": 225,
+        "status": "reached",
+        "stage": "lift",
+        "steps": 50,
+        "stage_steps": {
+          "transit": 4,
+          "descend": 16,
+          "close": 13,
+          "lift": 17
+        },
+        "error_mm": [
+          1,
+          1,
+          0
+        ],
+        "opening_mm": 8,
+        "orientation_error_mrad": 9,
+        "jaw": {
+          "start_mm": 80,
+          "target_mm": 0,
+          "tolerance_mm": 2,
+          "samples_mm": [
+            79,
+            75,
+            68,
+            60,
+            51,
+            41,
+            32,
+            22,
+            13,
+            9,
+            9,
+            9,
+            9
+          ],
+          "tracking": "pending"
+        },
+        "min_gap_mm": 8,
+        "lift_z_gap_mm": [
+          [
+            32,
+            9
+          ],
+          [
+            36,
+            9
+          ],
+          [
+            48,
+            9
+          ],
+          [
+            61,
+            9
+          ],
+          [
+            75,
+            8
+          ],
+          [
+            88,
+            8
+          ],
+          [
+            102,
+            8
+          ],
+          [
+            115,
+            8
+          ],
+          [
+            127,
+            8
+          ],
+          [
+            140,
+            8
+          ],
+          [
+            152,
+            8
+          ],
+          [
+            165,
+            8
+          ],
+          [
+            177,
+            8
+          ],
+          [
+            189,
+            8
+          ],
+          [
+            201,
+            8
+          ],
+          [
+            213,
+            8
+          ],
+          [
+            221,
+            8
+          ],
+          [
+            225,
+            8
+          ]
+        ],
+        "ramped_lift": false,
+        "correction_mm": [
+          0,
+          0,
+          0
+        ],
+        "identity": "supported",
+        "visual_carried": false
+      }
+    ],
+    "views": [
+      {
+        "seq": 0,
+        "regions": 8,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 8,
+        "destination_conflicts": 3,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 1,
+        "regions": 6,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 4,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 2,
+        "regions": 8,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 6,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 3,
+        "regions": 8,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 6,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 4,
+        "regions": 7,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 6,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 5,
+        "regions": 6,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 6,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 6,
+        "regions": 3,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 3,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      }
+    ],
+    "loop": {
+      "reason": "budget_turns",
+      "receipts": 6
+    },
+    "remaining": 276
+  }
+}
