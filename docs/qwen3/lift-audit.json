@@ -1,0 +1,52 @@
+{
+  "rua06": {
+    "trace_sha256": "8eedc118da3daa8d587140f7a1902a2d44aacd95e58eb78b7a23816a5da03ba5",
+    "native_events_sha256": "d0452fa4bf9dd95847ce8855eb92921d5a1a0f0b585d1d0d509849e78d6918cc",
+    "lifts": [
+      {
+        "seq": 1,
+        "start_s": 4.75,
+        "end_s": 5.25,
+        "initial_gap_mm": 34,
+        "final_gap_mm": 4,
+        "hand_rise_mm": 47,
+        "max_logged_center_rise_mm": 0.15,
+        "centers": 10,
+        "samples": 11
+      },
+      {
+        "seq": 4,
+        "start_s": 16.2,
+        "end_s": 16.6,
+        "initial_gap_mm": 33,
+        "final_gap_mm": 4,
+        "hand_rise_mm": 54,
+        "max_logged_center_rise_mm": 0.0,
+        "centers": 10,
+        "samples": 9
+      }
+    ]
+  },
+  "rua07": {
+    "trace_sha256": "6e302eb795b79c68c67e1327c0a6a0594f5eb5a24b14c23d73b5c4202fc2f449",
+    "native_events_sha256": "68569de39c788555cf89802a5805550160329b347b353f9855f38c3f26915902",
+    "lifts": []
+  },
+  "rua08": {
+    "trace_sha256": "097e1040a1f0f20a22172ac7fbd70dc6f8d9f9a2469e44552b46e8c95edfc9df",
+    "native_events_sha256": "71e51f0893ee6f170e4dc9063228b76e81fde37d474b56e3f40518dd92f76cd3",
+    "lifts": [
+      {
+        "seq": 5,
+        "start_s": 16.05,
+        "end_s": 16.45,
+        "initial_gap_mm": 33,
+        "final_gap_mm": 4,
+        "hand_rise_mm": 55,
+        "max_logged_center_rise_mm": 0.0,
+        "centers": 10,
+        "samples": 9
+      }
+    ]
+  }
+}

@@ -1,5 +1,18 @@
 # RoboCasa365 Gym adapter
 
+## Local evaluation
+
+Point `PYTHONPATH` at RUA and set the [local model and CLIP variables](../../../docs/qwen3/README.md).
+Use a fresh output directory and one or more registered task names and seeds.
+
+```sh
+python -m bench.live.robocasa365.runner --tasks "$TASK" --seeds 0 1 --split pretrain --directory "$OUTPUT"
+```
+
+Without `--max-steps`, each task uses its registered horizon. Shorter runs
+are marked as capped development runs. Gym owns the success flag. Only six
+public fields reach the policy. Control and close errors receive no score.
+
 Create one `adapter.Policy(horizon=..., directory=...)` per Gym reset. Pass only
 the returned observation to `policy.step(obs)`. Send its action dictionary to
 Gym, stop on `None`, and call `policy.close()` in a `finally` block. The caller

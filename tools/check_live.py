@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/live-rua"
+QWEN3 = "Qwen3-1.7B-Q8_0"
 
 
 def require(condition, description):
@@ -26,8 +27,10 @@ def validate(record):
         record["submitted"] is False and sha(record["source_sha256"]), "local record"
     )
     require(b in ("RUABench", "LIBERO", "robosuite"), "unknown benchmark")
-    if record["model"] == "q4_k_m":
+    if record["model"] in {"q4_k_m", QWEN3}:
         require(sha(record["rua"], 40) and sha(record["driver"], 40), "revision")
+        if record["model"] == QWEN3:
+            require(sha(record.get("weights_sha256", "")), "weights")
     else:
         require(
             record["model"] == "bf16" and record["rua"] is None, "diagnostic provenance"
@@ -68,6 +71,10 @@ def validate(record):
         require(sha(record["controls_sha256"]), "controls")
         verdict, score = native["end"], int(native["success"])
     t = record["trace"]
+    if record["model"] == QWEN3:
+        require(
+            t["calls"] and all(c["model"] == QWEN3 for c in t["calls"]), "wrong model"
+        )
     used = t["horizon"] - t["remaining"]
     require(sha(t["sha256"]) and 0 <= used <= t["horizon"], "trace")
     require(len(t["steps"]) <= t["turns"] and not t.get("error"), "loop")
@@ -118,8 +125,8 @@ def validate(record):
     return verdict, score
 
 
-def index():
-    files = sorted((ROOT / "episodes").glob("*.json"))
+def index(root=ROOT):
+    files = sorted((root / "episodes").glob("*.json"))
     require(files, "empty archive")
     output = io.StringIO()
     rows = csv.writer(output, lineterminator="\n")
@@ -169,8 +176,12 @@ def index():
 
 
 if __name__ == "__main__":
-    dest = ROOT / "episodes.csv"
-    data = index()
+    root = ROOT
+    if sys.argv[1:2] == ["--qwen3"]:
+        root = ROOT.parent / "qwen3"
+        del sys.argv[1]
+    dest = root / "episodes.csv"
+    data = index(root)
     if sys.argv[1:] == ["--write"]:
         dest.write_text(data, encoding="utf8", newline="\n")
     else:

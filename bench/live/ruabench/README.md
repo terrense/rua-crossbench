@@ -1,5 +1,11 @@
 # Native RUABench development runs on Windows
 
+Driver `96cc0a3` and later require [RUA with bounded joint allocation](https://github.com/terrense/ros2-multimodal-robot-collab/tree/65ec3f3958241ab84f31936e592a9852dd22c71e).
+For earlier controls use the exact driver and RUA revisions in the
+[episode records](../../../docs/qwen3/episodes/). The optional process
+variable `RUA_CAPTURE_PUBLIC=1` records every tenth public observation
+alongside the local session trace. Keep these images out of Git.
+
 The entry point `bench.live.ruabench.policy:build` receives RUABench's public observation. It sends calibrated RGB-D and measured robot state through the Panda adapter to the separate RUA project's `agent_harness.manipulation.session.Session`. RUA selects actions. The adapter returns native commands and reports the model's token counters on the current worker call. The policy receives no layout files, evaluator records or scoring feedback through this interface.
 
 These commands create local development runs. They do not upload results. The native transport is `vla` because upstream uses that transport for policy factories. The declared evaluation method kind is `agent`. The default tier is offline, using the upstream task budget. A policy finish request hands control back to the native environment until its verdict or deadline.

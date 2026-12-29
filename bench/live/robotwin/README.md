@@ -1,0 +1,53 @@
+# RoboTwin public dual-arm interface
+
+The adapter targets [RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin/tree/11702113eb0ef07d57222e2de88770d020b925c5)
+and its [XPolicyLab](https://github.com/XPolicyLab/XPolicyLab/tree/e17e8b0934d193374a1aa16d90c9f0c64ca46d2e)
+client. Run the CPU tests from the CrossBench root with NumPy and pytest.
+
+```sh
+python -m pytest -q bench/live/robotwin
+```
+
+To include the official converters, use the installed RoboTwin environment
+and set `ROBOTWIN_ROOT` to the pinned checkout.
+
+```sh
+export PYTHONPATH="$ROBOTWIN_ROOT:$ROBOTWIN_ROOT/XPolicyLab"
+RUN_ROBOTWIN_CONVERTERS=1 python -m pytest -q bench/live/robotwin
+```
+
+`observe(packet)` consumes one decoded XPolicyLab observation. It copies
+the public instruction, three RGB views, available camera matrices, and
+both arms' end-effector poses and commands. It drops task IDs, seeds, flags
+and other simulator data. For a local evaluator, call
+`observe_native(raw, instruction=text)` on the result of `env.get_obs()`.
+
+**Feedback limits.** In the [pinned robot implementation](https://github.com/RoboTwin-Platform/RoboTwin/blob/11702113eb0ef07d57222e2de88770d020b925c5/envs/robot/robot.py#L508-L550),
+joint fields report drive targets and the normalized gripper fields report
+commands. Neither can verify finger opening, contact or a retained grasp.
+End-effector poses are XYZ in metres followed by a WXYZ quaternion. The
+end-effector origin can differ from the fingertip centre.
+
+`command(obs, mode=..., left=..., left_grip=..., right=..., right_grip=...)`
+returns one complete XPolicyLab command. Both arms use absolute joint
+targets (`joint`) or absolute poses (`ee`). Gripper commands lie in [0, 1].
+`native_control` takes the same arguments and returns a flat vector and
+the action type for `env.take_action(vector, action_type=kind)`. It never
+dispatches actions or fills in missing targets. The caller must enforce
+robot-specific limits and own the control budget.
+
+These interface tests use synthetic data. They do not run a policy, validate
+native task completion or produce a benchmark score.
+
+For a separate native reset probe, use the full RoboTwin runtime with its
+assets and graphics support. Keep CrossBench on the module search path and
+provide a public task and its instruction.
+
+```sh
+python -m bench.live.robotwin.probe --task "$TASK" --instruction "$INSTRUCTION" --seed 0
+```
+
+The default probe validates the three views and converts both command vectors.
+Add `--apply-hold` to send the current setpoints once and read a second frame.
+The counter confirms command consumption only. This diagnostic skips episode
+selection and expert feasibility checks and never records a task outcome.

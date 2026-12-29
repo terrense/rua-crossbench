@@ -4,7 +4,6 @@ import json
 import os
 
 import numpy as np
-
 from agent_harness.manipulation.session import Session
 
 from .panda import PandaAdapter

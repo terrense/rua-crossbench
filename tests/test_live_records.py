@@ -4,7 +4,7 @@ import json
 import unittest
 from copy import deepcopy
 
-from tools.check_live import ROOT, validate
+from tools.check_live import QWEN3, ROOT, validate
 from tools.panda_coverage import coverage
 
 
@@ -13,6 +13,15 @@ def episode(name):
 
 
 class PublicRecordTests(unittest.TestCase):
+    def test_relabeling_a_previous_model_is_rejected(self):
+        row = episode("rua02")
+        row["model"] = QWEN3
+        with self.assertRaisesRegex(ValueError, "weights"):
+            validate(row)
+        row["weights_sha256"] = "a" * 64
+        with self.assertRaisesRegex(ValueError, "wrong model"):
+            validate(row)
+
     def test_duplicate_seeds_do_not_expand_task_mode_coverage_or_merge_policies(self):
         row = episode("rua02")
         tasks = {row["trial"]["task"]: 1}
