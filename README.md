@@ -1,5 +1,7 @@
 # RUA CrossBench
 
+[完整 RUA 跨环境复测](docs/live-rua/README.md) · [逐局记录](docs/live-rua/episodes.csv) · [复现协议](docs/live-rua/PROTOCOL.md)
+
 ## 2026-12-29 · 本地 Qwen 与 RUA 的 32 局配对消融
 
 [实验日志与失败分析](docs/ablate32-full/README.md) · [逐局结果](docs/ablate32-full/cases.csv) · [四组回放](docs/ablate32-full/index.html) · [录像目录](docs/ablate32-full/videos) · [RUA 实测提交](https://github.com/terrense/ros2-multimodal-robot-collab/tree/3c827acc077f67e060825838532bc37d7b0e5ef7)

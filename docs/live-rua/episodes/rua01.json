@@ -1,0 +1,44 @@
+{
+  "id": "rua01",
+  "benchmark": "RUABench",
+  "submitted": false,
+  "rua": null,
+  "driver": null,
+  "model": "bf16",
+  "native": {
+    "status": "infra_invalid",
+    "valid": false,
+    "score": null,
+    "infrastructure_reason": "missing_native_output",
+    "native_suite_validation": false,
+    "official_summary_rechecked": false,
+    "project_sha256": "ec2630b3622e9a89bf26890aec98bec957b47f1b897a2c0a758f7c4921dd05c0",
+    "project_dirty": true,
+    "upstream_revision": "136e2f3a9f2f96f3555da96b5bf4e19ed114d116",
+    "physics_steps": null,
+    "sim_time_s": null,
+    "preflight_sha256": "b7e1baead8435432a3307b8488dd8b4c5fadd1a9981aee1017574abdc5c7b509",
+    "receipt_sha256": "f317dc721e0bce7e8e479ece9d3ac08f5844109674fc6084175005a937dfb524",
+    "process_wall_s": 258.672
+  },
+  "trial": {
+    "trial_id": "C-TR-01/warehouse/0",
+    "task": "C-TR-01",
+    "scene": "warehouse",
+    "seed": 0,
+    "mode": "offline",
+    "budget": {
+      "max_env_steps": 32000,
+      "max_sim_time_s": 160.0,
+      "mode": "offline"
+    },
+    "execution": {
+      "camera_hz": 20,
+      "control_hz": 20,
+      "num_envs": 1,
+      "physics_hz": 200
+    },
+    "checkpoint": "rua-d7a6f47fde22135a4a3d"
+  },
+  "source_sha256": "94e48de1519ed8fd4d219cd61096699721461de8fa74e1716e12b23f4bb701d3"
+}
