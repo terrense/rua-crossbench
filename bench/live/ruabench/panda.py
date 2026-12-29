@@ -14,6 +14,7 @@ from math import radians, tan
 import cv2
 import numpy as np
 from agent_harness.manipulation import rig
+from agent_harness.manipulation.ik import joint_target
 from scipy.spatial.transform import Rotation
 
 _NAMES = tuple(f"panda_joint{i}" for i in range(1, 8))
@@ -36,6 +37,9 @@ _TWISTS = Rotation.from_euler(
 ).as_matrix()
 _LOWER = np.array([-2.8973, -1.7628, -2.8973, -3.0718, -2.8973, -0.0175, -2.8973])
 _UPPER = np.array([2.8973, 1.7628, 2.8973, -0.0698, 2.8973, 3.7525, 2.8973])
+# A float64 endpoint can exceed its actuator's float32 representation.
+_LOWER = np.maximum(_LOWER, _LOWER.astype(np.float32))
+_UPPER = np.minimum(_UPPER, _UPPER.astype(np.float32))
 _MAX_RATE = np.array([1.8, 1.8, 1.8, 1.8, 2.0, 2.0, 2.0])
 
 
@@ -247,11 +251,12 @@ class PandaAdapter:
         if np.any(cmd[:6]):
             jac = _jacobian(q, self._tcp)
             delta = np.r_[0.05 * cmd[:3], 0.30 * cmd[3:6]]
-            step = jac.T @ np.linalg.solve(jac @ jac.T + 0.0016 * np.eye(6), delta)
-            q += step / max(1.0, float(np.max(np.abs(step))) / 0.20)
-            anchor = self._q if self._setpoint is None else self._setpoint
-            limit = _MAX_RATE * self._dt
-            q = np.clip(q, anchor - limit, anchor + limit)
+            anchor = (
+                np.clip(q, _LOWER, _UPPER) if self._setpoint is None else self._setpoint
+            )
+            q = joint_target(
+                jac, delta, q, anchor, _MAX_RATE * self._dt, _LOWER, _UPPER
+            )
         if cmd[6]:
             self._jaw = 0.0 if cmd[6] > 0 else self._maximum
         self._setpoint = np.clip(q, _LOWER, _UPPER)
