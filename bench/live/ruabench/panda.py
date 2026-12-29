@@ -98,16 +98,47 @@ def _camera(request, name, axes, base):
     # RUABench pixels are right/down. RUA's square array runs left/down.
     # Map pixel centres through the actual intrinsics without stretching.
     t = (0.5 - (np.arange(256) + 0.5) / 256) * span
-    u, v = np.meshgrid(cx + fx * t, cy - fy * t)
+    u, v = np.meshgrid(
+        (cx + fx * t).astype(np.float32), (cy - fy * t).astype(np.float32)
+    )
     square = cv2.remap(
         raw[..., :3],
-        u.astype(np.float32),
-        v.astype(np.float32),
+        u,
+        v,
         cv2.INTER_LINEAR,
         borderMode=cv2.BORDER_CONSTANT,
         borderValue=(192, 192, 192),
     )
-    return square, origin, rotation, float(span)
+    depth = None
+    if (
+        name == "external"
+        and "depth_frames" in request
+        and (request["depth_frames"] or {}).get(name) is not None
+    ):
+        if (
+            ("depth_units" in request and request["depth_units"] != "m")
+            or meta.get("depth_units", "m") != "m"
+            or meta.get("depth_type", "distance_to_image_plane")
+            != "distance_to_image_plane"
+        ):
+            raise ValueError("expected public optical-axis depth in metres")
+        source = np.asarray(request["depth_frames"][name])
+        if source.shape != (height, width) or source.dtype.kind != "f":
+            raise ValueError(
+                "expected a floating-point depth frame matching external RGB"
+            )
+        # Keep the exact RGB rays. Nearest sampling avoids blending foreground
+        # with background or interpolating across the renderer's no-hit infinity.
+        depth = cv2.remap(
+            source.astype(np.float32, copy=False),
+            u,
+            v,
+            cv2.INTER_NEAREST,
+            borderMode=cv2.BORDER_CONSTANT,
+            borderValue=0.0,
+        )
+        depth[~np.isfinite(depth) | (depth <= 0)] = 0.0
+    return square, origin, rotation, float(span), depth
 
 
 def _jacobian(q, tcp):
@@ -146,7 +177,7 @@ class PandaAdapter:
         rig.configure_public(**self.calibration)
 
     def observe(self, request):
-        """Return the four existing RUA sensor fields, already work-relative."""
+        """Return work-relative RUA sensors and optional external optical depth."""
         self._ready = False
         ((robot_id, robot),) = request["robots"].items()
         names = tuple(robot["joint_names"])
@@ -169,8 +200,8 @@ class PandaAdapter:
         hand = axes.T @ (_vector(state["hand_position"], 3) - base)
         orientation = axes.T @ _rotation(state["hand_quaternion"])
         tcp = hand + orientation[:, 2] * _PAD_CENTER
-        front, eye, view, span = _camera(request, "external", axes, base)
-        wrist, mount, wrist_axes, _ = _camera(request, "wrist", axes, base)
+        front, eye, view, span, depth = _camera(request, "external", axes, base)
+        wrist, mount, wrist_axes, _, _ = _camera(request, "wrist", axes, base)
         instruction = request["instruction"]
         if not isinstance(instruction, str):
             raise ValueError("public instruction must be text")
@@ -189,7 +220,7 @@ class PandaAdapter:
         if self._jaw is None:
             self._jaw = float(np.clip(opening, 0.0, maximum))
         self._ready = True
-        return rig.normalize(
+        sensors = rig.normalize(
             dict(
                 pos=tcp,
                 quat=Rotation.from_matrix(orientation).as_quat(),
@@ -197,6 +228,9 @@ class PandaAdapter:
                 images=(front, wrist),
             )
         )
+        if depth is not None:
+            sensors["depth_m"] = depth
+        return sensors
 
     def action(self, osc):
         """Map bounded [dx,dy,dz,rx,ry,rz,jaw] to one native absolute joint tick.

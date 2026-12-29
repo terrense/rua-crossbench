@@ -89,6 +89,66 @@ class PandaAdapterTests(unittest.TestCase):
         self.addCleanup(rig.configure, "floor")
         self.adapter = PandaAdapter()
 
+    def test_external_depth_uses_rgb_rays_and_nearest_samples(self):
+        obs = observation()
+        source = np.full((160, 240), 1.41, dtype=np.float32)
+        source[94:101, 95:102] = 0.57
+        obs["depth_frames"] = dict(external=source, wrist=np.zeros_like(source))
+        obs["depth_units"] = "m"
+        obs["cameras"]["external"].update(
+            depth_enabled=True, depth_type="distance_to_image_plane", depth_units="m"
+        )
+        s = self.adapter.observe(obs)
+        depth = s["depth_m"]
+        self.assertEqual(depth.shape, (256, 256))
+        self.assertEqual(depth.dtype, np.float32)
+        # Independent pixel-centre projection including the off-centre principal point.
+        offset = (0.5 - (np.arange(256) + 0.5) / 256) * rig.SPAN
+        x, y = np.meshgrid(
+            np.rint(126 + 200 * offset).astype(int),
+            np.rint(83 - 200 * offset).astype(int),
+        )
+        expected = np.zeros_like(depth)
+        valid = (0 <= x) & (x < 240) & (0 <= y) & (y < 160)
+        self.assertTrue(np.any(~valid))
+        expected[valid] = source[y[valid], x[valid]]
+        np.testing.assert_array_equal(depth, expected)
+        self.assertTrue(
+            np.all(depth[s["images"][0][:, :, 0] > 241] == np.float32(0.57))
+        )
+        self.assertFalse(np.shares_memory(depth, source))
+
+    def test_invalid_depth_samples_and_absent_external(self):
+        obs = observation()
+        depth = np.full((160, 240), np.inf, dtype=np.float32)
+        depth[50:65] = np.nan
+        depth[65:80] = -1
+        depth[80:95] = -np.inf
+        depth[95:110] = 0
+        before = depth.copy()
+        obs["depth_frames"] = {"external": depth}
+        result = self.adapter.observe(obs)
+        self.assertTrue(np.all(result["depth_m"] == 0))
+        np.testing.assert_array_equal(depth, before)
+        for missing in (None, {}, {"wrist": depth}, {"external": None}):
+            obs["depth_frames"] = missing
+            self.assertNotIn("depth_m", self.adapter.observe(obs))
+
+    def test_depth_rejects_mismatched_units_geometry_and_resolution(self):
+        for dim, units, kind in (
+            ((160, 240), "mm", "distance_to_image_plane"),
+            ((160, 240), "m", "distance_to_camera"),
+            ((240, 160), "m", "distance_to_image_plane"),
+        ):
+            obs = observation()
+            obs["depth_frames"] = {"external": np.ones(dim, np.float32)}
+            obs["depth_units"] = units
+            obs["cameras"]["external"]["depth_type"] = kind
+            with self.assertRaises(ValueError):
+                self.adapter.observe(obs)
+            with self.assertRaises(RuntimeError):
+                self.adapter.hold()
+
     def test_calibrated_sensor_round_trip(self):
         obs = observation()
         s = self.adapter.observe(obs)
