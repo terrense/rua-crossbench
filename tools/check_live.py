@@ -103,6 +103,14 @@ def validate(record):
                 len(action["jaw"]["samples_mm"]) == action["stage_steps"][stage],
                 "jaw samples",
             )
+            if "settle_steps" in action["jaw"]:
+                extra = action["jaw"]["settle_steps"]
+                require(
+                    stage == "close" and action["skill"] == "grasp"
+                    and type(extra) is int and 1 <= extra <= 5
+                    and action["stage_steps"][stage] == 13 + extra,
+                    "unaccounted settling ticks",
+                )
         if "lift_z_gap_mm" in action:
             samples = action["lift_z_gap_mm"]
             require(
@@ -125,17 +133,53 @@ def validate(record):
     return verdict, score
 
 
-def index(root=ROOT):
+def validate_contacts(record, report):
+    """Cross-check replay aggregates against public motion receipts."""
+    require(
+        record["benchmark"] == "LIBERO"
+        and report["controls_sha256"] == record["controls_sha256"],
+        "contact provenance",
+    )
+    motions = record["trace"]["steps"]
+    expected = {
+        seq: step for seq, step in enumerate(motions, 1)
+        if step.get("stage_steps", {}).get("lift")
+    }
+    require(
+        report["checked_motion_endpoints"] == sum("status" in s for s in motions)
+        and [item["seq"] for item in report["lifts"]] == list(expected),
+        "contact coverage",
+    )
+    for item in report["lifts"]:
+        step = expected[item["seq"]]
+        ticks = step["stage_steps"]["lift"] + 1
+        matched = item["bilateral_samples_in_lift"]
+        require(
+            item["lift_samples"] == ticks
+            and abs(item["gap_at_close_mm"] - step["lift_z_gap_mm"][0][1]) <= 1
+            and type(matched) is int and 0 <= matched <= ticks
+            and (not matched or item["both_on_same_body_at_close"])
+            and (not item["retained_bilateral_contact_at_lift_end"] or matched >= 2),
+            "contact measurements",
+        )
+
+
+def index(root=ROOT, *, model=None):
     files = sorted((root / "episodes").glob("*.json"))
     require(files, "empty archive")
     output = io.StringIO()
     rows = csv.writer(output, lineterminator="\n")
+    extra = (
+        ["driver", "task", "scene_or_suite", "seed", "trial_or_mode"] if model else []
+    )
+    weights = None
     rows.writerow(
         [
             "id",
             "benchmark",
             "model",
             "rua",
+            *extra,
             "outcome",
             "score",
             "commands",
@@ -149,6 +193,22 @@ def index(root=ROOT):
         record = json.loads(raw)
         require(record["id"] == file.stem, "file mismatch")
         outcome, score = validate(record)
+        fields = []
+        if model:
+            require(record["model"] == model, "mixed model series")
+            contacts = root / f"{file.stem}-contacts.json"
+            if contacts.exists():
+                validate_contacts(record, json.loads(contacts.read_text(encoding="utf8")))
+            weights = weights or record["weights_sha256"]
+            require(record["weights_sha256"] == weights, "mixed model weights")
+            trial = record["trial"]
+            fields = [
+                record["driver"][:7],
+                trial.get("task", trial.get("task_id")),
+                trial.get("scene", trial.get("suite")),
+                trial["seed"],
+                trial.get("mode", trial.get("trial")),
+            ]
         t = record.get("trace")
         receipts = (
             " ".join(
@@ -164,6 +224,7 @@ def index(root=ROOT):
                 record["benchmark"],
                 record["model"],
                 (record["rua"] or "")[:7],
+                *fields,
                 outcome,
                 score,
                 t["horizon"] - t["remaining"] if t else "",
@@ -181,7 +242,7 @@ if __name__ == "__main__":
         root = ROOT.parent / "qwen3"
         del sys.argv[1]
     dest = root / "episodes.csv"
-    data = index(root)
+    data = index(root, model=QWEN3 if root != ROOT else None)
     if sys.argv[1:] == ["--write"]:
         dest.write_text(data, encoding="utf8", newline="\n")
     else:

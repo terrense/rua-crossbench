@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 464" role="img">
 <title>Vertical hand displacement and maximum rise among logged centres</title>
-<rect width="960" height="390" rx="16" fill="#f5f8fc"/>
+<rect width="960" height="464" rx="16" fill="#f5f8fc"/>
 <g font-family="Segoe UI, Helvetica, sans-serif" fill="#152b44">
 <text x="28" y="39" font-size="23" font-weight="700">What moved during the lift?</text>
 <text x="28" y="68" font-size="15" fill="#51677e">Local RUABench observations · all distances in millimetres</text>
@@ -29,5 +29,12 @@
 <text x="511" y="305" font-size="18" font-weight="600">55</text>
 <text x="585" y="305" font-size="18" font-weight="600">0.00</text>
 <text x="791" y="305" font-size="18" fill="#9c440d" font-weight="600">33 → 4</text>
-<text x="28" y="370" fill="#51677e" font-size="14">Peak centre rise is measured across all logged entities. It cannot identify the grasped object.</text>
+<path d="M28 343H932" stroke="#d8e2ea"/>
+<text x="28" y="379" font-size="17">rua13 / 5</text>
+<rect x="200" y="366" width="293" height="14" rx="4" fill="#d7ebe9"/>
+<rect x="200" y="366" width="261.0" height="14" rx="4" fill="#087f78"/>
+<text x="511" y="379" font-size="18" font-weight="600">49</text>
+<text x="585" y="379" font-size="18" font-weight="600">0.00</text>
+<text x="791" y="379" font-size="18" fill="#9c440d" font-weight="600">33 → 2</text>
+<text x="28" y="444" fill="#51677e" font-size="14">Peak centre rise is measured across all logged entities. It cannot identify the grasped object.</text>
 </g></svg>

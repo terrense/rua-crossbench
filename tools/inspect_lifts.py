@@ -34,9 +34,14 @@ def summarize(rows, receipts):
     }
     if any(a >= b for a, b in itertools.pairwise(times)):
         raise ValueError("unordered actions")
+    completions = [r["sim_time_s"] for r in rows if r["type"] == "motion_completed"]
+    if completions and len(completions) == len(times) and completions[-1] > times[-1]:
+        times.append(completions[-1])
     for seq, start, stop, motion in windows(receipts):
         if stop >= len(times):
             raise ValueError("missing post-lift action timestamp")
+        if any(t not in state for t in times[start : stop + 1]):
+            raise ValueError("missing state sample")
         points = [state[t] for t in times[start : stop + 1]]
         if not points[0] or any(p.keys() != points[0].keys() for p in points):
             raise ValueError("incomplete state coverage")

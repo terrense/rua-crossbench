@@ -1,0 +1,36 @@
+{
+  "controls_sha256": "53badb342f2d413eb40a4488ade1fce18e026b2bcf697a6c56eb6768ed101f16",
+  "checked_motion_endpoints": 6,
+  "lifts": [
+    {
+      "seq": 1,
+      "lift_samples": 5,
+      "gap_at_close_mm": 22,
+      "hand_rise_mm": 42.19,
+      "finger_sides_at_close": 2,
+      "both_on_same_body_at_close": true,
+      "max_rise_of_touched_bodies_mm": 3.6,
+      "bilateral_samples_in_lift": 1,
+      "retained_bilateral_contact_at_lift_end": false,
+      "post_lift_ticks_before_open_or_end": 0,
+      "terminal_gap_before_open_or_end_mm": 4,
+      "bilateral_contact_before_open_or_end": false,
+      "terminal_rise_before_open_or_end_mm": 0.44
+    },
+    {
+      "seq": 6,
+      "lift_samples": 18,
+      "gap_at_close_mm": 9,
+      "hand_rise_mm": 193.41,
+      "finger_sides_at_close": 2,
+      "both_on_same_body_at_close": true,
+      "max_rise_of_touched_bodies_mm": 191.99,
+      "bilateral_samples_in_lift": 18,
+      "retained_bilateral_contact_at_lift_end": true,
+      "post_lift_ticks_before_open_or_end": 0,
+      "terminal_gap_before_open_or_end_mm": 8,
+      "bilateral_contact_before_open_or_end": true,
+      "terminal_rise_before_open_or_end_mm": 191.99
+    }
+  ]
+}

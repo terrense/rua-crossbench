@@ -42,3 +42,14 @@ class LiftAuditTests(unittest.TestCase):
         self.rows[-1]["entity_positions"].pop("b")
         with self.assertRaises(ValueError):
             list(summarize(self.rows, [self.motion]))
+
+    def test_last_motion_can_finish_without_an_extra_action(self):
+        rows = self.rows[:6] + self.rows[-1:]
+        rows.extend(
+            {"type": "motion_completed", "sim_time_s": i / 20} for i in range(1, 4)
+        )
+        (lift,) = summarize(rows, [self.motion])
+        self.assertEqual(lift["end_s"], 0.15)
+        del rows[3]
+        with self.assertRaisesRegex(ValueError, "missing state"):
+            list(summarize(rows, [self.motion]))

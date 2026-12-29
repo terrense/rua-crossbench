@@ -4,7 +4,7 @@ import json
 import unittest
 from copy import deepcopy
 
-from tools.check_live import QWEN3, ROOT, validate
+from tools.check_live import QWEN3, ROOT, validate, validate_contacts
 from tools.panda_coverage import coverage
 
 
@@ -13,6 +13,22 @@ def episode(name):
 
 
 class PublicRecordTests(unittest.TestCase):
+    def test_contact_report_requires_matching_controls_lifts_and_samples(self):
+        folder = ROOT.parent / "qwen3"
+        row = json.loads((folder / "episodes/lib09.json").read_text(encoding="utf8"))
+        report = json.loads((folder / "lib09-contacts.json").read_text(encoding="utf8"))
+        validate_contacts(row, report)
+        for key, value in [
+            ("controls_sha256", "0" * 64),
+            ("lifts", report["lifts"][:1]),
+            ("checked_motion_endpoints", 0),
+        ]:
+            with self.assertRaisesRegex(ValueError, "contact"):
+                validate_contacts(row, {**report, key: value})
+        report["lifts"][0]["bilateral_samples_in_lift"] = 999
+        with self.assertRaisesRegex(ValueError, "contact measurements"):
+            validate_contacts(row, report)
+
     def test_relabeling_a_previous_model_is_rejected(self):
         row = episode("rua02")
         row["model"] = QWEN3
