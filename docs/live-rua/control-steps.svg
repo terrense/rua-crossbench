@@ -1,0 +1,469 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 1111" width="1140" height="1111" font-family="Segoe UI, DejaVu Sans, sans-serif" role="img">
+<title>RUA local episodes, measured steps by skill and native result</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="36" y="49" font-size="29" font-weight="700" text-anchor="start" fill="#152b44">RUA   /   Control steps by skill</text>
+<text x="36" y="78" font-size="16" font-weight="400" text-anchor="start" fill="#51677e">Local development episodes     ·     20 Hz     ·     Qwen2.5-3B-Instruct Q4_K_M     ·     6 decisions maximum</text>
+<rect x="36.00" y="104" width="14.00" height="14" fill="#087f78"/>
+<text x="59" y="117" font-size="15" font-weight="500" text-anchor="start" fill="#152b44">Grasp</text>
+<rect x="154.00" y="104" width="14.00" height="14" fill="#5275cd"/>
+<text x="177" y="117" font-size="15" font-weight="500" text-anchor="start" fill="#152b44">Move</text>
+<rect x="262.00" y="104" width="14.00" height="14" fill="#a0640d"/>
+<text x="285" y="117" font-size="15" font-weight="500" text-anchor="start" fill="#152b44">Release</text>
+<rect x="404.00" y="104" width="14.00" height="14" fill="#83539c"/>
+<text x="427" y="117" font-size="15" font-weight="500" text-anchor="start" fill="#152b44">Open / close</text>
+<circle cx="575" cy="111" r="5" fill="#c1463b"/>
+<text x="591" y="117" font-size="15" font-weight="500" text-anchor="start" fill="#152b44">Interrupted skill</text>
+<text x="782" y="116" font-size="18" font-weight="700" text-anchor="start" fill="#51677e">◇</text>
+<text x="805" y="117" font-size="15" font-weight="500" text-anchor="start" fill="#152b44">Native stop before receipt</text>
+<rect x="28.00" y="146" width="1084.00" height="34" fill="#e6edf5"/>
+<text x="40" y="169" font-size="16" font-weight="700" text-anchor="start" fill="#152b44">LIBERO   /   libero_spatial · task 0 · initial 0</text>
+<text x="1008" y="169" font-size="14" font-weight="600" text-anchor="end" fill="#51677e">Steps</text>
+<text x="1095" y="169" font-size="14" font-weight="600" text-anchor="end" fill="#51677e">Result</text>
+<text x="40" y="205" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">lib02</text>
+<text x="111" y="205" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Baseline</text>
+<rect x="250.00" y="193" width="684.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="190" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="190" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="190" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="592.00" y="190" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="706.00" y="190" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="820.00" y="190" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="934.00" y="190" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 83 steps · reached</title>
+<rect x="250.00" y="193" width="93.62" height="14" fill="#087f78"/>
+</g>
+<g><title>move · 8 steps · reached</title>
+<rect x="344.62" y="193" width="8.12" height="14" fill="#5275cd"/>
+</g>
+<g><title>open · 12 steps · reached</title>
+<rect x="353.74" y="193" width="12.68" height="14" fill="#83539c"/>
+</g>
+<g><title>grasp · 69 steps · empty_closure</title>
+<rect x="367.42" y="193" width="77.66" height="14" fill="#087f78"/>
+</g>
+<g><title>grasp · 68 steps · empty_closure</title>
+<rect x="446.08" y="193" width="76.52" height="14" fill="#087f78"/>
+</g>
+<g><title>grasp · 82 steps · reached</title>
+<rect x="523.60" y="193" width="92.48" height="14" fill="#087f78"/>
+</g>
+<circle cx="446.08" cy="200" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<circle cx="523.60" cy="200" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<text x="1008" y="205" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">322</text>
+<text x="1095" y="205" font-size="15" font-weight="700" text-anchor="end" fill="#9a4435">Fail</text>
+<text x="40" y="242" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">lib03</text>
+<text x="111" y="242" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Jaw feedback</text>
+<rect x="250.00" y="230" width="684.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="227" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="227" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="227" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="592.00" y="227" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="706.00" y="227" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="820.00" y="227" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="934.00" y="227" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 83 steps · reached</title>
+<rect x="250.00" y="230" width="93.62" height="14" fill="#087f78"/>
+</g>
+<g><title>move · 11 steps · reached</title>
+<rect x="344.62" y="230" width="11.54" height="14" fill="#5275cd"/>
+</g>
+<g><title>open · 12 steps · reached</title>
+<rect x="357.16" y="230" width="12.68" height="14" fill="#83539c"/>
+</g>
+<g><title>grasp · 27 steps · blocked</title>
+<rect x="370.84" y="230" width="29.78" height="14" fill="#087f78"/>
+</g>
+<g><title>grasp · 47 steps · blocked</title>
+<rect x="401.62" y="230" width="52.58" height="14" fill="#087f78"/>
+</g>
+<g><title>move · 8 steps · reached</title>
+<rect x="455.20" y="230" width="8.12" height="14" fill="#5275cd"/>
+</g>
+<circle cx="401.62" cy="237" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<circle cx="455.20" cy="237" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<text x="1008" y="242" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">188</text>
+<text x="1095" y="242" font-size="15" font-weight="700" text-anchor="end" fill="#9a4435">Fail</text>
+<text x="40" y="279" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">lib04</text>
+<text x="111" y="279" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Recovery + depth¹</text>
+<rect x="250.00" y="267" width="684.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="264" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="264" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="264" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="592.00" y="264" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="706.00" y="264" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="820.00" y="264" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="934.00" y="264" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 83 steps · reached</title>
+<rect x="250.00" y="267" width="93.62" height="14" fill="#087f78"/>
+</g>
+<g><title>move · 11 steps · reached</title>
+<rect x="344.62" y="267" width="11.54" height="14" fill="#5275cd"/>
+</g>
+<g><title>move · 12 steps · reached</title>
+<rect x="357.16" y="267" width="12.68" height="14" fill="#5275cd"/>
+</g>
+<g><title>close · 12 steps · reached</title>
+<rect x="370.84" y="267" width="12.68" height="14" fill="#83539c"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="384.52" y="267" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>release · 10 steps · empty_closure</title>
+<rect x="394.78" y="267" width="10.40" height="14" fill="#a0640d"/>
+</g>
+<circle cx="406.18" cy="274" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<text x="1008" y="279" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">137</text>
+<text x="1095" y="279" font-size="15" font-weight="700" text-anchor="end" fill="#9a4435">Fail</text>
+<text x="40" y="316" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">lib05</text>
+<text x="111" y="316" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Ramped lift</text>
+<rect x="250.00" y="304" width="684.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="301" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="301" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="301" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="592.00" y="301" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="706.00" y="301" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="820.00" y="301" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="934.00" y="301" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 100 steps · reached</title>
+<rect x="250.00" y="304" width="113.00" height="14" fill="#087f78"/>
+</g>
+<g><title>move · 11 steps · reached</title>
+<rect x="364.00" y="304" width="11.54" height="14" fill="#5275cd"/>
+</g>
+<g><title>close · 12 steps · reached</title>
+<rect x="376.54" y="304" width="12.68" height="14" fill="#83539c"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="390.22" y="304" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>open · 12 steps · reached</title>
+<rect x="400.48" y="304" width="12.68" height="14" fill="#83539c"/>
+</g>
+<g><title>grasp · 37 steps · blocked</title>
+<rect x="414.16" y="304" width="41.18" height="14" fill="#087f78"/>
+</g>
+<circle cx="456.34" cy="311" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<text x="1008" y="316" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">181</text>
+<text x="1095" y="316" font-size="15" font-weight="700" text-anchor="end" fill="#9a4435">Fail</text>
+<text x="40" y="353" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">lib06</text>
+<text x="111" y="353" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Viewpoint guard</text>
+<rect x="250.00" y="341" width="684.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="338" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="338" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="338" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="592.00" y="338" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="706.00" y="338" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="820.00" y="338" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="934.00" y="338" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 100 steps · reached</title>
+<rect x="250.00" y="341" width="113.00" height="14" fill="#087f78"/>
+</g>
+<g><title>move · 11 steps · reached</title>
+<rect x="364.00" y="341" width="11.54" height="14" fill="#5275cd"/>
+</g>
+<g><title>close · 12 steps · reached</title>
+<rect x="376.54" y="341" width="12.68" height="14" fill="#83539c"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="390.22" y="341" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>release · 8 steps · empty_closure</title>
+<rect x="400.48" y="341" width="8.12" height="14" fill="#a0640d"/>
+</g>
+<g><title>grasp · 56 steps · empty_closure</title>
+<rect x="409.60" y="341" width="62.84" height="14" fill="#087f78"/>
+</g>
+<circle cx="409.60" cy="348" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<circle cx="473.44" cy="348" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<text x="1008" y="353" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">196</text>
+<text x="1095" y="353" font-size="15" font-weight="700" text-anchor="end" fill="#9a4435">Fail</text>
+<text x="40" y="390" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">lib07</text>
+<text x="111" y="390" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Default speed</text>
+<rect x="250.00" y="378" width="684.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="375" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="375" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="375" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="592.00" y="375" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="706.00" y="375" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="820.00" y="375" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="934.00" y="375" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 83 steps · reached</title>
+<rect x="250.00" y="378" width="93.62" height="14" fill="#087f78"/>
+</g>
+<g><title>move · 11 steps · reached</title>
+<rect x="344.62" y="378" width="11.54" height="14" fill="#5275cd"/>
+</g>
+<g><title>move · 12 steps · reached</title>
+<rect x="357.16" y="378" width="12.68" height="14" fill="#5275cd"/>
+</g>
+<g><title>close · 12 steps · reached</title>
+<rect x="370.84" y="378" width="12.68" height="14" fill="#83539c"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="384.52" y="378" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>release · 10 steps · empty_closure</title>
+<rect x="394.78" y="378" width="10.40" height="14" fill="#a0640d"/>
+</g>
+<circle cx="406.18" cy="385" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<text x="1008" y="390" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">137</text>
+<text x="1095" y="390" font-size="15" font-weight="700" text-anchor="end" fill="#9a4435">Fail</text>
+<rect x="28.00" y="411" width="1084.00" height="34" fill="#e6edf5"/>
+<text x="40" y="434" font-size="16" font-weight="700" text-anchor="start" fill="#152b44">RUABench   /   C-TR-01/warehouse/0</text>
+<text x="1008" y="434" font-size="14" font-weight="600" text-anchor="end" fill="#51677e">Steps</text>
+<text x="1095" y="434" font-size="14" font-weight="600" text-anchor="end" fill="#51677e">Result</text>
+<text x="40" y="470" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">rua02</text>
+<text x="111" y="470" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Baseline</text>
+<rect x="250.00" y="458" width="684.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="455" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="455" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="455" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="592.00" y="455" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="706.00" y="455" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="820.00" y="455" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="934.00" y="455" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>move · 30 steps · reached</title>
+<rect x="250.00" y="458" width="33.20" height="14" fill="#5275cd"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="284.20" y="458" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="294.46" y="458" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="304.72" y="458" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="314.98" y="458" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>grasp · 56 steps · timeout</title>
+<rect x="325.24" y="458" width="62.84" height="14" fill="#087f78"/>
+</g>
+<circle cx="389.08" cy="465" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<text x="1008" y="470" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">122</text>
+<text x="1095" y="470" font-size="15" font-weight="700" text-anchor="end" fill="#9a4435">0 / 100</text>
+<text x="40" y="507" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">rua03</text>
+<text x="111" y="507" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Recovery + depth¹</text>
+<rect x="250.00" y="495" width="684.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="492" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="492" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="492" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="592.00" y="492" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="706.00" y="492" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="820.00" y="492" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="934.00" y="492" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 105 steps · empty_closure</title>
+<rect x="250.00" y="495" width="118.70" height="14" fill="#087f78"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="369.70" y="495" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>grasp · 96 steps · blocked</title>
+<rect x="379.96" y="495" width="108.44" height="14" fill="#087f78"/>
+</g>
+<g><title>grasp · 122 steps · empty_closure</title>
+<rect x="489.40" y="495" width="138.08" height="14" fill="#087f78"/>
+</g>
+<g><title>grasp · 81 steps · blocked</title>
+<rect x="628.48" y="495" width="91.34" height="14" fill="#087f78"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="720.82" y="495" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<circle cx="369.70" cy="502" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<circle cx="489.40" cy="502" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<circle cx="628.48" cy="502" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<circle cx="720.82" cy="502" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<text x="1008" y="507" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">422</text>
+<text x="1095" y="507" font-size="15" font-weight="700" text-anchor="end" fill="#9a4435">0 / 100</text>
+<text x="40" y="544" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">rua04</text>
+<text x="111" y="544" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Ramped lift</text>
+<rect x="250.00" y="532" width="684.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="529" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="529" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="529" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="592.00" y="529" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="706.00" y="529" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="820.00" y="529" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="934.00" y="529" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>move · 30 steps · reached</title>
+<rect x="250.00" y="532" width="33.20" height="14" fill="#5275cd"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="284.20" y="532" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="294.46" y="532" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="304.72" y="532" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="314.98" y="532" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>grasp · 52 steps · timeout</title>
+<rect x="325.24" y="532" width="58.28" height="14" fill="#087f78"/>
+</g>
+<circle cx="384.52" cy="539" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<text x="1008" y="544" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">118</text>
+<text x="1095" y="544" font-size="15" font-weight="700" text-anchor="end" fill="#9a4435">0 / 100</text>
+<text x="40" y="581" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">rua05</text>
+<text x="111" y="581" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Viewpoint guard</text>
+<rect x="250.00" y="569" width="684.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="566" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="566" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="566" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="592.00" y="566" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="706.00" y="566" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="820.00" y="566" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="934.00" y="566" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 158 steps · empty_closure</title>
+<rect x="250.00" y="569" width="179.12" height="14" fill="#087f78"/>
+</g>
+<g><title>move · 25 steps · reached</title>
+<rect x="430.12" y="569" width="27.50" height="14" fill="#5275cd"/>
+</g>
+<g><title>grasp · 98 steps · blocked</title>
+<rect x="458.62" y="569" width="110.72" height="14" fill="#087f78"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="570.34" y="569" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<g><title>grasp · 59 steps · blocked</title>
+<rect x="580.60" y="569" width="66.26" height="14" fill="#087f78"/>
+</g>
+<g><title>move · 9 steps · reached</title>
+<rect x="647.86" y="569" width="9.26" height="14" fill="#5275cd"/>
+</g>
+<circle cx="430.12" cy="576" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<circle cx="570.34" cy="576" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<circle cx="647.86" cy="576" r="4.75" stroke="white" stroke-width="1.5" fill="#c1463b"/>
+<text x="1008" y="581" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">358</text>
+<text x="1095" y="581" font-size="15" font-weight="700" text-anchor="end" fill="#9a4435">0 / 100</text>
+<rect x="28.00" y="602" width="1084.00" height="34" fill="#e6edf5"/>
+<text x="40" y="625" font-size="16" font-weight="700" text-anchor="start" fill="#152b44">robosuite   /   Lift · seed 0</text>
+<text x="1008" y="625" font-size="14" font-weight="600" text-anchor="end" fill="#51677e">Steps</text>
+<text x="1095" y="625" font-size="14" font-weight="600" text-anchor="end" fill="#51677e">Result</text>
+<text x="40" y="661" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">suite01</text>
+<text x="111" y="661" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Baseline</text>
+<rect x="250.00" y="649" width="228.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="646" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="646" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="646" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 54 steps · not confirmed</title>
+<rect x="250.00" y="649" width="60.56" height="14" fill="#087f78"/>
+<text x="311.56" y="662" font-size="18" font-weight="700" text-anchor="middle" fill="#152b44">◇</text>
+</g>
+<text x="1008" y="661" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">54</text>
+<text x="1095" y="661" font-size="15" font-weight="700" text-anchor="end" fill="#087f78">Pass</text>
+<text x="40" y="698" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">suite02</text>
+<text x="111" y="698" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Recovery + depth¹</text>
+<rect x="250.00" y="686" width="228.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="683" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="683" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="683" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 54 steps · not confirmed</title>
+<rect x="250.00" y="686" width="60.56" height="14" fill="#087f78"/>
+<text x="311.56" y="699" font-size="18" font-weight="700" text-anchor="middle" fill="#152b44">◇</text>
+</g>
+<text x="1008" y="698" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">54</text>
+<text x="1095" y="698" font-size="15" font-weight="700" text-anchor="end" fill="#087f78">Pass</text>
+<text x="40" y="735" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">suite03</text>
+<text x="111" y="735" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Ramped lift</text>
+<rect x="250.00" y="723" width="228.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="720" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="720" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="720" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 63 steps · not confirmed</title>
+<rect x="250.00" y="723" width="70.82" height="14" fill="#087f78"/>
+<text x="321.82" y="736" font-size="18" font-weight="700" text-anchor="middle" fill="#152b44">◇</text>
+</g>
+<text x="1008" y="735" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">63</text>
+<text x="1095" y="735" font-size="15" font-weight="700" text-anchor="end" fill="#087f78">Pass</text>
+<text x="40" y="772" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">suite06</text>
+<text x="111" y="772" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Viewpoint guard</text>
+<rect x="250.00" y="760" width="228.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="757" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="757" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="757" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 63 steps · not confirmed</title>
+<rect x="250.00" y="760" width="70.82" height="14" fill="#087f78"/>
+<text x="321.82" y="773" font-size="18" font-weight="700" text-anchor="middle" fill="#152b44">◇</text>
+</g>
+<text x="1008" y="772" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">63</text>
+<text x="1095" y="772" font-size="15" font-weight="700" text-anchor="end" fill="#087f78">Pass</text>
+<text x="40" y="809" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">suite08</text>
+<text x="111" y="809" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Default speed</text>
+<rect x="250.00" y="797" width="228.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="794" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="794" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="794" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 54 steps · not confirmed</title>
+<rect x="250.00" y="797" width="60.56" height="14" fill="#087f78"/>
+<text x="311.56" y="810" font-size="18" font-weight="700" text-anchor="middle" fill="#152b44">◇</text>
+</g>
+<text x="1008" y="809" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">54</text>
+<text x="1095" y="809" font-size="15" font-weight="700" text-anchor="end" fill="#087f78">Pass</text>
+<rect x="28.00" y="830" width="1084.00" height="34" fill="#e6edf5"/>
+<text x="40" y="853" font-size="16" font-weight="700" text-anchor="start" fill="#152b44">robosuite   /   Lift · seed 1</text>
+<text x="1008" y="853" font-size="14" font-weight="600" text-anchor="end" fill="#51677e">Steps</text>
+<text x="1095" y="853" font-size="14" font-weight="600" text-anchor="end" fill="#51677e">Result</text>
+<text x="40" y="889" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">suite04</text>
+<text x="111" y="889" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Recovery + depth¹</text>
+<rect x="250.00" y="877" width="228.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="874" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="874" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="874" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 51 steps · not confirmed</title>
+<rect x="250.00" y="877" width="57.14" height="14" fill="#087f78"/>
+<text x="308.14" y="890" font-size="18" font-weight="700" text-anchor="middle" fill="#152b44">◇</text>
+</g>
+<text x="1008" y="889" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">51</text>
+<text x="1095" y="889" font-size="15" font-weight="700" text-anchor="end" fill="#087f78">Pass</text>
+<text x="40" y="926" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">suite05</text>
+<text x="111" y="926" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Ramped lift</text>
+<rect x="250.00" y="914" width="228.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="911" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="911" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="911" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 61 steps · not confirmed</title>
+<rect x="250.00" y="914" width="68.54" height="14" fill="#087f78"/>
+<text x="319.53999999999996" y="927" font-size="18" font-weight="700" text-anchor="middle" fill="#152b44">◇</text>
+</g>
+<text x="1008" y="926" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">61</text>
+<text x="1095" y="926" font-size="15" font-weight="700" text-anchor="end" fill="#087f78">Pass</text>
+<text x="40" y="963" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">suite07</text>
+<text x="111" y="963" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Viewpoint guard</text>
+<rect x="250.00" y="951" width="228.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="948" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="948" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="948" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 61 steps · not confirmed</title>
+<rect x="250.00" y="951" width="68.54" height="14" fill="#087f78"/>
+<text x="319.53999999999996" y="964" font-size="18" font-weight="700" text-anchor="middle" fill="#152b44">◇</text>
+</g>
+<text x="1008" y="963" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">61</text>
+<text x="1095" y="963" font-size="15" font-weight="700" text-anchor="end" fill="#087f78">Pass</text>
+<text x="40" y="1000" font-size="14" font-weight="700" text-anchor="start" fill="#152b44">suite09</text>
+<text x="111" y="1000" font-size="14" font-weight="500" text-anchor="start" fill="#51677e">Default speed</text>
+<rect x="250.00" y="988" width="228.00" height="14" fill="#edf2f7"/>
+<rect x="250.00" y="985" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="364.00" y="985" width="1.00" height="20" fill="#d0dce8"/>
+<rect x="478.00" y="985" width="1.00" height="20" fill="#d0dce8"/>
+<g><title>grasp · 51 steps · not confirmed</title>
+<rect x="250.00" y="988" width="57.14" height="14" fill="#087f78"/>
+<text x="308.14" y="1001" font-size="18" font-weight="700" text-anchor="middle" fill="#152b44">◇</text>
+</g>
+<text x="1008" y="1000" font-size="15" font-weight="600" text-anchor="end" fill="#152b44">51</text>
+<text x="1095" y="1000" font-size="15" font-weight="700" text-anchor="end" fill="#087f78">Pass</text>
+<text x="250.0" y="1031" font-size="13" font-weight="500" text-anchor="middle" fill="#51677e">0</text>
+<text x="364.0" y="1031" font-size="13" font-weight="500" text-anchor="middle" fill="#51677e">100</text>
+<text x="478.0" y="1031" font-size="13" font-weight="500" text-anchor="middle" fill="#51677e">200</text>
+<text x="592.0" y="1031" font-size="13" font-weight="500" text-anchor="middle" fill="#51677e">300</text>
+<text x="706.0" y="1031" font-size="13" font-weight="500" text-anchor="middle" fill="#51677e">400</text>
+<text x="820.0" y="1031" font-size="13" font-weight="500" text-anchor="middle" fill="#51677e">500</text>
+<text x="933.9999999999999" y="1031" font-size="13" font-weight="500" text-anchor="middle" fill="#51677e">600</text>
+<text x="40" y="1064" font-size="15" font-weight="400" text-anchor="start" fill="#51677e">Tracks show each policy budget. Simulator time after the final command is excluded.</text>
+<text x="40" y="1088" font-size="15" font-weight="400" text-anchor="start" fill="#51677e">¹ Depth is available only in RUABench. Native Lift success measures height, not retention or delivery.</text>
+</svg>

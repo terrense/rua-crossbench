@@ -44,12 +44,14 @@ def summarize(path):
             action = trace["steps"][row["seq"] - 1]
             if action["skill"] != row["receipt"]["skill"]:
                 raise ValueError("dispatch/receipt mismatch")
+            if row["receipt"]["stage"] == "lift":
+                action["end_z_mm"] = row["receipt"]["actual_mm"][2]
             action.update(
                 keep(
                     row["receipt"],
                     "status stage steps stage_steps error_mm opening_mm "
                     "orientation_error_mrad jaw transport_gap_lost guarded_move min_gap_mm "
-                    "extended_descent extended_lift lift_z_gap_mm",
+                    "extended_descent extended_lift extended_transit lift_z_gap_mm ramped_lift",
                 )
             )
         elif kind == "observe":

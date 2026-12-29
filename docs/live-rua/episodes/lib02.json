@@ -133,6 +133,7 @@
     "steps": [
       {
         "skill": "grasp",
+        "end_z_mm": 227,
         "status": "reached",
         "stage": "lift",
         "steps": 83,
@@ -208,6 +209,7 @@
       },
       {
         "skill": "grasp",
+        "end_z_mm": 225,
         "status": "reached",
         "stage": "lift",
         "steps": 82,

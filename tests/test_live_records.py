@@ -1,8 +1,11 @@
 """Negative checks on copies of the public summaries. Never mutate archived data."""
+
 import json
 import unittest
+from copy import deepcopy
 
 from tools.check_live import ROOT, validate
+from tools.panda_coverage import coverage
 
 
 def episode(name):
@@ -10,6 +13,20 @@ def episode(name):
 
 
 class PublicRecordTests(unittest.TestCase):
+    def test_duplicate_seeds_do_not_expand_task_mode_coverage_or_merge_policies(self):
+        row = episode("rua02")
+        tasks = {row["trial"]["task"]: 1}
+        changed = deepcopy(row)
+        changed["trial"]["seed"] = 7
+        result = list(
+            coverage(tasks, [row, changed, episode("rua01"), episode("lib02")])
+        )
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["unique_cells"], 1)
+        self.assertEqual(result[0]["possible_cells"], 4)
+        changed["trial"]["checkpoint"] = "changed"
+        self.assertEqual(len(list(coverage(tasks, [row, changed]))), 2)
+
     def test_infrastructure_failure_cannot_be_scored(self):
         invalid = episode("rua01")
         self.assertEqual(validate(invalid), ("invalid", ""))
@@ -24,7 +41,10 @@ class PublicRecordTests(unittest.TestCase):
             validate(row)
 
     def test_dropped_stage_or_jaw_samples(self):
-        for field, reason in [("stage_steps", "motion breakdown"), ("jaw", "jaw samples")]:
+        for field, reason in [
+            ("stage_steps", "motion breakdown"),
+            ("jaw", "jaw samples"),
+        ]:
             row = episode("lib03")
             step = row["trace"]["steps"][0]
             if field == "stage_steps":
