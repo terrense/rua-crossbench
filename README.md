@@ -1,5 +1,9 @@
 # RUA CrossBench
 
+[完整 RUA 跨环境复测](docs/live-rua/README.md) · [逐局记录](docs/live-rua/episodes.csv) · [复现协议](docs/live-rua/PROTOCOL.md) · [夹持曲线](docs/live-rua/lift-profile.svg)
+
+默认配置 [RUA 3ee5e7d](https://github.com/terrense/ros2-multimodal-robot-collab/tree/3ee5e7dbab4ef4533730c73c7c00a4c394740264) 的本地开发样本中，RUABench C-TR-01 离线得分为 0/100，LIBERO Spatial 通过 0/2，robosuite Lift 通过 2/2。抬升高度达标后仍可能失去夹持，未提交官方成绩。
+
 ## 2026-12-29 · 本地 Qwen 与 RUA 的 32 局配对消融
 
 [实验日志与失败分析](docs/ablate32-full/README.md) · [逐局结果](docs/ablate32-full/cases.csv) · [四组回放](docs/ablate32-full/index.html) · [录像目录](docs/ablate32-full/videos) · [RUA 实测提交](https://github.com/terrense/ros2-multimodal-robot-collab/tree/3c827acc077f67e060825838532bc37d7b0e5ef7)

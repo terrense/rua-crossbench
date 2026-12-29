@@ -1,0 +1,73 @@
+{
+  "id": "suite04",
+  "benchmark": "robosuite",
+  "submitted": false,
+  "rua": "22308f48edfa1f30dfc5230984766e859f1351a3",
+  "driver": "a1e8892819a0222e15f4770e92da8ad708afb908",
+  "model": "q4_k_m",
+  "trial": {
+    "suite": "robosuite",
+    "task_id": "Lift",
+    "trial": 0,
+    "seed": 1,
+    "horizon": 200,
+    "warmup": 10
+  },
+  "native": {
+    "steps": 51,
+    "end": "success",
+    "success": true
+  },
+  "source_sha256": "0fe111cf639f5c9fc921b7ecf50174118a8095017aad35d96e5c64a13eef6089",
+  "controls_sha256": "811ce99946653f4a162cc1a7101251b5732ffc17ca86feaae3153ad478d0df40",
+  "trace": {
+    "horizon": 200,
+    "turns": 6,
+    "sha256": "960f3e2d5520205653cfd9981a97e27bd4bd82dacf58ff006fbbf480e32b8219",
+    "calls": [
+      {
+        "seq": 0,
+        "stage": "language",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 62,
+        "output_tokens": 16,
+        "seconds": 1.8253
+      },
+      {
+        "seq": 0,
+        "stage": "proposal",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 244,
+        "output_tokens": 22,
+        "seconds": 3.3758
+      },
+      {
+        "seq": 0,
+        "stage": "selection",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 421,
+        "output_tokens": 11,
+        "seconds": 3.9176
+      }
+    ],
+    "steps": [
+      {
+        "skill": "grasp"
+      }
+    ],
+    "views": [
+      {
+        "seq": 0,
+        "regions": 1,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 1
+      }
+    ],
+    "unverified": {
+      "stage": "lift",
+      "reason": "no_terminal_observation"
+    },
+    "remaining": 149
+  }
+}

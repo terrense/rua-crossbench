@@ -1,0 +1,8 @@
+h5py==3.16.0
+msgpack==1.2.4
+msgpack-numpy==0.4.8
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+pydantic==2.10.6
+PyYAML==6.0.4
+websockets==15.0.1

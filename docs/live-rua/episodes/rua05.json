@@ -1,0 +1,461 @@
+{
+  "id": "rua05",
+  "benchmark": "RUABench",
+  "submitted": false,
+  "rua": "f7f23568fdedf71547982e04e9e42e56f44e5136",
+  "driver": "a1e8892819a0222e15f4770e92da8ad708afb908",
+  "model": "q4_k_m",
+  "native": {
+    "status": "failure",
+    "valid": true,
+    "score": 0,
+    "infrastructure_reason": null,
+    "native_suite_validation": true,
+    "official_summary_rechecked": true,
+    "project_sha256": "ffb9303d162176d9b1fe3e5f31481f74c87aa644aa0181dac250c7357ecc5077",
+    "project_dirty": false,
+    "upstream_revision": "136e2f3a9f2f96f3555da96b5bf4e19ed114d116",
+    "physics_steps": 32000,
+    "sim_time_s": 160.0,
+    "rendered": 3202,
+    "token_coverage": "partial",
+    "token_entries": 366,
+    "observed_input_tokens": 5362,
+    "observed_output_tokens": 209,
+    "preflight_sha256": "0d97254ec568d7c68158a3eceea2170a7149d655cff6e4198cd21f85443c0a0c",
+    "receipt_sha256": "6c79df53e5615c49f42e9fa9e7672f572d453715be17e7a8598f9c0555559c88",
+    "process_wall_s": 366.719
+  },
+  "trial": {
+    "trial_id": "C-TR-01/warehouse/0",
+    "task": "C-TR-01",
+    "scene": "warehouse",
+    "seed": 0,
+    "mode": "offline",
+    "budget": {
+      "max_env_steps": 32000,
+      "max_sim_time_s": 160.0,
+      "mode": "offline"
+    },
+    "execution": {
+      "camera_hz": 20,
+      "control_hz": 20,
+      "num_envs": 1,
+      "physics_hz": 200
+    },
+    "checkpoint": "rua-63872d47e89867b3c121"
+  },
+  "source_sha256": "a6fd8a0d2f038e6879d3ab84fa7d20d9baef9f010a0f7653855ca68f1d27341d",
+  "trace": {
+    "horizon": 600,
+    "turns": 6,
+    "sha256": "d7fff788a92c4e472757c00bd4aac56d2832b7ec8d0bb27b14ebf0d412e4edd2",
+    "calls": [
+      {
+        "seq": 0,
+        "stage": "language",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 76,
+        "output_tokens": 17,
+        "seconds": 1.641
+      },
+      {
+        "seq": 0,
+        "stage": "proposal",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 268,
+        "output_tokens": 22,
+        "seconds": 2.813
+      },
+      {
+        "seq": 0,
+        "stage": "selection",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 449,
+        "output_tokens": 11,
+        "seconds": 3.828
+      },
+      {
+        "seq": 1,
+        "stage": "proposal",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 378,
+        "output_tokens": 21,
+        "seconds": 3.391
+      },
+      {
+        "seq": 1,
+        "stage": "selection",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 542,
+        "output_tokens": 10,
+        "seconds": 3.703
+      },
+      {
+        "seq": 2,
+        "stage": "proposal",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 351,
+        "output_tokens": 22,
+        "seconds": 3.296
+      },
+      {
+        "seq": 2,
+        "stage": "selection",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 527,
+        "output_tokens": 11,
+        "seconds": 4.0
+      },
+      {
+        "seq": 3,
+        "stage": "proposal",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 415,
+        "output_tokens": 21,
+        "seconds": 3.766
+      },
+      {
+        "seq": 3,
+        "stage": "selection",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 553,
+        "output_tokens": 10,
+        "seconds": 3.875
+      },
+      {
+        "seq": 4,
+        "stage": "proposal",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 344,
+        "output_tokens": 22,
+        "seconds": 3.344
+      },
+      {
+        "seq": 4,
+        "stage": "selection",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 535,
+        "output_tokens": 11,
+        "seconds": 3.781
+      },
+      {
+        "seq": 5,
+        "stage": "proposal",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 387,
+        "output_tokens": 21,
+        "seconds": 3.344
+      },
+      {
+        "seq": 5,
+        "stage": "selection",
+        "model": "Qwen2.5-3B-Instruct-Q4",
+        "input_tokens": 537,
+        "output_tokens": 10,
+        "seconds": 3.64
+      }
+    ],
+    "steps": [
+      {
+        "skill": "grasp",
+        "end_z_mm": 65,
+        "status": "empty_closure",
+        "stage": "lift",
+        "steps": 158,
+        "stage_steps": {
+          "transit": 33,
+          "descend": 49,
+          "close": 13,
+          "lift": 63
+        },
+        "error_mm": [
+          9,
+          -17,
+          160
+        ],
+        "opening_mm": 4,
+        "orientation_error_mrad": 24,
+        "jaw": {
+          "start_mm": 80,
+          "target_mm": 0,
+          "tolerance_mm": 2,
+          "samples_mm": [
+            63,
+            49,
+            37,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34
+          ],
+          "tracking": "stalled"
+        },
+        "transport_gap_lost": true,
+        "min_gap_mm": 4,
+        "extended_descent": true,
+        "extended_lift": true,
+        "lift_z_gap_mm": [
+          [
+            25,
+            34
+          ],
+          [
+            25,
+            34
+          ],
+          [
+            25,
+            34
+          ],
+          [
+            25,
+            34
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            27,
+            34
+          ],
+          [
+            27,
+            34
+          ],
+          [
+            27,
+            34
+          ],
+          [
+            28,
+            34
+          ],
+          [
+            28,
+            34
+          ],
+          [
+            28,
+            34
+          ],
+          [
+            29,
+            34
+          ],
+          [
+            29,
+            34
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            31,
+            34
+          ],
+          [
+            31,
+            34
+          ],
+          [
+            32,
+            34
+          ],
+          [
+            32,
+            34
+          ],
+          [
+            33,
+            34
+          ],
+          [
+            33,
+            34
+          ],
+          [
+            34,
+            34
+          ]
+        ],
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "move",
+        "status": "reached",
+        "stage": "move",
+        "steps": 25,
+        "stage_steps": {
+          "move": 25
+        },
+        "error_mm": [
+          -4,
+          3,
+          0
+        ],
+        "opening_mm": 0,
+        "orientation_error_mrad": 18,
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "blocked",
+        "stage": "descend",
+        "steps": 98,
+        "stage_steps": {
+          "raise": 24,
+          "transit": 50,
+          "descend": 24
+        },
+        "error_mm": [
+          -10,
+          9,
+          -27
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 59,
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "move",
+        "status": "reached",
+        "stage": "move",
+        "steps": 9,
+        "stage_steps": {
+          "move": 9
+        },
+        "error_mm": [
+          -2,
+          1,
+          0
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 11,
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "blocked",
+        "stage": "descend",
+        "steps": 59,
+        "stage_steps": {
+          "raise": 19,
+          "transit": 15,
+          "descend": 25
+        },
+        "error_mm": [
+          -11,
+          -1,
+          -21
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 43,
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "move",
+        "status": "reached",
+        "stage": "move",
+        "steps": 9,
+        "stage_steps": {
+          "move": 9
+        },
+        "error_mm": [
+          -2,
+          1,
+          0
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 8,
+        "identity": "uncertain",
+        "visual_carried": false
+      }
+    ],
+    "views": [
+      {
+        "seq": 0,
+        "regions": 2,
+        "depth_available": true,
+        "depth_contacts": 0,
+        "graspable_regions": 1
+      },
+      {
+        "seq": 1,
+        "regions": 3,
+        "depth_available": true,
+        "depth_contacts": 1,
+        "graspable_regions": 2
+      },
+      {
+        "seq": 2,
+        "regions": 3,
+        "depth_available": true,
+        "depth_contacts": 1,
+        "graspable_regions": 2
+      },
+      {
+        "seq": 3,
+        "regions": 4,
+        "depth_available": true,
+        "depth_contacts": 1,
+        "graspable_regions": 4
+      },
+      {
+        "seq": 4,
+        "regions": 2,
+        "depth_available": true,
+        "depth_contacts": 1,
+        "graspable_regions": 1
+      },
+      {
+        "seq": 5,
+        "regions": 3,
+        "depth_available": true,
+        "depth_contacts": 0,
+        "graspable_regions": 2
+      },
+      {
+        "seq": 6,
+        "regions": 2,
+        "depth_available": true,
+        "depth_contacts": 0,
+        "graspable_regions": 1
+      }
+    ],
+    "loop": {
+      "reason": "budget_turns",
+      "receipts": 6
+    },
+    "remaining": 242
+  }
+}
