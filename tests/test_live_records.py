@@ -79,6 +79,13 @@ class PublicRecordTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, reason):
                 validate(row)
 
+    def test_motion_cannot_start_tracking_after_the_last_control(self):
+        record = episode("lib03")
+        step = record["trace"]["steps"][0]
+        step.update(track_start_tick=step["steps"] + 1, track_samples=5)
+        with self.assertRaisesRegex(ValueError, "tracking evidence"):
+            validate(record)
+
     def test_token_summary_must_match_observed_usage(self):
         row = episode("rua02")
         row["trace"]["calls"][0]["input_tokens"] += 1

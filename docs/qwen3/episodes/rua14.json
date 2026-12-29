@@ -1,0 +1,341 @@
+{
+  "id": "rua14",
+  "benchmark": "RUABench",
+  "submitted": false,
+  "rua": "a55319c261c7146a6e3356d3a511250a4e7271d3",
+  "driver": "c5c95674b0c3975e1749c04ca5adbf786ce1a27a",
+  "model": "Qwen3-1.7B-Q8_0",
+  "weights_sha256": "0fad595ab9c88f3e99395ba9ef904266aa375b3e098357d7ff366e0f187105e1",
+  "native": {
+    "status": "failure",
+    "valid": true,
+    "score": 0,
+    "infrastructure_reason": null,
+    "native_suite_validation": true,
+    "official_summary_rechecked": true,
+    "project_sha256": "cee743c60d0e6b213395a86f68f5ed9b6441eeeac32119dad435cc3a4b7b8aa9",
+    "project_dirty": false,
+    "upstream_revision": "136e2f3a9f2f96f3555da96b5bf4e19ed114d116",
+    "physics_steps": 32000,
+    "sim_time_s": 160.0,
+    "rendered": 3202,
+    "token_coverage": "partial",
+    "token_entries": 132,
+    "observed_input_tokens": 4792,
+    "observed_output_tokens": 202,
+    "preflight_sha256": "68997bf7b9fbbd0ad0ff60663d520c69d60e2d9b81a911b1382e380f7174bb83",
+    "receipt_sha256": "ce5b2e24d5696ae79324d01e54b92c493b9fbf5ee227e2ec089631a051e88996",
+    "process_wall_s": 382.062
+  },
+  "trial": {
+    "trial_id": "C-TR-01/warehouse/0",
+    "task": "C-TR-01",
+    "scene": "warehouse",
+    "seed": 0,
+    "mode": "offline",
+    "budget": {
+      "max_env_steps": 32000,
+      "max_sim_time_s": 160.0,
+      "mode": "offline"
+    },
+    "execution": {
+      "camera_hz": 20,
+      "control_hz": 20,
+      "num_envs": 1,
+      "physics_hz": 200
+    },
+    "checkpoint": "rua-9533a1a64e75202d2f04"
+  },
+  "source_sha256": "71d60c4d5e59d9fee0d3140b7a35507601e37096cc2d05a22f3b80785941e1c8",
+  "trace": {
+    "horizon": 600,
+    "turns": 6,
+    "sha256": "af51ebb7153e5fda4b3933dcc00c62fd0b5771c46f3f49af6244650986e31c44",
+    "calls": [
+      {
+        "seq": 0,
+        "stage": "language",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 80,
+        "output_tokens": 24,
+        "seconds": 2.109
+      },
+      {
+        "seq": 0,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 249,
+        "output_tokens": 21,
+        "seconds": 2.625
+      },
+      {
+        "seq": 0,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 431,
+        "output_tokens": 11,
+        "seconds": 3.828
+      },
+      {
+        "seq": 1,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 330,
+        "output_tokens": 19,
+        "seconds": 4.344
+      },
+      {
+        "seq": 1,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 471,
+        "output_tokens": 9,
+        "seconds": 3.64
+      },
+      {
+        "seq": 2,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 322,
+        "output_tokens": 19,
+        "seconds": 2.781
+      },
+      {
+        "seq": 2,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 463,
+        "output_tokens": 9,
+        "seconds": 3.141
+      },
+      {
+        "seq": 3,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 322,
+        "output_tokens": 19,
+        "seconds": 2.985
+      },
+      {
+        "seq": 3,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 463,
+        "output_tokens": 11,
+        "seconds": 3.515
+      },
+      {
+        "seq": 4,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 323,
+        "output_tokens": 19,
+        "seconds": 3.078
+      },
+      {
+        "seq": 4,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 464,
+        "output_tokens": 9,
+        "seconds": 3.25
+      },
+      {
+        "seq": 5,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 345,
+        "output_tokens": 22,
+        "seconds": 3.219
+      },
+      {
+        "seq": 5,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 529,
+        "output_tokens": 10,
+        "seconds": 3.531
+      }
+    ],
+    "steps": [
+      {
+        "skill": "move",
+        "status": "reached",
+        "stage": "move",
+        "steps": 29,
+        "stage_steps": {
+          "move": 29
+        },
+        "error_mm": [
+          0,
+          0,
+          0
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 43,
+        "identity": null,
+        "visual_carried": false
+      },
+      {
+        "skill": "move",
+        "status": "reached",
+        "stage": "move",
+        "steps": 9,
+        "stage_steps": {
+          "move": 9
+        },
+        "error_mm": [
+          2,
+          0,
+          2
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 3,
+        "identity": null,
+        "visual_carried": false
+      },
+      {
+        "skill": "move",
+        "status": "reached",
+        "stage": "move",
+        "steps": 9,
+        "stage_steps": {
+          "move": 9
+        },
+        "error_mm": [
+          2,
+          1,
+          3
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 3,
+        "identity": null,
+        "visual_carried": false
+      },
+      {
+        "skill": "move",
+        "status": "reached",
+        "stage": "move",
+        "steps": 10,
+        "stage_steps": {
+          "move": 10
+        },
+        "error_mm": [
+          3,
+          0,
+          3
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 3,
+        "identity": null,
+        "visual_carried": false
+      },
+      {
+        "skill": "move",
+        "status": "reached",
+        "stage": "move",
+        "steps": 15,
+        "stage_steps": {
+          "move": 15
+        },
+        "error_mm": [
+          3,
+          0,
+          2
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 1,
+        "identity": null,
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "timeout",
+        "stage": "transit",
+        "steps": 52,
+        "stage_steps": {
+          "transit": 52
+        },
+        "error_mm": [
+          7,
+          -3,
+          4
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 5,
+        "identity": "uncertain",
+        "visual_carried": true
+      }
+    ],
+    "views": [
+      {
+        "seq": 0,
+        "regions": 1,
+        "depth_available": true,
+        "depth_contacts": 0,
+        "graspable_regions": 0,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 1,
+        "regions": 2,
+        "depth_available": true,
+        "depth_contacts": 0,
+        "graspable_regions": 1,
+        "destination_conflicts": 3,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 2,
+        "regions": 2,
+        "depth_available": true,
+        "depth_contacts": 0,
+        "graspable_regions": 1,
+        "destination_conflicts": 3,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 3,
+        "regions": 2,
+        "depth_available": true,
+        "depth_contacts": 0,
+        "graspable_regions": 1,
+        "destination_conflicts": 3,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 4,
+        "regions": 2,
+        "depth_available": true,
+        "depth_contacts": 0,
+        "graspable_regions": 1,
+        "destination_conflicts": 3,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 5,
+        "regions": 3,
+        "depth_available": true,
+        "depth_contacts": 1,
+        "graspable_regions": 2,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 6,
+        "regions": 4,
+        "depth_available": true,
+        "depth_contacts": 1,
+        "graspable_regions": 3,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      }
+    ],
+    "loop": {
+      "reason": "budget_turns",
+      "receipts": 6
+    },
+    "remaining": 476
+  }
+}

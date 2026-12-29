@@ -97,6 +97,16 @@ def validate(record):
                 sum(action["stage_steps"].values()) == action["steps"],
                 "motion breakdown",
             )
+        if "track_start_tick" in action:
+            start = action["track_start_tick"]
+            require(
+                type(start) is int
+                and 0 <= start <= action["steps"]
+                and action.get("track_samples", 0) >= 5
+                and action["skill"] == "grasp"
+                and action["stage_steps"].get("transit", 0) > 0,
+                "invalid transit tracking evidence",
+            )
         if "jaw" in action:
             stage = "close" if action["jaw"]["target_mm"] == 0 else "open"
             require(

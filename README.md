@@ -1,6 +1,6 @@
 # RUA CrossBench
 
-[Qwen3-1.7B 本地复测](docs/qwen3/README.md) · [逐局结果](docs/qwen3/episodes.csv) · [抬升与物体位移核验](docs/qwen3/lift-audit.json)
+[Qwen3-1.7B 本地复测](docs/qwen3/README.md) · [抓取复测与失败分析](docs/qwen3/retest.md) · [逐局结果](docs/qwen3/episodes.csv) · [抬升与物体位移核验](docs/qwen3/lift-audit.json)
 
 [完整 RUA 跨环境复测](docs/live-rua/README.md) · [逐局记录](docs/live-rua/episodes.csv) · [复现协议](docs/live-rua/PROTOCOL.md) · [夹持曲线](docs/live-rua/lift-profile.svg)
 

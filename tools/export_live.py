@@ -52,7 +52,8 @@ def summarize(path):
                     "status stage steps stage_steps error_mm opening_mm "
                     "orientation_error_mrad jaw transport_gap_lost guarded_move min_gap_mm "
                     "extended_descent extended_lift extended_transit lift_z_gap_mm ramped_lift "
-                    "track_samples track_expired velocity_um_per_tick correction_mm finger_obstacle",
+                    "track_samples track_start_tick track_expired velocity_um_per_tick "
+                    "correction_mm finger_obstacle",
                 )
             )
         elif kind == "observe":

@@ -80,5 +80,15 @@
         "samples": 10
       }
     ]
+  },
+  "rua14": {
+    "trace_sha256": "af51ebb7153e5fda4b3933dcc00c62fd0b5771c46f3f49af6244650986e31c44",
+    "native_events_sha256": "162293cca67ecbd203dd18d770152515045bddcd9c3743bd95d8145546f3c9d1",
+    "lifts": []
+  },
+  "rua15": {
+    "trace_sha256": "4b444ecbb95f4ed15d25325413a865fa791f2d2b28f9d86e0a0ac61550b1c5ea",
+    "native_events_sha256": "71ee6f76361d73371f05694be7bd1387263dd81564f6c78adfe206564b8077a4",
+    "lifts": []
   }
 }
