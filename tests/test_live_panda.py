@@ -1,10 +1,12 @@
 """Sensor and action regressions with synthetic measurements. No simulator imports."""
 
 import json
+import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextvars import copy_context
 from math import pi, radians, tan
+from pathlib import Path
 from threading import Barrier
 
 import numpy as np
@@ -13,6 +15,7 @@ from agent_harness.manipulation.arm import Arm
 from scipy.spatial.transform import Rotation
 
 from bench.live.ruabench.panda import PandaAdapter, _jacobian
+from bench.live.ruabench.policy import capture
 
 NAMES = [f"panda_joint{n}" for n in range(1, 8)]
 HOME = np.array([0.0, 0.2, 0.0, -2.0, 0.0, 2.2, pi / 4])
@@ -85,6 +88,21 @@ def observation(q=HOME, *, yaw=0.32, eye_x=1.2):
 
 
 class PandaAdapterTests(unittest.TestCase):
+    def test_capture_only_serializes_public_sensors(self):
+        panda = PandaAdapter()
+        data = panda.observe(observation())
+        data["forbidden"] = object()
+        with tempfile.TemporaryDirectory() as directory:
+            capture(Path(directory), 0, data, panda.calibration)
+            with np.load(
+                Path(directory) / "public-00000.npz", allow_pickle=False
+            ) as saved:
+                self.assertNotIn("forbidden", saved.files)
+                self.assertEqual(
+                    panda.calibration, json.loads(str(saved["calibration"]))
+                )
+                np.testing.assert_array_equal(saved["images"], data["images"])
+
     def setUp(self):
         self.addCleanup(rig.configure, "floor")
         self.adapter = PandaAdapter()

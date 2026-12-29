@@ -368,6 +368,8 @@ def child_env(root, model, clip):
     )
     if clip is not None:
         env["RUA_CLIP_DIR"] = str(clip.resolve(strict=True))
+    if os.getenv("RUA_CAPTURE_PUBLIC") == "1":
+        env["RUA_CAPTURE_PUBLIC"] = "1"
     for key, folder in {
         "RUABENCH_KIT_ROOT": "portable",
         "RUABENCH_KIT_CACHE": "kitcache",
