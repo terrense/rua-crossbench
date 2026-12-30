@@ -89,3 +89,19 @@ from the published prismatic link into the current images. It retains the
 same support and score thresholds as the pad detector, rejects conflicting
 views, and never copies the other finger extension or a previous gap.
 This remains an RGB estimate without independent physical ground truth.
+
+### Moving under partial occlusion
+
+The estimator checks whether the calibrated wrist camera housing itself
+occludes the projected finger. Only visible contour segments with enough
+independent two-dimensional support can contribute to a fresh measurement.
+It keeps the existing two-finger and agreement checks.
+
+For a simulated policy, `allow_camera_recovery=True` with RGB estimation
+enables bounded camera recovery. Before the first verified observation the
+startup protocol still applies. Later missing openings are logged as
+`occluded` and null. The adapter independently checks each recovery
+command against the last verified pose. It disallows a blind change of
+the gripper, any motion with a possible load, or a move into an unknown
+pose. The native step count includes every recovery control. The first
+new visible gap must be confirmed before regular motion can resume.

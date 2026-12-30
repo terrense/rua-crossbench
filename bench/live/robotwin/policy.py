@@ -200,17 +200,21 @@ class Bridge:
         estimator=None,
         allow_rgb_estimate=False,
         allow_unobserved_start=False,
+        allow_camera_recovery=False,
     ):
         if (
             side not in SIDES
             or type(allow_rgb_estimate) is not bool
             or type(allow_unobserved_start) is not bool
+            or type(allow_camera_recovery) is not bool
+            or (allow_camera_recovery and not allow_rgb_estimate)
             or (allow_unobserved_start and not allow_rgb_estimate)
         ):
             raise ValueError("explicit arm and boolean visual opt-in required")
         self.rig, self.side = rig, side
         self.estimator = estimator if allow_rgb_estimate else None
         self.allow_unobserved_start = allow_unobserved_start
+        self.allow_camera_recovery = allow_camera_recovery
         self.clear()
 
     def clear(self):
@@ -222,13 +226,21 @@ class Bridge:
         self._settling = False
         self._candidate = None
         self._holds = 0
+        self._anchor = self._recovery_pose = None
+        self._lost_ticks = 0
+        self._pending = None
+        self._drive = 0
+        self.recovery_audit = None
 
     def observe(self, packet):
         self.frame = self.last_estimate = None
+        self.recovery_audit = None
         frame = observe(packet)
         if self.estimator is None:
             raise ApertureUnavailable("no measured gap in public state")
         sensors = self.rig.prepare(frame, self.side)
+        if self.allow_camera_recovery:
+            sensors["absolute_pose_servo"] = True
         gap = self.estimator.estimate(frame)
         if gap is not None and (
             gap.source != "two_view_rgb_estimate" or not 0 <= gap.gap_m <= 0.096
@@ -280,16 +292,56 @@ class Bridge:
                     observation_target=self._target.copy(),
                     observation_hold=near,
                 )
-        if (
-            gap is None
-            or gap.source != "two_view_rgb_estimate"
-            or not 0 <= gap.gap_m <= 0.096
-        ):
+        if self.allow_camera_recovery and self._observed:
+            position = sensors["pos"].copy()
+            rotation = Rotation.from_quat(sensors["quat"])
+            if gap is None:
+                self._pending = None
+                if self._anchor is None or self._lost_ticks >= 7:
+                    raise ApertureUnavailable("occlusion exceeded observation budget")
+                self._recovery_pose = position, rotation
+                self.frame = frame
+                return dict(sensors, opening=None, opening_source="occluded")
+            if self._lost_ticks:
+                if self._pending is None or abs(self._pending - gap.gap_m) > 0.003:
+                    self._pending = gap.gap_m
+                    self._recovery_pose = position, rotation
+                else:
+                    self._lost_ticks = 0
+                    self._pending = self._recovery_pose = None
+        if gap is None:
             raise ApertureUnavailable("insufficient visual evidence for both fingers")
         self._observed = True
         self.last_estimate = gap
+        if self.allow_camera_recovery and self._recovery_pose is None:
+            self._anchor = sensors["pos"].copy(), Rotation.from_quat(sensors["quat"]), gap.gap_m
         self.frame = frame
         return dict(sensors, opening=gap.gap_m, opening_source=gap.source)
+
+    def _guard_recovery(self, cmd):
+        if self._lost_ticks >= 7 or cmd[6] != 0:
+            raise ApertureUnavailable("recovery may only retain the drive")
+        here, attitude = self._recovery_pose
+        anchor, rotation, gap = self._anchor
+        if np.any(cmd):
+            dp = anchor - here
+            dr = (rotation * attitude.inv()).as_rotvec()
+            d, a = np.linalg.norm(dp), np.linalg.norm(dr)
+            scale = min(1, 0.010 / max(d, 1e-8), 0.055 / max(a, 1e-8))
+            if (
+                self._lost_ticks == 0
+                or self._pending is not None
+                or self._drive > 0
+                or gap < 0.070
+                or min(anchor[2], here[2]) < 0.18
+                or d > 0.030
+                or a > 0.15
+                or not np.allclose(cmd[:3] * 0.05, scale * dp, rtol=0, atol=1e-7)
+                or not np.allclose(cmd[3:6] * 0.3, scale * dr, rtol=0, atol=1e-7)
+            ):
+                raise ApertureUnavailable("only retracing the last verified pose is allowed")
+        self._lost_ticks += 1
+        self.recovery_audit = {"tick": self._lost_ticks, "osc": cmd.tolist()}
 
     def action(self, osc):
         frame, self.frame = self.frame, None
@@ -304,7 +356,9 @@ class Bridge:
             or cmd[6] not in (-1, 0, 1)
         ):
             raise ValueError("invalid normalized OSC command")
-        if self.last_estimate is None:
+        if self._recovery_pose is not None:
+            self._guard_recovery(cmd)
+        elif self.last_estimate is None:
             dy = 0.05 * cmd[1]
             remaining = self._target[1] - self._position[1]
             if (
@@ -321,6 +375,8 @@ class Bridge:
                 raise ApertureUnavailable("only bounded lateral observation is allowed")
             self._probe_steps += 1
             self._holds += int(self._settling)
+        else:
+            self._drive = int(cmd[-1])
         targets = {}
         for name in SIDES:
             arm = getattr(frame, name)
@@ -351,6 +407,7 @@ def make_rua_policy(
     horizon,
     allow_rgb_estimate=False,
     allow_unobserved_start=False,
+    allow_camera_recovery=False,
     **session_options,
 ):
     from functools import partial
@@ -367,12 +424,16 @@ def make_rua_policy(
         estimator=Aperture(rig, side) if allow_rgb_estimate else None,
         allow_rgb_estimate=allow_rgb_estimate,
         allow_unobserved_start=allow_unobserved_start,
+        allow_camera_recovery=allow_camera_recovery,
     )
     return SessionPolicy(
         bridge=bridge,
         robot="ALOHA AgileX",
         session_factory=partial(
-            Session, allow_visibility_probe=allow_unobserved_start, **session_options
+            Session,
+            allow_visibility_probe=allow_unobserved_start,
+            allow_camera_recovery=allow_camera_recovery,
+            **session_options,
         ),
         configure_public=configure_public,
         horizon=horizon,
