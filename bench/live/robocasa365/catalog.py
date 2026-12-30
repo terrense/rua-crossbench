@@ -1,15 +1,13 @@
 """Offline task census. Verify it against RoboCasa v1.0.1 without creating any Gym environments."""
 
 import argparse
-import csv
 import hashlib
 import json
 from collections import Counter
 from pathlib import Path
 
 UPSTREAM = "8471065f52d088a0070d310c0d6ed599d099089e"
-TABLE = Path(__file__).with_name("tasks.csv")
-_FIELDS = ("task", "kind", "mobile", "subtasks", "horizon", "datasets", "sets")
+TABLE = Path(__file__).with_name("tasks.json")
 _ATTR_SHA = "06b9ae8011ee7a6fba86c5138fbc3c8b35f46269907d39453f85c4da81aefc3e"
 _REG_SHA = "23e8e31bb56bae80de86c34eafadfe32dd1e1eba6608376152ba9fdda5532a4b"
 
@@ -65,33 +63,12 @@ def native_rows(attributes):
 
 
 def write_table(rows, path):
-    with Path(path).open("x", encoding="utf8", newline="") as stream:
-        writer = csv.DictWriter(stream, _FIELDS, lineterminator="\n")
-        writer.writeheader()
-        for r in rows:
-            writer.writerow(
-                dict(
-                    r,
-                    mobile=int(r["mobile"]),
-                    datasets=" ".join(r["datasets"]),
-                    sets=" ".join(r["sets"]),
-                )
-            )
+    with Path(path).open("x", encoding="utf8", newline="\n") as stream:
+        stream.write("[\n  " + ",\n  ".join(json.dumps(row) for row in rows) + "\n]\n")
 
 
 def read_table(path=TABLE):
-    with Path(path).open(encoding="utf8", newline="") as stream:
-        rows = [
-            dict(
-                r,
-                mobile={"1": True, "0": False}[r["mobile"]],
-                subtasks=int(r["subtasks"]),
-                horizon=int(r["horizon"]) if r["horizon"] else None,
-                datasets=r["datasets"].split(),
-                sets=r["sets"].split(),
-            )
-            for r in csv.DictReader(stream)
-        ]
+    rows = json.loads(Path(path).read_bytes())
     if len(rows) != 365 or len({r["task"] for r in rows}) != len(rows):
         raise ValueError("incomplete or duplicate public tasks")
     return rows
