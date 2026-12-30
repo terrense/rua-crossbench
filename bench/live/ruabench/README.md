@@ -83,3 +83,22 @@ Use `--diagnostic-steps N` for a separately labelled short diagnostic. The contr
 For each attempt the run root contains a separate `projects/<name>` source snapshot, `agent/<name>` policy log area and `runs/<name>` evaluator directory. The latter contains the predeclared manifest, config and driver hashes, the full compatibility diff, native files under `environment/`, and the independent `checked.json` summary after execution. Treat raw logs, copied source, paths, camera data and native artifacts as local. This is a trusted local process setup, without an OS sandbox for hostile policies.
 
 The three Windows compatibility edits guard POSIX-only diagnostic signals and cache naming in a per-run copy. The original checkout supplies the scorer. The verifier compares artifact and source hashes, validates the original trial, recomputes the native summary and checks AT-Score when applicable. An invalid or missing native result has no local score. A certified policy failure can still have a native partial score. For a memory-constrained machine, run one simulator at a time and inspect `run.log` and `environment/renderer/worker.log` if startup stalls.
+
+## Local offline Panda panel
+
+`python -m bench.live.ruabench.panel --prefix p25` emits the local task,
+scene and seed matrix from the pinned registry. This uses all 42 Panda
+configurations in warehouse, laboratory and home with seeds 0 through 4.
+It does not replay the organizers' sealed layouts. Supply each row's
+`name`, `task`, `scene` and `seed` to the existing native runner with
+the same frozen project, clip, model and adapter. The original subset is
+insufficient for most conditions. Use `catalog_assets` to verify the full
+public tree before execution.
+
+To audit existing runs, pass `--plan PATH --runs RUN_DIRECTORY` with the
+same prefix. The JSON plan includes `jobs` from the matrix plus `revision`,
+`tier` (offline), `model`, `turns` and `horizon`. The auditor compares
+completed native checks, project and model identities, preflight and receipt
+digests and the observation budgets. It refuses mixed checkpoints and reports
+a local aggregate only for a complete, balanced panel. Use the native
+`verify` command for independent artifact verification.
