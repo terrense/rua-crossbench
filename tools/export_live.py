@@ -93,7 +93,7 @@ def summarize(path):
                 keep(
                     row,
                     "seq regions depth_available depth_contacts graspable_regions "
-                    "destination_conflicts obstructed_regions",
+                    "destination_conflicts obstructed_regions label_excluded",
                 )
             )
             if row["seq"]:

@@ -93,13 +93,31 @@ The requested number was **5**. A manual review of the public wrist view at cont
 
 ![Motion and vertical displacement during checked lifts](lift-audit.svg)
 
+### Extending only the decision limit
+
+The following C-TR-01 runs use the same warehouse scene, seed 0, local Qwen3-1.7B, offline evaluator, 600-command agent limit and 160-second environment budget. They allow **14** high-level decisions. These are separate diagnostics from the six-decision test. The conditions were reused to study failures and are unsuitable for estimating generalization.
+
+| RUA | Controller commands | Native score | Observation |
+| --- | ---: | ---: | --- |
+| [3f21570](episodes/rua18.json) | 396 | 0/100 | Lifted the wrong package. Transport timed out before opening. |
+| [93d2da6](episodes/rua19.json) | 205 | 0/100 | Three pairs of conflicting wrist reads interrupted approaches before closure. |
+| [dad6e30](episodes/rua20.json) | 232 | 0/100 | Empty closure on another region. No printed-label conflict was observed. |
+
+In the [first long run](episodes/rua18.json) the first six public motion summaries match the short run. The measured gap stayed at 64 mm. The ninth decision tried a release, but the transit timed out after 60 commands. The remaining error was approximately 52 mm. No opening command followed. Five more movements exhausted the decision limit.
+
+In the [second long run](episodes/rua19.json) the sixth choice again established the moving reference at tick 49. At tick 66, two consecutive wrist readings contradicted the requested label. This stopped descent with an 80 mm gap. Decisions 7 and 8 tried again and were stopped after seven commands each. The next descent hit the finger obstruction guard. No lift occurred. The label check prevented the observed wrong closure in this trial. It cannot establish the identity of a hidden object.
+
+The [last run](episodes/rua20.json) added a short exclusion for a uniquely tracked, previously rejected depth contact. On choice six the visual match changed. The same initial model proposal for a measured contact was followed by selection of a different rim pinch. It closed empty. The exclusion mechanism did not fire, so there is **no live evidence of an improvement** from this memory. In the saved samples at control tick 60, hand poses and depth arrays matched across the second and third long runs, while the RGB arrays differed. Same seed does not guarantee identical visual input. These revisions also differ in the way the planner compares grasps.
+
+An independent [offline check](../../tools/inspect_exclusions.py) paired each conflicting receipt in the second long run with the most recent public sensor sample. The three receipts at ticks 131, 138 and 145 used **two distinct frames**, 130 and 140. Both showed a 3. Probing the new exclusion on each pair removed one of four geometric contact hypotheses. The inputs are up to eight ticks apart here. They cannot verify continuous tracking or show what the model would have selected. Run `python -m tools.inspect_exclusions RUN_ROOT docs/qwen3/episodes/rua19.json` in the original sensor archive environment with [RUA dad6e30](https://github.com/terrense/ros2-multimodal-robot-collab/tree/dad6e30fbf1eac45f657ecd19c6493eb87d5a1e9) on the Python path.
+
 ## Additional native checks
 
-[robosuite Lift](episodes/suite23.json) succeeded at tick 54 with [aba079a](https://github.com/terrense/ros2-multimodal-robot-collab/tree/aba079ada71c7423a738da8a41cd4813bdd086dd) on seed 0 with a 200-tick local horizon and six decisions. This is a regression check on one initial condition.
+[robosuite Lift](episodes/suite23.json) succeeded at tick 54 with [aba079a](https://github.com/terrense/ros2-multimodal-robot-collab/tree/aba079ada71c7423a738da8a41cd4813bdd086dd) on seed 0 with a 200-tick local horizon and six decisions. [The final revision](episodes/suite24.json) repeated that success at tick 54 on the same seed. These are regression checks on one initial condition.
 
 [RoboCasa365](episodes/casa02.json) ran PickPlaceCounterToCabinet on the pretrain split with all six asset packages verified. Initial seed 0, 750 registered ticks, six decisions, 121 commands, native failure. The open hand entered the workspace from a height of 621 mm and reached 385 mm. The first descent was blocked and subsequent recovery failed. The gripper never received a close command. The earlier [kitchen run](episodes/casa01.json) used another task, so the two outcomes cannot measure improvement.
 
-RoboTwin's three archives passed integrity checks. Native visual evaluation still needs cuRobo and an NVIDIA Vulkan ray-tracing device. RoboDojo passed 17 CPU protocol tests with isolated dependencies. Its asset cache remains partial and the X5 jaw state needs independent measurement. Neither environment has a new score.
+RoboTwin's three archives passed integrity checks. The object indices and five robot configurations were verified after extraction. Background extraction was still in progress. Native visual evaluation still needs cuRobo and an NVIDIA Vulkan ray-tracing device. RoboDojo passed 17 CPU protocol tests with isolated dependencies. Its asset cache remains partial and the X5 jaw state needs independent measurement. Neither environment has a new score.
 
 ## Reproduce a pass
 

@@ -22,6 +22,34 @@ def sha(text, length=64):
     return bool(re.fullmatch(f"[a-f0-9]{{{length}}}", text))
 
 
+def validate_exclusions(trace):
+    """A short-lived conflict must have a preceding rejected approach."""
+    views = trace.get("views", [])
+    if not any("label_excluded" in v for v in views):
+        return
+    age = None
+    for i, view in enumerate(views):
+        excluded = view.get("label_excluded")
+        require(
+            i <= len(trace["steps"]) and view["seq"] == i and type(excluded) is bool,
+            "label observation",
+        )
+        if i:
+            last = trace["steps"][i - 1]
+            if last.get("label_conflict"):
+                age = 0
+            elif age is not None:
+                age += last["steps"]
+        if excluded:
+            require(
+                age is not None and age <= 36
+                and view.get("depth_available") is True and view["depth_contacts"] > 0,
+                "unverified exclusion",
+            )
+        else:
+            age = None
+
+
 def validate(record):
     b, trial, native = record["benchmark"], record["trial"], record["native"]
     if {"batch_sha256", "batch_row"} & record.keys():
@@ -122,6 +150,7 @@ def validate(record):
     else:
         for key in ("input_tokens", "output_tokens"):
             require(sum(c[key] for c in t["calls"]) == native["observed_" + key], key)
+    validate_exclusions(t)
     completed = 0
     for i, action in enumerate(t["steps"]):
         if "status" not in action:

@@ -13,9 +13,11 @@ from tools.check_live import (
     ROOT,
     validate,
     validate_contacts,
+    validate_exclusions,
     validate_goal_audit,
 )
 from tools.export_live import export, gym_activity, verify_gym_controls
+from tools.inspect_exclusions import pending
 from tools.panda_coverage import coverage
 
 
@@ -119,6 +121,34 @@ class BatchExportTests(unittest.TestCase):
 
 
 class PublicRecordTests(unittest.TestCase):
+    def test_conflict_probe_uses_only_already_captured_frames(self):
+        motions = [
+            {"steps": 17},
+            {"steps": 2, "label_conflict": True},
+            {"steps": 1, "label_conflict": True},
+            {"steps": 8, "label_conflict": True},
+        ]
+        self.assertEqual(list(pending(motions)), [(19, 10), (20, 20), (28, 20)])
+
+    def test_exclusion_requires_recent_conflict_and_current_depth(self):
+        view = {"label_excluded": True, "depth_available": True, "depth_contacts": 1}
+        rows = [dict(view, seq=i) for i in range(3)]
+        rows[0]["label_excluded"] = False
+        steps = [{"label_conflict": True, "steps": 12}, {"steps": 36}]
+        trace = {"views": rows, "steps": steps}
+        validate_exclusions(trace)
+        steps[1]["steps"] = 37
+        with self.assertRaisesRegex(ValueError, "unverified exclusion"):
+            validate_exclusions(trace)
+        steps[1]["steps"] = 5
+        rows[2]["depth_contacts"] = 0
+        with self.assertRaisesRegex(ValueError, "unverified exclusion"):
+            validate_exclusions(trace)
+        rows[2]["depth_contacts"] = 1
+        steps[0].pop("label_conflict")
+        with self.assertRaisesRegex(ValueError, "unverified exclusion"):
+            validate_exclusions(trace)
+
     def test_goal_analysis_cannot_add_an_unobserved_grasp(self):
         motions = [{"skill": "grasp"}, {"skill": "move"}]
         report = {"status": "resolved", "grasps": [{"seq": 1, "verified": False}]}
