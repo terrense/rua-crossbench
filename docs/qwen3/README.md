@@ -1,5 +1,7 @@
 # Local Qwen3 manipulation experiments
 
+[LIBERO Spatial, all 10 tasks](spatial.md)
+
 [Episode index](episodes.csv) · [Native summaries](episodes/) · [Lift audit](lift-audit.json) · [Earlier Qwen2.5 series](../live-rua/README.md)
 
 These are local development runs. No submission, hosted evaluation or aggregate leaderboard estimate is implied. The trial unit is one task, initial condition, policy revision and execution mode. A repeated seed across revisions is a paired diagnostic, not additional coverage.

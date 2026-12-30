@@ -30,3 +30,4 @@ jobs:
         run: |
           python3 -I -B tools/check_live.py
           python3 -I -B tools/check_live.py --qwen3
+          python3 -B -m tools.compare_sweeps --tasks 10 docs/qwen3/spatial19-options.json

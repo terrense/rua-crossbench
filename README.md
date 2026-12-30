@@ -1,5 +1,7 @@
 # RUA CrossBench
 
+[LIBERO Spatial 全部 10 项与失败分解](docs/qwen3/spatial.md)
+
 [Qwen3-1.7B 本地复测](docs/qwen3/README.md) · [抓取复测与失败分析](docs/qwen3/retest.md) · [逐局结果](docs/qwen3/episodes.csv) · [抬升与物体位移核验](docs/qwen3/lift-audit.json)
 
 本轮使用本地 Qwen3-1.7B。RUA `1bddfbc` 在 LIBERO Spatial 的 3 个条件中通过 2 个，均为任务 0 的不同初态。任务 1 搬运时未能到达放置点。robosuite Lift 在第 54 步成功。RUABench 仍为 0/100，[RoboCasa365 首局](docs/qwen3/episodes/casa01.json) 也未通过。各环境使用的提交、决策预算和原生结果见[配对记录](docs/qwen3/retest.md)。这些是本地开发样本，未提交官方排名。
