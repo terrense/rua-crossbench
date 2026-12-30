@@ -151,6 +151,7 @@ def main(argv=None):
     parser.add_argument("--trials", nargs="+", type=int, required=True)
     parser.add_argument("--horizon", type=int, default=600)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--ledger-directory", type=Path)
     args = parser.parse_args(argv)
     for indices in (args.tasks, args.trials):
         if min(indices) < 0 or len(set(indices)) != len(indices):
@@ -168,7 +169,8 @@ def main(argv=None):
         "failures": 0,
         "errors": 0,
     }
-    with (root / "episodes.jsonl").open("x", encoding="utf8") as ledger:
+    ledger_root = args.ledger_directory or root
+    with (ledger_root / "episodes.jsonl").open("x", encoding="utf8") as ledger:
         for task_id in args.tasks:
             for trial in args.trials:
                 row = {

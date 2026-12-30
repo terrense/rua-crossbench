@@ -1,0 +1,366 @@
+task,kind,mobile,subtasks,horizon,datasets,sets
+AdjustToasterOvenTemperature,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+AdjustWaterTemperature,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+CheesyBread,atomic,0,1,750,pretrain,all_tasks all_atomic_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+CloseBlenderLid,atomic,1,1,900,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+CloseCabinet,atomic,0,1,750,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+CloseDishwasher,atomic,0,1,300,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+CloseDrawer,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+CloseElectricKettleLid,atomic,0,1,300,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+CloseFridge,atomic,0,1,900,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+CloseFridgeDrawer,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+CloseMicrowave,atomic,1,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+CloseOven,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+CloseStandMixerHead,atomic,1,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+CloseToasterOvenDoor,atomic,0,1,450,pretrain target real,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+CoffeeServeMug,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+CoffeeSetupMug,atomic,0,1,600,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+LowerHeat,atomic,1,1,750,pretrain,all_tasks all_atomic_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+MakeIcedCoffee,atomic,0,1,750,pretrain,all_tasks all_atomic_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+NavigateKitchen,atomic,1,1,450,pretrain target,all_tasks all_atomic_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+OpenBlenderLid,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+OpenCabinet,atomic,0,1,1050,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+OpenDishwasher,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+OpenDrawer,atomic,0,1,750,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+OpenElectricKettleLid,atomic,0,1,300,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+OpenFridge,atomic,0,1,900,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+OpenFridgeDrawer,atomic,1,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+OpenMicrowave,atomic,1,1,600,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+OpenOven,atomic,0,1,300,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+OpenStandMixerHead,atomic,0,1,450,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+OpenToasterOvenDoor,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+OrganizeMugsByHandle,composite,0,2,1350,pretrain,all_tasks all_composite_tasks pretrain100 pretrain200 pretrain300
+PickPlaceCabinetToCounter,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+PickPlaceCounterToBlender,atomic,0,1,750,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+PickPlaceCounterToCabinet,atomic,0,1,750,pretrain target real,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+PickPlaceCounterToDrawer,atomic,0,1,750,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+PickPlaceCounterToMicrowave,atomic,1,1,1050,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+PickPlaceCounterToOven,atomic,1,1,600,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+PickPlaceCounterToSink,atomic,0,1,600,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+PickPlaceCounterToStandMixer,atomic,0,1,600,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+PickPlaceCounterToStove,atomic,0,1,600,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+PickPlaceCounterToToasterOven,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+PickPlaceDrawerToCounter,atomic,1,1,750,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+PickPlaceFridgeDrawerToShelf,atomic,0,1,600,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+PickPlaceFridgeShelfToDrawer,atomic,0,1,600,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+PickPlaceMicrowaveToCounter,atomic,1,1,750,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+PickPlaceSinkToCounter,atomic,0,1,900,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+PickPlaceStoveToCounter,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+PickPlaceToasterOvenToCounter,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+PickPlaceToasterToCounter,atomic,0,1,600,pretrain target real,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+PreheatOven,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+SlideDishwasherRack,atomic,0,1,450,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+SlideOvenRack,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+SlideToasterOvenRack,atomic,0,1,300,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+StartCoffeeMachine,atomic,0,1,300,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+TurnOffMicrowave,atomic,0,1,300,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+TurnOffSinkFaucet,atomic,0,1,300,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+TurnOffStove,atomic,1,1,750,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+TurnOnBlender,atomic,0,1,300,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+TurnOnElectricKettle,atomic,0,1,450,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+TurnOnMicrowave,atomic,0,1,450,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+TurnOnSinkFaucet,atomic,0,1,600,pretrain target,all_tasks all_atomic_tasks mg_dataset_tasks pretrain50 pretrain100 pretrain200 pretrain300 atomic_seen target50 lifelong_learning_phase1
+TurnOnStove,atomic,1,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+TurnOnToaster,atomic,0,1,300,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+TurnOnToasterOven,atomic,0,1,450,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+TurnSinkSpout,atomic,0,1,300,pretrain,all_tasks all_atomic_tasks mg_dataset_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase1
+MakeIceLemonade,composite,1,5,3000,target,all_tasks all_composite_tasks composite_unseen target50
+PlaceEqualIceCubes,composite,1,4,2850,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase3
+PlaceIceInCup,composite,0,2,1200,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+RetrieveIceTray,composite,1,4,2550,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase3
+ArrangeBuffetDessert,composite,1,8,4050,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 lifelong_learning_phase4
+CutBuffetPizza,composite,1,2,1950,pretrain,all_tasks all_composite_tasks pretrain300
+DivideBuffetTrays,composite,1,16,7200,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PlaceBeveragesTogether,composite,1,11,3900,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+TongBuffetSetup,composite,1,4,2400,pretrain,all_tasks all_composite_tasks pretrain300
+BeverageSorting,composite,1,9,5250,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase4
+GatherTableware,composite,1,4,2250,target,all_tasks all_composite_tasks composite_unseen target50
+ResetCabinetDoors,composite,1,5,3300,pretrain,all_tasks all_composite_tasks pretrain300
+RestockBowls,composite,0,4,3600,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase3
+RestockPantry,composite,0,2,2550,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+StackCans,composite,0,2,1800,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+StockingBreakfastFoods,composite,1,3,2400,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+CategorizeCondiments,composite,0,2,1650,target,all_tasks all_composite_tasks composite_unseen target50
+LineUpCondiments,composite,1,7,3000,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+OrganizeCondiments,composite,0,3,2250,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase2
+CoolBakedCake,composite,1,8,3600,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 lifelong_learning_phase4
+CoolBakedCookies,composite,1,5,,,
+CookieDoughPrep,composite,1,7,2850,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+CupcakeCleanup,composite,0,2,1050,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+MixCakeFrosting,composite,1,5,2550,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+OrganizeBakingIngredients,composite,1,3,2400,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PastryDisplay,composite,0,2,1050,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+StartElectricKettle,composite,0,2,1050,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+BoilEggs,composite,1,2,,,
+FillKettle,composite,1,4,3300,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+HeatMultipleWater,composite,1,4,4200,pretrain,all_tasks all_composite_tasks pretrain300
+BoilCorn,composite,1,4,,,
+BoilPot,composite,1,4,,,
+PlaceLidToBoil,composite,1,3,,,
+CoolKettle,composite,1,4,2400,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+ArrangeTea,composite,0,3,2250,target,all_tasks all_composite_tasks composite_unseen target50
+KettleBoiling,composite,0,2,1500,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase2
+PrepareCoffee,composite,0,2,1800,pretrain target real,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase2
+DeliverBrewedCoffee,composite,1,3,1050,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+SweetenCoffee,composite,1,5,1950,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+OrganizeCoffeeCondiments,composite,0,2,1950,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+ToasterOvenBroilFish,composite,0,4,,,
+OvenBroilFish,composite,1,3,1500,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PrepareBroilingStation,composite,1,3,900,pretrain,all_tasks all_composite_tasks pretrain300
+RemoveBroiledFish,composite,1,5,2100,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300
+WashFish,composite,1,4,1350,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase3
+ArrangeCuttingFruits,composite,1,7,,,
+ArrangeVegetables,composite,0,2,1650,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+BreadSetupSlicing,composite,0,1,1200,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+ClearCuttingBoard,composite,0,3,1800,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase2
+MeatTransfer,composite,1,3,3450,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+OrganizeVegetables,composite,0,2,900,pretrain,all_tasks all_composite_tasks pretrain300
+CuttingToolSelection,composite,0,1,1200,target,all_tasks all_composite_tasks composite_unseen target50
+GatherCuttingTools,composite,0,3,2400,pretrain,all_tasks all_composite_tasks pretrain300
+CleanBlenderJug,composite,1,3,,,
+PrepSinkForCleaning,composite,1,7,1800,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300
+PrepFridgeForCleaning,composite,1,4,3600,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase3
+ClearFoodWaste,composite,0,2,1650,pretrain,all_tasks all_composite_tasks pretrain300
+ClearSinkArea,composite,1,11,3300,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase4
+RinseSinkBasin,composite,0,2,1350,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase2
+ClusterItemsForClearing,composite,1,7,,,
+BowlAndCup,composite,1,4,2400,pretrain,all_tasks all_composite_tasks pretrain300
+CandleCleanup,composite,1,8,4500,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+ClearReceptaclesForCleaning,composite,1,8,3900,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase4
+CondimentCollection,composite,0,2,2100,pretrain,all_tasks all_composite_tasks pretrain300
+DessertAssembly,composite,1,2,1350,pretrain,all_tasks all_composite_tasks pretrain300
+DrinkwareConsolidation,composite,1,3,3600,pretrain,all_tasks all_composite_tasks pretrain300
+FoodCleanup,composite,0,2,1200,pretrain,all_tasks all_composite_tasks pretrain300
+DefrostByCategory,composite,0,4,3300,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+MicrowaveThawing,composite,1,4,4650,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase3
+MicrowaveThawingFridge,composite,1,5,2700,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+MoveToCounter,composite,1,3,1200,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+QuickThaw,composite,1,2,1650,pretrain,all_tasks all_composite_tasks pretrain300
+ThawInSink,composite,0,2,1500,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+BuildAppetizerPlate,composite,1,11,4050,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+DisplayMeatVariety,composite,1,11,4350,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+MeatSkewerAssembly,composite,0,2,1200,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300
+MixedFruitPlatter,composite,1,7,2550,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase4
+AssembleCookingArray,composite,1,4,3300,pretrain,all_tasks all_composite_tasks pretrain300
+FryingPanAdjustment,composite,0,2,1200,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+MealPrepStaging,composite,1,4,3000,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase3
+SearingMeat,composite,1,3,4350,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50
+SetupFrying,composite,1,2,3150,pretrain,all_tasks all_composite_tasks pretrain300
+DistributeSteakOnPans,composite,1,2,,,
+PressChicken,composite,0,2,1500,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+RotatePan,composite,0,2,600,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+GarnishCake,composite,1,2,,,
+AddLemonToFish,composite,1,4,2100,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase3
+AddSugarCubes,composite,0,2,900,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+GarnishCupcake,composite,1,4,1800,pretrain,all_tasks all_composite_tasks pretrain300
+GarnishPancake,composite,1,4,2700,target,all_tasks all_composite_tasks composite_unseen target50
+CreateChildFriendlyFridge,composite,1,11,3300,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+LoadCondimentsInFridge,composite,1,9,3000,pretrain,all_tasks all_composite_tasks pretrain300
+LoadFridgeByType,composite,1,7,1500,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase4
+LoadFridgeFifo,composite,1,4,1500,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+LoadPreparedFood,composite,1,4,1500,pretrain,all_tasks all_composite_tasks pretrain300
+MoveFreezerToFridge,composite,1,2,1500,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PlaceVeggiesInDrawer,composite,1,8,1950,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+RearrangeFridgeItems,composite,1,3,2400,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+LoadDishwasher,composite,0,3,1800,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase2
+PrepareDishwasher,composite,1,2,1350,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+ChooseRipeFruit,composite,0,2,900,pretrain,all_tasks all_composite_tasks pretrain300
+FillBlenderJug,composite,1,2,1500,pretrain,all_tasks all_composite_tasks pretrain300
+JuiceFruitReamer,composite,0,1,600,pretrain,all_tasks all_composite_tasks pretrain300
+PrepareCheeseStation,composite,1,4,2400,pretrain,all_tasks all_composite_tasks pretrain300
+WashLettuce,composite,0,2,1650,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase2
+AddIceCubes,composite,0,2,1650,pretrain,all_tasks all_composite_tasks pretrain300
+AddSweetener,composite,0,2,1200,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300
+BlendIngredients,composite,1,4,1800,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase3
+PlaceStraw,composite,1,2,1350,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PrepareSmoothie,composite,1,7,1800,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+ArrangeTeaAccompaniments,composite,1,4,1650,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+ServeTea,composite,1,3,1350,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+StrainerSetup,composite,1,2,2250,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase2
+BreadSelection,composite,1,2,1950,target,all_tasks all_composite_tasks composite_unseen target50
+PrepareToast,composite,0,3,3750,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase2
+SweetSavoryToastSetup,composite,1,4,4050,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+MoveToFreezerDrawer,composite,1,2,1800,pretrain,all_tasks all_composite_tasks pretrain300
+ClearFreezer,composite,1,11,3600,pretrain,all_tasks all_composite_tasks pretrain300
+FreezeBottledWaters,composite,1,8,3900,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase4
+FreezeIceTray,composite,1,4,2400,pretrain,all_tasks all_composite_tasks pretrain300
+MaximizeFreezerSpace,composite,1,3,1650,pretrain,all_tasks all_composite_tasks pretrain300
+MoveFridgeToFreezer,composite,1,2,1650,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+ReorganizeFrozenVegetables,composite,1,3,2700,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+SeparateFreezerRack,composite,1,7,2400,target,all_tasks all_composite_tasks composite_unseen target50
+ChooseMeasuringCup,composite,0,2,1800,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase2
+OrganizeMeasuringCups,composite,0,3,,,
+WeighIngredients,composite,0,2,3000,target,all_tasks all_composite_tasks composite_unseen target50
+PrepForTenderizing,composite,1,2,2400,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PrepMarinatingMeat,composite,1,2,2850,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300
+FilterMicrowavableItem,composite,1,6,1650,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300
+MicrowaveCorrectMeal,composite,1,5,1500,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase3
+MicrowaveDefrostMeat,composite,1,5,1800,pretrain,all_tasks all_composite_tasks pretrain300
+PlaceMicrowaveSafeItem,composite,1,3,1350,pretrain,all_tasks all_composite_tasks pretrain300
+ReheatMeal,composite,1,5,1800,pretrain,all_tasks all_composite_tasks pretrain300
+ReturnHeatedFood,composite,1,4,1350,pretrain,all_tasks all_composite_tasks pretrain300
+BlendSalsaMix,composite,1,6,,,
+BlendVegetableSauce,composite,1,6,,,
+CheeseMixing,composite,1,2,,,
+MakeCheesecakeFilling,composite,1,5,,,
+MakeChocolateMilk,composite,0,2,,,
+PrepareVeggieDip,composite,1,9,,,
+ColorfulSalsa,composite,0,4,2400,pretrain,all_tasks all_composite_tasks pretrain300
+MakeBananaMilkshake,composite,1,11,,,
+SpicyMarinade,composite,0,5,5400,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+EmptyDishRack,composite,1,2,,,
+StackBowlsCabinet,composite,1,2,2100,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase2
+RecycleBottlesBySize,composite,1,7,3750,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+RecycleBottlesByType,composite,1,3,2850,target,all_tasks all_composite_tasks composite_unseen target50
+RecycleSodaCans,composite,1,9,6750,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+RecycleStackedYogurt,composite,0,2,2100,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase2
+ArrangeUtensilsByType,composite,1,4,5100,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase4
+ClusterUtensilsInDrawer,composite,1,2,,,
+OrganizeMetallicUtensils,composite,1,7,3150,pretrain,all_tasks all_composite_tasks pretrain300
+PackDessert,atomic,0,1,600,pretrain,all_tasks all_atomic_tasks pretrain300 lifelong_learning_phase1
+PackFoodByTemp,composite,1,15,4950,pretrain,all_tasks all_composite_tasks pretrain300
+PackFruitContainer,composite,1,7,1950,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PackIdenticalLunches,composite,1,15,3900,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase4
+PackSnack,composite,1,3,,,
+PlateSteakMeal,composite,1,2,1050,pretrain,all_tasks all_composite_tasks pretrain300
+BalancedMealPrep,composite,1,2,1500,pretrain,all_tasks all_composite_tasks pretrain300
+PlateStoreDinner,composite,1,8,3900,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase4
+DistributeChicken,composite,1,7,2400,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PortionFruitBowl,composite,1,4,2100,pretrain,all_tasks all_composite_tasks pretrain300
+PortionHotDogs,composite,1,4,2250,target,all_tasks all_composite_tasks composite_unseen target50
+PortionInTupperware,composite,1,4,1950,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PortionOnSize,composite,1,7,2700,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PortionYogurt,composite,1,4,2100,pretrain,all_tasks all_composite_tasks pretrain300
+ScalePortioning,composite,1,6,2100,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase4
+BlendMarinade,composite,1,9,3000,pretrain,all_tasks all_composite_tasks pretrain300
+PrepareSandwichStation,composite,1,7,,,
+ToastHeatableIngredients,composite,0,4,,,
+AddMarshmallow,composite,1,3,1200,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase2
+SweetenHotChocolate,composite,0,1,2100,pretrain,all_tasks all_composite_tasks pretrain300
+GatherMarinadeIngredients,composite,1,6,3300,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase4
+PlaceMeatInMarinade,composite,1,5,3300,pretrain,all_tasks all_composite_tasks pretrain300
+GatherVegetables,composite,0,2,1350,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+HeatKebabSandwich,composite,1,6,2700,target,all_tasks all_composite_tasks composite_unseen target50
+HotDogSetup,composite,1,12,4200,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase4
+PrepareSausageCheese,composite,1,8,3600,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 lifelong_learning_phase4
+HeatMug,composite,1,4,1800,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+MakeLoadedPotato,composite,1,6,3000,pretrain,all_tasks all_composite_tasks pretrain300
+ReheatMeatOnStove,composite,1,3,,,
+SimmeringSauce,composite,1,4,3450,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase3
+WaffleReheat,composite,1,4,4050,target,all_tasks all_composite_tasks composite_unseen target50
+WarmCroissant,composite,1,2,1650,pretrain,all_tasks all_composite_tasks pretrain100 pretrain200 pretrain300
+FreshProduceOrganization,composite,1,4,1500,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+RefillCondimentStation,composite,1,4,1950,pretrain,all_tasks all_composite_tasks pretrain300
+RestockCannedFood,composite,1,2,1050,pretrain,all_tasks all_composite_tasks pretrain300
+RestockSinkSupplies,composite,1,2,2250,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+CleanMicrowave,composite,1,5,2100,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300
+PrepForSanitizing,composite,0,3,3750,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase2
+ArrangeSinkSanitization,composite,1,7,,,
+CountertopCleanup,composite,1,5,,,
+SanitizeSink,composite,1,2,,,
+WipeTable,composite,0,2,,,
+RemoveCuttingBoardItems,composite,0,2,750,pretrain,all_tasks all_composite_tasks pretrain300
+RinseCuttingBoard,composite,0,2,2250,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300
+SanitizePrepCuttingBoard,composite,1,5,2100,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+ScrubCuttingBoard,composite,1,2,1200,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase2
+AdjustHeat,composite,1,3,2250,pretrain,all_tasks all_composite_tasks pretrain300
+ButterOnPan,composite,1,2,1350,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PlaceVegetablesEvenly,composite,0,2,1500,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300
+PreheatPot,composite,1,2,2700,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+ShakePan,composite,0,2,600,pretrain,all_tasks all_composite_tasks pretrain300
+StirVegetables,composite,1,4,2400,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase3
+TiltPan,composite,0,2,600,pretrain,all_tasks all_composite_tasks pretrain100 pretrain200 pretrain300
+LemonSeasoningFish,composite,1,2,2250,pretrain,all_tasks all_composite_tasks pretrain300
+SeasoningSteak,composite,1,3,1350,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+SetUpSpiceStation,composite,1,11,4050,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+ServeMealJuice,composite,1,7,,,
+AlcoholServingPrep,composite,1,8,4650,pretrain,all_tasks all_composite_tasks pretrain300
+DeliverStraw,composite,1,4,2550,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase3
+MatchCupAndDrink,composite,1,7,3750,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PrepareCocktailStation,composite,1,12,5250,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300
+PrepareDrinkStation,composite,1,11,5850,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase4
+SetupSodaBowl,composite,1,8,3600,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+DessertUpgrade,composite,0,2,1200,pretrain,all_tasks all_composite_tasks pretrain300
+PanTransfer,composite,0,3,1800,target,all_tasks all_composite_tasks composite_unseen target50
+PlaceFoodInBowls,composite,0,4,2550,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PrepareSoupServing,composite,1,3,3450,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+ServeSteak,composite,1,4,2100,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase3
+ArrangeBreadBowl,composite,1,5,1350,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase3
+ArrangeDrinkware,composite,1,7,1650,pretrain,all_tasks all_composite_tasks pretrain300
+AlignSilverware,composite,1,7,2550,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase4
+ArrangeBreadBasket,composite,1,5,4350,target,all_tasks all_composite_tasks composite_unseen target50
+BeverageOrganization,composite,1,7,4500,pretrain,all_tasks all_composite_tasks pretrain300
+DateNight,composite,1,8,4800,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300
+SeasoningSpiceSetup,composite,1,8,4200,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+SetBowlsForSoup,composite,1,8,5400,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase4
+SetupBowls,composite,1,7,2700,pretrain,all_tasks all_composite_tasks pretrain300
+SetupButterPlate,composite,1,8,4050,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+SetupFruitBowl,composite,1,8,3750,pretrain,all_tasks all_composite_tasks pretrain300
+SetupWineGlasses,composite,1,7,3150,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+SizeSorting,composite,0,1,1500,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300
+TurnOffSimmeredSauceHeat,composite,1,1,1500,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase2
+CleanBoard,composite,1,7,4800,pretrain,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 lifelong_learning_phase4
+RetrieveMeat,composite,1,3,1050,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+SetUpCuttingStation,composite,1,2,2400,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase2
+AddToSoupPot,composite,1,4,,,
+BeginSlowCooking,composite,1,2,,,
+StopSlowCooking,composite,1,2,,,
+BreadAndCheese,composite,0,2,900,pretrain,all_tasks all_composite_tasks pretrain300
+CerealAndBowl,composite,0,4,4350,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+MakeFruitBowl,composite,0,3,3450,pretrain,all_tasks all_composite_tasks pretrain300
+VeggieDipPrep,composite,1,3,3150,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase2
+YogurtDelightPrep,composite,0,2,2250,pretrain,all_tasks all_composite_tasks pretrain300
+SeparateRawIngredients,composite,1,11,,,
+SortBreakfastIngredients,composite,1,7,,,
+PrepareVeggiesForSteaming,composite,1,4,,,
+RemoveSteamedVegetables,composite,1,2,,,
+SteamVeggiesWithWater,composite,1,3,,,
+MultistepSteaming,composite,1,7,3450,pretrain,all_tasks all_composite_tasks pretrain300
+SteamFish,composite,1,2,,,
+SteamInMicrowave,composite,1,6,2100,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase4
+PrepareStoringLeftovers,composite,1,7,2400,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+FreezeCookedFood,composite,1,4,1950,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+StoreDumplings,composite,1,11,3750,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+StoreLeftoversByType,composite,1,7,2550,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+StoreLeftoversInBowl,composite,1,5,2550,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase3
+DrawerUtensilSort,composite,1,3,,,
+OrganizeCleaningSupplies,composite,1,3,4050,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase2
+PlaceBreakfastItemsAway,composite,1,7,,,
+SnackSorting,composite,0,2,1950,pretrain,all_tasks all_composite_tasks pretrain300
+UtensilShuffle,composite,1,2,,,
+GetToastedBread,composite,1,4,3000,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase3
+PJSandwichPrep,composite,1,5,,,
+ServeWarmCroissant,composite,0,3,1800,pretrain real,all_tasks all_composite_tasks pretrain300
+ToastBagel,composite,0,5,2250,pretrain,all_tasks all_composite_tasks pretrain100 pretrain200 pretrain300 lifelong_learning_phase3
+ToastBaguette,composite,0,5,3900,pretrain,all_tasks all_composite_tasks pretrain300
+ToastOnCorrectRack,composite,1,7,3900,pretrain,all_tasks all_composite_tasks pretrain300
+ToastOneSlotPair,composite,0,2,,,
+PlaceOnDishRack,composite,1,2,1500,real,all_tasks all_composite_tasks
+RinseFragileItem,composite,1,4,,,
+GatherProduceWashing,composite,1,7,,,
+PrepareVegetableRoasting,composite,1,4,,,
+WashInSaucepan,composite,1,7,,,
+ClearSink,composite,0,4,4950,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300 lifelong_learning_phase3
+CollectWashingSupplies,composite,1,2,2700,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+DivideBasins,composite,1,1,2100,pretrain,all_tasks all_composite_tasks pretrain300
+DryDishes,composite,0,2,1650,pretrain,all_tasks all_composite_tasks pretrain300
+DryDrinkware,composite,0,2,1350,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+DumpLeftovers,composite,1,3,900,pretrain,all_tasks all_composite_tasks pretrain300
+PlaceDishesBySink,composite,1,7,2400,pretrain,all_tasks all_composite_tasks pretrain300
+PreRinseStation,composite,1,2,2250,pretrain,all_tasks all_composite_tasks pretrain300
+PreSoakPan,composite,0,3,2400,pretrain target,all_tasks all_composite_tasks pretrain50 pretrain100 pretrain200 pretrain300 composite_seen target50 lifelong_learning_phase2
+ReturnWashingSupplies,composite,1,8,5100,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+RinseBowls,composite,0,3,2850,pretrain,all_tasks all_composite_tasks pretrain300
+ScrubBowl,composite,0,2,1350,pretrain,all_tasks all_composite_tasks pretrain300
+SoakSponge,composite,0,2,2550,pretrain,all_tasks all_composite_tasks pretrain300
+SortingCleanup,composite,1,5,3000,pretrain,all_tasks all_composite_tasks pretrain300
+StackBowlsInSink,composite,0,2,1350,pretrain,all_tasks all_composite_tasks pretrain300
+TransportCookware,composite,1,7,2850,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+AfterwashSorting,composite,0,4,3000,pretrain,all_tasks all_composite_tasks pretrain300 lifelong_learning_phase3
+AirDryFruit,composite,0,3,2850,pretrain,all_tasks all_composite_tasks pretrain300
+ClearClutter,composite,1,6,3300,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+ClearSinkSpace,composite,0,2,1800,pretrain,all_tasks all_composite_tasks pretrain300
+DrainVeggies,composite,1,4,2400,pretrain,all_tasks all_composite_tasks pretrain300
+PrewashFoodAssembly,composite,1,5,1650,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+PrewashFoodSorting,composite,1,8,3600,pretrain,all_tasks all_composite_tasks pretrain200 pretrain300
+WashFruitColander,composite,0,4,3150,target,all_tasks all_composite_tasks composite_unseen target50

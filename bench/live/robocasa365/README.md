@@ -19,6 +19,51 @@ Gym, stop on `None`, and call `policy.close()` in a `finally` block. The caller
 owns episode limits, termination and all scoring. Each policy uses RUA's
 `agent_harness.manipulation.session.Session` and its configured local models.
 
+## Public task coverage and resumable sweeps
+
+The [public task index](https://github.com/robocasa/robocasa/blob/8471065f52d088a0070d310c0d6ed599d099089e/docs/composite_tasks/task_attributes.json)
+describes 65 atomic and 300 composite tasks. [The v1.0.1 registry](https://github.com/robocasa/robocasa/blob/8471065f52d088a0070d310c0d6ed599d099089e/robocasa/utils/dataset_registry.py)
+supplies horizons for 317. The other 48 remain unscored unless a development
+budget is given explicitly. Rows with that budget have a null
+`registry_horizon` and `development_cap=true`. Keep them separate. The
+upstream mobile flag covers 232 tasks. RUA currently holds base and torso
+fixed. Use `--arm-only` to select the remaining 133 tasks.
+
+```sh
+python -m bench.live.robocasa365.catalog
+python -m bench.live.robocasa365.sweep --task-set all --splits pretrain target --plan-only
+python -m bench.live.robocasa365.probe --audit-assets
+python -m bench.live.robocasa365.catalog --verify "$ROBOCASA/docs/composite_tasks/task_attributes.json"
+```
+
+The first two commands require only Python. The probe counts files and
+models in all six asset trees. The last command verifies the table against
+the installed Gym entries and the pinned official task and dataset metadata.
+The full public selector is `all`. Upstream `all_tasks` selects the 317
+tasks with registered horizons. A task set selects names independently of the
+scene split. For example, `target50` selects 18 atomic seen, 16 composite
+seen and 16 composite unseen tasks. Use pretrain scenes for multitask
+experiments and target scenes for foundation model experiments.
+
+```sh
+python -m bench.live.robocasa365.sweep --task-set target50 --splits target \
+    --samples 50 --sample-seed 0 --directory "$OUTPUT" --revision "$RUA_SHA" --limit 2
+```
+
+This example launches only two local episodes. Repeat with `--resume` and
+omit `--limit 2` to finish. Use `--seeds 0 1` for a small explicit panel.
+The [upstream evaluation protocol](https://github.com/robocasa/robocasa/blob/8471065f52d088a0070d310c0d6ed599d099089e/docs/benchmarking/benchmarking_overview.md)
+uses 50 random scenarios. Each seed runs across the task selection before
+the next seed starts. `--fallback-horizon N` applies only where the registry
+has no budget. `--timeout` sets wall seconds per worker.
+
+Each attempt runs in a fresh process. The frozen plan, `episodes.jsonl`,
+`coverage.json`, per-attempt logs and Session traces remain under the output
+directory. Resume skips completed rows. Add `--retry-errors` to rerun only
+unscored errors among prior attempts. Errors and blocked rows make the
+command exit nonzero. A pending row is not a failed trial. These runs are
+local diagnostics and do not constitute leaderboard submissions.
+
 ## CPU contract tests
 
 Use Python 3.11 and the adjacent RUA checkout with `rig.configure_public` and

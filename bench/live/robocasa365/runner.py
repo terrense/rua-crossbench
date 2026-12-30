@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import traceback
 from pathlib import Path
 
 import numpy as np
@@ -91,7 +92,9 @@ def rollout(env, *, horizon, directory):
             env.close()
 
 
-def run(task, *, directory, seed, split="pretrain", max_steps=None):
+def run(
+    task, *, directory, seed, split="pretrain", max_steps=None, development_horizon=None
+):
     """Select the public environment and dataset budget outside the policy."""
     import gymnasium as gym
     import robocasa
@@ -101,10 +104,23 @@ def run(task, *, directory, seed, split="pretrain", max_steps=None):
         raise RuntimeError("expected RoboCasa 1.0.1")
     if split not in ("pretrain", "target"):
         raise ValueError("unknown split")
-    official = get_task_horizon(task)
+    if development_horizon is None:
+        official = get_task_horizon(task)
+        limit = official
+    else:
+        from .catalog import read_table, select
+
+        if type(development_horizon) is not int or development_horizon <= 0:
+            raise ValueError("expected a positive development horizon")
+        if task not in {r["task"] for r in select(read_table(), "without_horizon")}:
+            raise ValueError(
+                "development horizon only applies to documented tasks without a registry budget"
+            )
+        official = None
+        limit = development_horizon
     if max_steps is not None and (type(max_steps) is not int or max_steps < 1):
         raise ValueError("expected a positive step cap")
-    limit = min(official, max_steps) if max_steps is not None else official
+    limit = min(limit, max_steps) if max_steps is not None else limit
     env = gym.make("robocasa/" + task, split=split, seed=seed)
     summary = rollout(env, horizon=limit, directory=directory)
     return {
@@ -113,7 +129,7 @@ def run(task, *, directory, seed, split="pretrain", max_steps=None):
         "split": split,
         "seed": seed,
         "registry_horizon": official,
-        "development_cap": limit < official,
+        "development_cap": official is None or limit < official,
         "robocasa": robocasa.__version__,
     }
 
@@ -125,6 +141,8 @@ def main(argv=None):
     parser.add_argument("--seeds", "--seed", type=int, nargs="+", default=[0])
     parser.add_argument("--split", choices=("pretrain", "target"), default="pretrain")
     parser.add_argument("--max-steps", type=int)
+    parser.add_argument("--development-horizon", type=int)
+    parser.add_argument("--ledger-directory", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if not args.directory:
         parser.error("--directory or RUA_RUN_DIR required")
@@ -139,7 +157,8 @@ def main(argv=None):
         "failures": 0,
         "errors": 0,
     }
-    with (args.directory / "episodes.jsonl").open("x", encoding="utf8") as ledger:
+    ledger_dir = args.ledger_directory or args.directory
+    with (ledger_dir / "episodes.jsonl").open("x", encoding="utf8") as ledger:
         for task in args.tasks:
             for trial, seed in enumerate(args.seeds):
                 row = {
@@ -157,9 +176,12 @@ def main(argv=None):
                         seed=seed,
                         split=args.split,
                         max_steps=args.max_steps,
+                        development_horizon=args.development_horizon,
                     )
                 except Exception as error:  # noqa: BLE001 - preserve the failed episode and continue the sweep
                     counts["errors"] += 1
+                    if args.ledger_directory:
+                        traceback.print_exc()
                     row.update(end="error", error=type(error).__name__, success=None)
                     print(f"{type(error).__name__}: {error}", flush=True)
                 else:
