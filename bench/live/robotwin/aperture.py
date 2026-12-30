@@ -39,7 +39,9 @@ def pad(rig, name):
         joint.find("origin"), "xyz"
     )
     axis = numbers(joint.find("axis"), "xyz")
-    tip = vertices[vertices[:, 0] > vertices[:, 0].max() - 0.0151]
+    # Include the sloped distal edge. Cutting off the finger at the contact
+    # face invents an internal boundary, especially in the wrist projection.
+    tip = vertices[vertices[:, 0] > vertices[:, 0].max() - 0.04]
     return tip, axis, float((tip @ axis).min()), float(joint.find("limit").get("upper"))
 
 
@@ -60,17 +62,29 @@ def fit(view, dist, world):
     for poly in pixels:
         hull = cv2.convexHull(poly.astype("f")).reshape(-1, 2)
         # Sample the projected perimeter without introducing a clipped image-border edge.
-        frac = np.linspace(0, 1, 10, endpoint=False)[None, :, None]
-        samples = (
-            hull[:, None, :] * (1 - frac) + np.roll(hull, -1, axis=0)[:, None, :] * frac
-        )
-        xy = np.unique(np.rint(samples.reshape(-1, 2)).astype(int), axis=0)
+        edges = np.roll(hull, -1, axis=0) - hull
+        lengths = np.linalg.norm(edges, axis=1)
+        counts = np.clip(np.ceil(lengths * 1.5), 1, 192).astype(int)
+        idx = np.repeat(np.arange(len(hull)), counts)
+        frac = (np.arange(len(idx)) - (np.cumsum(counts) - counts)[idx]) / counts[idx]
+        samples = hull[idx] + edges[idx] * frac[:, None]
+        xy = np.unique(np.rint(samples).astype(int), axis=0)
         x, y = xy.T
         mask = (x >= 2) & (x < width - 2) & (y >= 2) & (y < height - 2)
-        if mask.sum() < 10 or np.mean(mask) < 0.5:
+        if mask.sum() < 10:
             scores.append(0.0)
             continue
-        scores.append(float(np.exp(-0.5 * (dist[y[mask], x[mask]] / 1.2) ** 2).mean()))
+        d = dist[y[mask], x[mask]]
+        # A long clipped silhouette can have a short but discriminative
+        # triangular tip in view. Require actual edge support in two dimensions.
+        evidence = xy[mask][d <= 1.5]
+        if (
+            len(evidence) < 10
+            or cv2.contourArea(cv2.convexHull(evidence.astype("f"))) < 14
+        ):
+            scores.append(0.0)
+            continue
+        scores.append(float(np.exp(-0.5 * (d / 1.2) ** 2).mean()))
     i = int(np.argmax(scores))
     alternative = max((s for j, s in enumerate(scores) if abs(i - j) > 8), default=0.0)
     if scores[i] < 0.65 or scores[i] - alternative < 0.16:

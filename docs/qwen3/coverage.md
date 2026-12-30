@@ -4,7 +4,7 @@
 
 ## 3ba9b6b 扩展覆盖
 
-[策略代码](https://github.com/terrense/ros2-multimodal-robot-collab/tree/3ba9b6bc7ae15048aa1f1f4d3b015b4bc0ab7d08)固定，以下均为初态或种子 0。每个链接对应一局。表中的任务数按套件与任务编号去重，不能用这些开发回合估算完整套件的成功率。
+[策略代码](https://github.com/terrense/ros2-multimodal-robot-collab/tree/3ba9b6bc7ae15048aa1f1f4d3b015b4bc0ab7d08)固定，LIBERO 用初态 0 或 1，robosuite 用种子 0，RoboCasa365 记录第 0 个抽样条件及其实际种子，其余条件见单局回执。每个链接对应一局。表中的任务数按套件与任务编号去重，不能用这些开发回合估算完整套件的成功率。
 
 | 套件 | 已计分任务 | 成功 | 失败 |
 |---|---:|---|---|
@@ -55,3 +55,36 @@ Stack 在第 99 步达到原生成功条件。夹取成功后搬运和释放均�
 在三段装配记录里，夹爪多次停在同一高度附近。水平误差较小，垂直方向仍离目标有数十毫米。仅凭位置残差无法确定障碍物的身份。下一版 [4e97cb3](https://github.com/terrense/ros2-multimodal-robot-collab/tree/4e97cb3f06e6d95bedf0b88908d436d603a41dfc) 使用最近六次动作的开放夹距与位姿回执，对重复受阻的路径保留短期记忆。
 
 按已记录的动作逐步回放，只允许使用当时已产生的回执。在 PegsArena 的公开相机与工作面标定下，NutAssembly 的第 8 次、NutAssemblySingle 的第 5 和第 7 次、NutAssemblyRound 的第 8 次提议会被排除。回放没有生成替代轨迹，不能记为任务成功。
+
+## 模型有没有选到菜单外
+
+用 `python tools/grounded_summary.py` 重算已发布的脱敏回执。工具按策略、环境、驱动、权重和协议分组，拒绝同一条件在一组里重复计数。只统计显式记录了 `novel` 的选择。一次闭环决策可能产生多个控制步。
+
+| 策略 | 环境 | 选择了原动作菜单外的动作 | 有记录的选择 |
+|---|---|---:|---:|
+| 3ba9b6b | LIBERO | 2 | 76 |
+| 3ba9b6b | robosuite | 2 | 26 |
+| 3ba9b6b | RoboCasa365 | 0 | 10 |
+| 3ba9b6b | RUABench | 7 | 9 |
+| 3ba9b6b | RoboDojo 单局试跑 | 2 | 6 |
+| f074508 | LIBERO | 0 | 8 |
+| f074508 | robosuite | 0 | 8 |
+
+菜单外动作包括平移和旋转。一次新动作仍可能未接触目标或未完成控制，因此这张表只描述选择偏好。不同任务上的比例不能替代同条件的成功率比较。
+
+## 全目录核对
+
+在 4e97cb3 的调度前核对中，LIBERO 的 6,500 个条件、robosuite 的 700 个目录条目和 RoboCasa365 的 36,500 个条件在重排前后逐项匹配。三个环境第一轮分别包含 130、14、365 个不同任务编号。robosuite 仍将 Wipe 的 50 个条件计入工具不兼容。RoboCasa365 的样本编号与环境实际种子分别保留。
+
+RoboTwin 通过了全部 50 个任务类和两个分布的配置检查。5 个 cuRobo 扩展在 Windows 上编译及导入成功，左右臂通过 WSL 的 MPLib 计算时间参数。公开相机在 Windows 上使用独立的 Intel OIDN 降噪通路。原生场景 adjust_bottle 的直接种子 0 返回初始物体不稳定。按上游评测入口的种子映射，候选 100000 成功复位并提供三路 RGB。预检没有执行策略，也没有计分。双臂环境中当前策略控制右臂，另一臂保持，夹距来自视觉估计。
+
+## 4e97cb3 扩展到更多任务
+
+| 套件与任务 | 原生结果 | 条件 |
+|---|---|---|
+| RoboDojo cover_blocks | [0 分，84 步](grounded/dojo32-cover_blocks-0.json) | 单臂开发试跑，种子 0，腕部 RGB 估计开度 |
+| RoboCasa365 CheesyBread | [失败，101 步](grounded/kitchen32-0.json) | pretrain，抽样编号 0 |
+| RoboCasa365 CloseBlenderLid | [失败，82 步](grounded/kitchen32-1.json) | pretrain，抽样编号 0 |
+| RoboTwin adjust_bottle | 未计分 | demo_clean 首次策略调用因无法确认双指开度而拒绝，发出 0 条控制命令 |
+
+RoboTwin 的这次运行保留在未计分栏。复查公开首帧后确认，右腕画面只有一根夹指，头部相机视野不含右手。下一版允许显式启用受限的起始观察动作。启动期的日志须保留缺测状态。看不见手指时不得用夹爪的目标值代替观测。

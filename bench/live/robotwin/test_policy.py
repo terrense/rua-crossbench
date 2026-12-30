@@ -65,6 +65,111 @@ def test_refuse_unverified_gap_or_bad_camera():
         bridge("left").observe(p)
 
 
+def probing_bridge(estimator=None):
+    r = rig()
+    r.observation_target = lambda frame, side, pads, pos: pos + [0.0, -0.1, 0.0]
+    r.origin[2] = 0.4
+    return Bridge(
+        r,
+        "right",
+        estimator=estimator or SimpleNamespace(estimate=lambda _: None, pads=()),
+        allow_rgb_estimate=True,
+        allow_unobserved_start=True,
+    )
+
+
+def test_unobserved_start_never_turns_a_setpoint_into_a_measurement():
+    p = packet()
+    readings = iter([None, None, Estimate(0.04, (0.02, 0.02)), None, None])
+    b = probing_bridge(SimpleNamespace(estimate=lambda _: next(readings), pads=()))
+    s = b.observe(p)
+    assert s["opening"] is None and s["opening_source"] == "unobserved"
+    goal = s["observation_target"].copy()
+    s["observation_target"][1] = 123
+    out = b.action([0, -0.5, 0, 0, 0, 0, 0])
+    assert b.last_estimate is None
+    for side in ("left", "right"):
+        np.testing.assert_allclose(
+            out[side + "_ee_joint_state"], p["state"][side + "_ee_joint_state"]
+        )
+        np.testing.assert_allclose(
+            out[side + "_ee_pose"][3:], p["state"][side + "_ee_pose"][3:]
+        )
+    np.testing.assert_allclose(
+        out["right_ee_pose"][:3],
+        np.array(p["state"]["right_ee_pose"][:3]) + [-0.025, 0, 0],
+    )
+    np.testing.assert_allclose(b.observe(p)["observation_target"], goal)
+    b.action(np.zeros(7))
+    assert b.observe(p)["opening"] == 0.04
+    assert b.action([0, 0, 0, 0, 0, 0, 1])["right_ee_joint_state"][0] == 0
+    for _ in range(2):
+        with pytest.raises(ApertureUnavailable):
+            b.observe(p)
+
+
+@pytest.mark.parametrize(
+    "axis, value",
+    [
+        (0, 0.1),
+        (1, 0.1),
+        (1, -0.6),
+        (2, -0.1),
+        (3, 0.1),
+        (4, 0.1),
+        (5, 0.1),
+        (6, -1),
+        (6, 1),
+    ],
+)
+def test_unobserved_action_bounds(axis, value):
+    b = probing_bridge()
+    b.observe(packet())
+    cmd = np.zeros(7)
+    cmd[axis] = value
+    with pytest.raises(ApertureUnavailable):
+        b.action(cmd)
+    with pytest.raises(RuntimeError):
+        b.action(np.zeros(7))
+
+
+def test_probe_opt_in_and_budget():
+    with pytest.raises(ValueError):
+        Bridge(rig(), "right", allow_unobserved_start=True)
+    b = probing_bridge()
+    p = packet()
+    for _ in range(20):
+        b.observe(p)
+        b.action(np.zeros(7))
+    with pytest.raises(ApertureUnavailable):
+        b.observe(p)
+    b.clear()
+    b.rig.origin[2] = 0.6
+    with pytest.raises(ApertureUnavailable):
+        b.observe(p)
+
+
+def test_unobserved_command_audit(tmp_path):
+    session = SimpleNamespace(step=lambda s: np.zeros(7), close=lambda: None)
+    policy = SessionPolicy(
+        bridge=probing_bridge(),
+        robot="test",
+        session_factory=lambda **kwargs: session,
+        configure_public=lambda **kwargs: None,
+        horizon=4,
+    )
+    path = tmp_path / "audit.jsonl"
+    endpoint = Endpoint(policy, path)
+    endpoint.reset()
+    endpoint.get_action(packet())
+    endpoint.close()
+    row = json.loads(path.read_text().splitlines()[1])
+    assert row["event"] == "command"
+    assert row["opening_source"] == "unobserved"
+    assert row["measured_opening"] is False
+    assert row["estimated_gap_m"] is None
+
+
 def test_split_and_direct_calls(tmp_path):
     calls = []
 

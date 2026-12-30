@@ -6,6 +6,22 @@ The adapter targets [RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin/tre
 and its [XPolicyLab](https://github.com/XPolicyLab/XPolicyLab/tree/e17e8b0934d193374a1aa16d90c9f0c64ca46d2e)
 client. Run the CPU tests from the CrossBench root with NumPy and pytest.
 
+### Acquiring a view of the fingers
+
+The optional `--allow-unobserved-start` flag requires `--platform robotwin` and
+`--allow-rgb-estimate`. The default refuses action without independent visual
+evidence for both fingers. With both flags enabled, a Session may initially
+receive `opening=None`, `opening_source="unobserved"` and an
+`observation_target` in workspace metres. The target projects both public
+finger models over their full travel into the calibrated head camera.
+
+Before the first estimate, only lateral motion towards the centre is allowed,
+above 0.18 m with orientation and gripper targets held. The guard limits each
+step to 25 mm, travel to 240 mm and the probe to 20 steps. X or Z drift above
+8 mm aborts the probe. An observed opening remains a visual estimate. Losing
+either finger after an estimate ends the trial. The endpoint logs null for
+an unknown gap and always records `measured_opening=false`.
+
 ```sh
 python -m pytest -q bench/live/robotwin
 ```

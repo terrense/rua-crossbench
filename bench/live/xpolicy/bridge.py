@@ -146,10 +146,20 @@ class Endpoint:
                     self._ready = False
                     self._record("session_end")
                     return None
+                if estimate is None and not getattr(
+                    self._policy.bridge, "allow_unobserved_start", False
+                ):
+                    raise RuntimeError(
+                        "missing aperture estimate outside observation mode"
+                    )
                 self._record(
                     "command",
-                    opening_source=estimate.source,
-                    estimated_gap_m=float(estimate.gap_m),
+                    opening_source=estimate.source
+                    if estimate is not None
+                    else "unobserved",
+                    estimated_gap_m=float(estimate.gap_m)
+                    if estimate is not None
+                    else None,
                     measured_opening=False,
                 )
                 return action
