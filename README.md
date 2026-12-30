@@ -1,5 +1,9 @@
 # RUA CrossBench
 
+[本地全目录计划、原生判分与复测记录](docs/qwen3/grounded.md)
+
+使用本地 Qwen3-1.7B 的 RUA `3dd894d` 在 LIBERO Spatial 任务 0、初态 0 的第 150 步通过，同一初态的上一版在第 201 步失败。robosuite Lift 种子 0 在第 54 步通过。两项都是曾经通过的开发样本，完整套件仍在评测。本页没有官方排名。
+
 [LIBERO Spatial 全部 10 项与失败分解](docs/qwen3/spatial.md)
 
 本地 Qwen3-1.7B 跑完 LIBERO Spatial 全部 10 个任务。每项固定同一初态，两版均为 1/10，仅任务 0 通过。两轮共 20 局，均已单独回放核验。新版提出 9 个菜单外抓点，7 个进入最终比较，0 个被执行。[逐项对照与接触证据](docs/qwen3/spatial.md#paired-retest)另列 4 局针对失败的诊断，不计入这两轮。

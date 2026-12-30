@@ -35,7 +35,7 @@ def read_episode(path, index=None):
     seen = set()
     for row in rows:
         try:
-            key = (row["suite"], row["task_id"], row["trial"], row["seed"])
+            key = (row["suite"], row["task_id"], row.get("split"), row["trial"], row["seed"])
             if key in seen:
                 raise ValueError("duplicate episode in batch")
             seen.add(key)
@@ -66,6 +66,12 @@ def summarize(path):
             trace["calls"].append(
                 keep(row, "seq stage model input_tokens output_tokens seconds")
             )
+        elif kind == "tool_selection":
+            trace.setdefault("comparisons", []).append(
+                keep(row, "seq selected presentation novel")
+            )
+        elif kind in {"tool_rejected", "tool_fallback"}:
+            trace[kind] = trace.get(kind, 0) + 1
         elif kind == "dispatch":
             if row["seq"] != len(trace["steps"]):
                 raise ValueError("action sequence")
@@ -82,6 +88,7 @@ def summarize(path):
                     "status stage steps stage_steps error_mm opening_mm "
                     "orientation_error_mrad jaw transport_gap_lost guarded_move min_gap_mm "
                     "extended_descent extended_lift extended_transit lift_z_gap_mm ramped_lift "
+                    "thin_load_brakes transit_eta_steps track_recovered track_rejected_obstacle "
                     "track_samples track_start_tick track_expired velocity_um_per_tick "
                     "track_age_ticks rejected_shift_um track_stale track_shift_exceeded "
                     "track_handoff_tick track_handoff_age track_handoff_mm track_ambiguous "

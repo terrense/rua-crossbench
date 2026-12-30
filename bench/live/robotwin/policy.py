@@ -1,0 +1,247 @@
+"""A public RGB and end-effector bridge for the ALOHA AgileX embodiment."""
+
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+import cv2
+import numpy as np
+import yaml
+from scipy.spatial.transform import Rotation
+
+from bench.live.xpolicy.bridge import SessionPolicy, guard_pose
+
+from .interface import command, observe
+
+SIDES = ("left", "right")
+WORK = np.array([[0.0, -1, 0], [1, 0, 0], [0, 0, 1]])
+TCP = np.array([[0.0, 0, 1], [0, 1, 0], [-1, 0, 0]])
+GL_FROM_CV = np.diag([1.0, -1, -1])
+LINK_FROM_GL = np.array([[0.0, 0, -1], [-1, 0, 0], [0, 1, 0]])
+TIP = np.array([0.12, 0.0, 0.0])
+
+
+def rot(q):
+    return Rotation.from_quat(np.roll(q, -1)).as_matrix()
+
+
+def quat(m):
+    return np.roll(Rotation.from_matrix(m).as_quat(), 1)
+
+
+def camera(view):
+    k, e = view.intrinsic, view.camera_from_world
+    if k is None or e is None:
+        raise ValueError("public camera matrices required")
+    r = e[:3, :3]
+    if not np.allclose(r @ r.T, np.eye(3), atol=1e-4) or np.linalg.det(r) < 0:
+        raise ValueError("invalid camera rotation")
+    if not np.allclose(k[2], [0, 0, 1]) or not np.isclose(k[0, 1], 0):
+        raise ValueError("pinhole calibration required")
+    if e.shape == (4, 4) and not np.allclose(e[3], [0, 0, 0, 1]):
+        raise ValueError("invalid camera transform")
+    return -r.T @ e[:3, 3], r.T @ GL_FROM_CV
+
+
+def square(view, span):
+    k = view.intrinsic
+    uv = (0.5 - (np.arange(256) + 0.5) / 256) * span
+    maps = np.meshgrid(k[0, 2] + uv * k[0, 0], k[1, 2] - uv * k[1, 1])
+    return cv2.remap(
+        view.rgb,
+        *(m.astype("f") for m in maps),
+        cv2.INTER_LINEAR,
+        borderMode=cv2.BORDER_CONSTANT,
+        borderValue=(192, 192, 192),
+    )
+
+
+def numbers(el, attr):
+    a = np.fromstring(el.get(attr, "0 0 0"), sep=" ")
+    if a.shape != (3,) or not np.isfinite(a).all():
+        raise ValueError("bad robot transform")
+    return a
+
+
+class AlohaRig:
+    """Static limits come from the published embodiment. Cameras are public telemetry."""
+
+    def __init__(self, root):
+        folder = Path(root) / "assets/embodiments/aloha-agilex"
+        cfg = yaml.safe_load((folder / "config.yml").read_bytes())
+        path = (folder / cfg["urdf_path"]).resolve()
+        if (
+            not path.is_relative_to(folder.resolve())
+            or not cfg["dual_arm"]
+            or cfg["gripper_bias"] != 0.12
+        ):
+            raise ValueError("unsupported embodiment")
+        self.urdf = ET.parse(path).getroot()
+        self.folder = path.parent
+        self.base = np.array(cfg["robot_pose"][0][:3], dtype=float)
+        self.mounts = {}
+        self.reach = {}
+        self.jaws = {}
+        parents = {
+            j.find("child").get("link"): j
+            for j in self.urdf.findall("joint")
+            if j.find("child") is not None
+        }
+        for i, side in enumerate(SIDES):
+            joint = parents[side + "_camera"]
+            origin = joint.find("origin")
+            if joint.get("type") != "fixed":
+                raise ValueError("fixed camera required")
+            self.mounts[side] = (
+                numbers(origin, "xyz"),
+                Rotation.from_euler("xyz", numbers(origin, "rpy")).as_matrix()
+                @ LINK_FROM_GL,
+            )
+            link = joint.find("parent").get("link")
+            radius = 0.0
+            seen = set()
+            while link in parents:
+                if link in seen:
+                    raise ValueError("cyclic robot description")
+                seen.add(link)
+                parent = parents[link]
+                if parent.find("origin") is not None:
+                    radius += np.linalg.norm(numbers(parent.find("origin"), "xyz"))
+                link = parent.find("parent").get("link")
+            self.reach[side] = radius
+            g = cfg["gripper_name"][i]
+            self.jaws[side] = (g["base"], g["mimic"][0][0])
+        self.origin = np.array([0.0, 0.0, 0.74])
+        self._calibration = None
+
+    def calibration(self):
+        if self._calibration is None:
+            raise RuntimeError("fresh calibration required")
+        return self._calibration
+
+    def prepare(self, frame, side):
+        for name in SIDES:
+            arm = getattr(frame, name)
+            guard_pose(arm.ee_pose_wxyz, self.base, self.reach[name])
+        head = frame.head
+        wrist = getattr(frame, side + "_wrist")
+        eye, axes = camera(head)
+        center, wrist_axes = camera(wrist)
+        pose = getattr(frame, side).ee_pose_wxyz
+        ee = rot(pose[3:])
+        mount, rotation = self.mounts[side]
+        if not np.allclose(
+            center, pose[:3] + ee @ mount, atol=0.003
+        ) or not np.allclose(wrist_axes, ee @ rotation, atol=0.01):
+            raise ValueError("wrist calibration and reported pose disagree")
+        span = min(
+            head.rgb.shape[0] / head.intrinsic[1, 1],
+            head.rgb.shape[1] / head.intrinsic[0, 0],
+        )
+        self._calibration = {
+            "origin": [0.0, 0.0, 0.0],
+            "camera": (WORK @ (eye - self.origin)).tolist(),
+            "wxyz": quat(WORK @ axes).tolist(),
+            "span": float(span),
+            "wrist_offset": (TCP.T @ (mount - TIP)).tolist(),
+            "wrist_wxyz": quat(TCP.T @ rotation).tolist(),
+        }
+        return {
+            "pos": WORK @ (pose[:3] + ee @ TIP - self.origin),
+            "quat": Rotation.from_matrix(WORK @ ee @ TCP).as_quat(),
+            "images": (square(head, span), square(wrist, 2 * np.tan(np.deg2rad(37.5)))),
+        }
+
+
+class ApertureUnavailable(RuntimeError):
+    pass
+
+
+class Bridge:
+    def __init__(self, rig, side, *, estimator=None, allow_rgb_estimate=False):
+        if side not in SIDES or type(allow_rgb_estimate) is not bool:
+            raise ValueError("explicit arm and boolean visual opt-in required")
+        self.rig, self.side = rig, side
+        self.estimator = estimator if allow_rgb_estimate else None
+        self.clear()
+
+    def clear(self):
+        self.frame = None
+        self.last_estimate = None
+
+    def observe(self, packet):
+        self.clear()
+        frame = observe(packet)
+        if self.estimator is None:
+            raise ApertureUnavailable("no measured gap in public state")
+        sensors = self.rig.prepare(frame, self.side)
+        gap = self.estimator.estimate(frame)
+        if (
+            gap is None
+            or gap.source != "two_view_rgb_estimate"
+            or not 0 <= gap.gap_m <= 0.096
+        ):
+            raise ApertureUnavailable("insufficient visual evidence for both fingers")
+        self.last_estimate = gap
+        self.frame = frame
+        return dict(sensors, opening=gap.gap_m, opening_source=gap.source)
+
+    def action(self, osc):
+        frame, self.frame = self.frame, None
+        if frame is None:
+            raise RuntimeError("fresh observation required")
+        cmd = np.asarray(osc)
+        if (
+            cmd.shape != (7,)
+            or cmd.dtype.kind not in "fiu"
+            or not np.isfinite(cmd).all()
+            or np.max(np.abs(cmd)) > 1
+            or cmd[6] not in (-1, 0, 1)
+        ):
+            raise ValueError("invalid normalized OSC command")
+        targets = {}
+        for name in SIDES:
+            arm = getattr(frame, name)
+            pose = arm.ee_pose_wxyz.copy()
+            drive = arm.gripper_command
+            if name == self.side:
+                initial = rot(pose[3:])
+                target = (
+                    WORK.T
+                    @ Rotation.from_rotvec(0.3 * cmd[3:6]).as_matrix()
+                    @ WORK
+                    @ initial
+                )
+                pose[:3] += 0.05 * WORK.T @ cmd[:3] + (initial - target) @ TIP
+                pose[3:] = quat(target)
+                if cmd[6]:
+                    drive = float(cmd[6] < 0)
+            guard_pose(pose, self.rig.base, self.rig.reach[name])
+            targets[name] = pose
+            targets[name + "_grip"] = drive
+        return command(frame, mode="ee", **targets)
+
+
+def make_rua_policy(
+    *, root, side, horizon, allow_rgb_estimate=False, **session_options
+):
+    from functools import partial
+
+    from agent_harness.manipulation.rig import configure_public
+    from agent_harness.manipulation.session import Session
+
+    from .aperture import Aperture
+
+    rig = AlohaRig(root)
+    bridge = Bridge(
+        rig,
+        side,
+        estimator=Aperture(rig, side) if allow_rgb_estimate else None,
+        allow_rgb_estimate=allow_rgb_estimate,
+    )
+    return SessionPolicy(
+        bridge=bridge,
+        robot="ALOHA AgileX",
+        session_factory=partial(Session, **session_options),
+        configure_public=configure_public,
+        horizon=horizon,
+    )

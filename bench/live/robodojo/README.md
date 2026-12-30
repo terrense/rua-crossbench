@@ -36,3 +36,5 @@ images rasterized from the same CAD geometry. They cannot establish real sensor 
 ```sh
 python -m unittest bench.live.robodojo.test_calibration
 ```
+
+See [local RUA Session service](../xpolicy/README.md) for the one-arm deployment and its feedback restrictions.
