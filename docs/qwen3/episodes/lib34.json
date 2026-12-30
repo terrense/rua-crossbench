@@ -1,0 +1,272 @@
+{
+  "id": "lib34",
+  "benchmark": "LIBERO",
+  "submitted": false,
+  "rua": "3f21570a0b73e6728bd054576005509c8c970d8f",
+  "driver": "0cd7a0c6cc4df257cb6748569387642dd257505d",
+  "model": "Qwen3-1.7B-Q8_0",
+  "weights_sha256": "0fad595ab9c88f3e99395ba9ef904266aa375b3e098357d7ff366e0f187105e1",
+  "source_sha256": "a076ce562ba4df5f0671c4c440a16d2f0443270b685d09041c71f062a15fbeca",
+  "batch_sha256": "b0c51f752b40928bae43aceb8a59b49e6cc4000e4983978706456d413d9d295c",
+  "batch_row": 0,
+  "trial": {
+    "suite": "libero_spatial",
+    "task_id": 0,
+    "trial": 0,
+    "seed": 0,
+    "horizon": 600,
+    "warmup": 5
+  },
+  "native": {
+    "steps": 130,
+    "end": "success",
+    "success": true
+  },
+  "controls_sha256": "0b4b829b3f4f4daf89f7310e8adfac0e5a6ce05e3c90ecd214262e0bcfc3bb3b",
+  "trace": {
+    "horizon": 600,
+    "turns": 6,
+    "sha256": "56b9fdcf8c96c96506df6e2604b3a3cfe120883fba83ea84ea1ec1894702f533",
+    "calls": [
+      {
+        "seq": 0,
+        "stage": "language",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 77,
+        "output_tokens": 24,
+        "seconds": 2.562
+      },
+      {
+        "seq": 0,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 357,
+        "output_tokens": 23,
+        "seconds": 4.0681
+      },
+      {
+        "seq": 0,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 532,
+        "output_tokens": 14,
+        "seconds": 1.4995
+      },
+      {
+        "seq": 1,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 388,
+        "output_tokens": 21,
+        "seconds": 4.0311
+      },
+      {
+        "seq": 1,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 511,
+        "output_tokens": 14,
+        "seconds": 4.4191
+      },
+      {
+        "seq": 2,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 360,
+        "output_tokens": 21,
+        "seconds": 3.7747
+      },
+      {
+        "seq": 2,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 608,
+        "output_tokens": 14,
+        "seconds": 4.7698
+      }
+    ],
+    "steps": [
+      {
+        "skill": "grasp",
+        "end_z_mm": 225,
+        "status": "reached",
+        "stage": "lift",
+        "steps": 78,
+        "stage_steps": {
+          "transit": 28,
+          "descend": 20,
+          "close": 13,
+          "lift": 17
+        },
+        "error_mm": [
+          2,
+          1,
+          0
+        ],
+        "opening_mm": 8,
+        "orientation_error_mrad": 8,
+        "jaw": {
+          "start_mm": 80,
+          "target_mm": 0,
+          "tolerance_mm": 2,
+          "samples_mm": [
+            79,
+            75,
+            68,
+            60,
+            51,
+            41,
+            32,
+            22,
+            13,
+            9,
+            9,
+            8,
+            8
+          ],
+          "tracking": "pending"
+        },
+        "min_gap_mm": 8,
+        "lift_z_gap_mm": [
+          [
+            31,
+            8
+          ],
+          [
+            36,
+            8
+          ],
+          [
+            47,
+            8
+          ],
+          [
+            60,
+            8
+          ],
+          [
+            74,
+            8
+          ],
+          [
+            87,
+            8
+          ],
+          [
+            101,
+            8
+          ],
+          [
+            114,
+            8
+          ],
+          [
+            127,
+            8
+          ],
+          [
+            139,
+            8
+          ],
+          [
+            152,
+            8
+          ],
+          [
+            164,
+            8
+          ],
+          [
+            176,
+            8
+          ],
+          [
+            189,
+            8
+          ],
+          [
+            201,
+            8
+          ],
+          [
+            212,
+            8
+          ],
+          [
+            221,
+            8
+          ],
+          [
+            225,
+            8
+          ]
+        ],
+        "ramped_lift": false,
+        "correction_mm": [
+          0,
+          0,
+          0
+        ],
+        "identity": "supported",
+        "visual_carried": false
+      },
+      {
+        "skill": "move",
+        "status": "reached",
+        "stage": "move",
+        "steps": 13,
+        "stage_steps": {
+          "move": 13
+        },
+        "error_mm": [
+          2,
+          -1,
+          -4
+        ],
+        "opening_mm": 7,
+        "orientation_error_mrad": 16,
+        "guarded_move": true,
+        "min_gap_mm": 7,
+        "identity": "supported",
+        "visual_carried": true
+      },
+      {
+        "skill": "release"
+      }
+    ],
+    "views": [
+      {
+        "seq": 0,
+        "regions": 8,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 8,
+        "destination_conflicts": 3,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 1,
+        "regions": 5,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 5,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 2,
+        "regions": 3,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 3,
+        "destination_conflicts": 3,
+        "obstructed_regions": 0
+      }
+    ],
+    "unverified": {
+      "stage": "open",
+      "reason": "no_terminal_observation"
+    },
+    "remaining": 470
+  }
+}

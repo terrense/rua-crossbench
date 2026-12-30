@@ -1,0 +1,122 @@
+{
+  "controls_sha256": "b64dd43455da1121b9c53bda7ff838a99dda7c4020b5a692a93aced55a600083",
+  "checked_motion_endpoints": 6,
+  "lifts": [
+    {
+      "seq": 3,
+      "lift_samples": 4,
+      "gap_at_close_mm": 13,
+      "hand_rise_mm": 31.91,
+      "finger_sides_at_close": 2,
+      "both_on_same_body_at_close": true,
+      "max_rise_of_touched_bodies_mm": 3.66,
+      "bilateral_samples_in_lift": 1,
+      "retained_bilateral_contact_at_lift_end": false,
+      "post_lift_ticks_before_open_or_end": 0,
+      "terminal_gap_before_open_or_end_mm": 5,
+      "bilateral_contact_before_open_or_end": false,
+      "terminal_rise_before_open_or_end_mm": -1.87
+    }
+  ],
+  "goal_audit": {
+    "status": "resolved",
+    "grasps": [
+      {
+        "seq": 1,
+        "verified": true,
+        "receiver_touched": false,
+        "blocked_descent": true,
+        "descent_touched_target": false,
+        "descent_touched_other": true,
+        "target_contact_at_close": null,
+        "other_contact_at_close": null,
+        "target_bilateral_at_close": null,
+        "lift_samples": 0,
+        "target_contact_lift_samples": 0,
+        "target_bilateral_lift_samples": 0,
+        "target_contact_at_lift_end": null,
+        "target_peak_rise_mm": null
+      },
+      {
+        "seq": 2,
+        "verified": true,
+        "receiver_touched": false,
+        "blocked_descent": true,
+        "descent_touched_target": false,
+        "descent_touched_other": false,
+        "target_contact_at_close": null,
+        "other_contact_at_close": null,
+        "target_bilateral_at_close": null,
+        "lift_samples": 0,
+        "target_contact_lift_samples": 0,
+        "target_bilateral_lift_samples": 0,
+        "target_contact_at_lift_end": null,
+        "target_peak_rise_mm": null
+      },
+      {
+        "seq": 3,
+        "verified": true,
+        "receiver_touched": false,
+        "blocked_descent": false,
+        "descent_touched_target": false,
+        "descent_touched_other": false,
+        "target_contact_at_close": false,
+        "other_contact_at_close": true,
+        "target_bilateral_at_close": false,
+        "lift_samples": 3,
+        "target_contact_lift_samples": 0,
+        "target_bilateral_lift_samples": 0,
+        "target_contact_at_lift_end": false,
+        "target_peak_rise_mm": 0.0
+      },
+      {
+        "seq": 4,
+        "verified": true,
+        "receiver_touched": false,
+        "blocked_descent": true,
+        "descent_touched_target": false,
+        "descent_touched_other": true,
+        "target_contact_at_close": null,
+        "other_contact_at_close": null,
+        "target_bilateral_at_close": null,
+        "lift_samples": 0,
+        "target_contact_lift_samples": 0,
+        "target_bilateral_lift_samples": 0,
+        "target_contact_at_lift_end": null,
+        "target_peak_rise_mm": null
+      },
+      {
+        "seq": 5,
+        "verified": true,
+        "receiver_touched": false,
+        "blocked_descent": true,
+        "descent_touched_target": false,
+        "descent_touched_other": true,
+        "target_contact_at_close": null,
+        "other_contact_at_close": null,
+        "target_bilateral_at_close": null,
+        "lift_samples": 0,
+        "target_contact_lift_samples": 0,
+        "target_bilateral_lift_samples": 0,
+        "target_contact_at_lift_end": null,
+        "target_peak_rise_mm": null
+      },
+      {
+        "seq": 6,
+        "verified": true,
+        "receiver_touched": false,
+        "blocked_descent": true,
+        "descent_touched_target": false,
+        "descent_touched_other": true,
+        "target_contact_at_close": null,
+        "other_contact_at_close": null,
+        "target_bilateral_at_close": null,
+        "lift_samples": 0,
+        "target_contact_lift_samples": 0,
+        "target_bilateral_lift_samples": 0,
+        "target_contact_at_lift_end": null,
+        "target_peak_rise_mm": null
+      }
+    ]
+  }
+}
