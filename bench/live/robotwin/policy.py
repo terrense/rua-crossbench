@@ -65,7 +65,12 @@ def numbers(el, attr):
 class AlohaRig:
     """Static limits come from the published embodiment. Cameras are public telemetry."""
 
-    def __init__(self, root):
+    tcp_offset = TIP
+    pad_tcp = None
+
+    def __init__(self, root, *, use_pad_tcp=False):
+        if type(use_pad_tcp) is not bool:
+            raise ValueError("explicit boolean required for pad calibration")
         folder = Path(root) / "assets/embodiments/aloha-agilex"
         cfg = yaml.safe_load((folder / "config.yml").read_bytes())
         path = (folder / cfg["urdf_path"]).resolve()
@@ -111,12 +116,31 @@ class AlohaRig:
             g = cfg["gripper_name"][i]
             self.jaws[side] = (g["base"], g["mimic"][0][0])
         self.origin = np.array([0.0, 0.0, 0.74])
+        if use_pad_tcp:
+            from .pad_tcp import PadTCP
+
+            self.pad_tcp = PadTCP.calibrate(self, cfg["gripper_bias"])
+            self.tcp_offset = self.pad_tcp.offset
         self._calibration = None
 
     def calibration(self):
         if self._calibration is None:
             raise RuntimeError("fresh calibration required")
         return self._calibration
+
+    def flange_target(self, pose, cmd):
+        """Convert an OSC increment about the chosen work point to native EE."""
+        initial = rot(pose[3:])
+        delta = 0.3 * cmd[3:6]
+        target = WORK.T @ Rotation.from_rotvec(delta).as_matrix() @ WORK @ initial
+        position = pose[:3] + (
+            0.05 * WORK.T @ cmd[:3] + (initial - target) @ self.tcp_offset
+        )
+        if self.pad_tcp is not None:
+            self.pad_tcp.guard(
+                pose[:3], position, initial, target, np.linalg.norm(delta), self.origin[2]
+            )
+        return np.r_[position, quat(target)]
 
     def observation_target(self, frame, side, pads, tcp):
         """First lateral pose covering both fingers over their full public travel."""
@@ -129,7 +153,9 @@ class AlohaRig:
         pose = getattr(frame, side).ee_pose_wxyz
         other = frame.right if side == "left" else frame.left
         other_tcp = WORK @ (
-            other.ee_pose_wxyz[:3] + rot(other.ee_pose_wxyz[3:]) @ TIP - self.origin
+            other.ee_pose_wxyz[:3]
+            + rot(other.ee_pose_wxyz[3:]) @ self.tcp_offset
+            - self.origin
         )
         cloud = np.vstack(
             [tip + axis * end for tip, axis, _, limit in pads for end in (0.0, limit)]
@@ -180,11 +206,11 @@ class AlohaRig:
             "camera": (WORK @ (eye - self.origin)).tolist(),
             "wxyz": quat(WORK @ axes).tolist(),
             "span": float(span),
-            "wrist_offset": (TCP.T @ (mount - TIP)).tolist(),
+            "wrist_offset": (TCP.T @ (mount - self.tcp_offset)).tolist(),
             "wrist_wxyz": quat(TCP.T @ rotation).tolist(),
         }
         return {
-            "pos": WORK @ (pose[:3] + ee @ TIP - self.origin),
+            "pos": WORK @ (pose[:3] + ee @ self.tcp_offset - self.origin),
             "quat": Rotation.from_matrix(WORK @ ee @ TCP).as_quat(),
             "images": (square(head, span), square(wrist, 2 * np.tan(np.deg2rad(37.5)))),
         }
@@ -471,15 +497,7 @@ class Bridge:
             pose = arm.ee_pose_wxyz.copy()
             drive = arm.gripper_command
             if name == self.side:
-                initial = rot(pose[3:])
-                target = (
-                    WORK.T
-                    @ Rotation.from_rotvec(0.3 * cmd[3:6]).as_matrix()
-                    @ WORK
-                    @ initial
-                )
-                pose[:3] += 0.05 * WORK.T @ cmd[:3] + (initial - target) @ TIP
-                pose[3:] = quat(target)
+                pose = self.rig.flange_target(pose, cmd)
                 if cmd[6]:
                     drive = float(cmd[6] < 0)
             guard_pose(pose, self.rig.base, self.rig.reach[name])
@@ -526,6 +544,7 @@ def make_rua_policy(
     allow_unobserved_start=False,
     allow_camera_recovery=False,
     allow_instruction_arm=False,
+    use_pad_tcp=False,
     **session_options,
 ):
     from functools import partial
@@ -535,7 +554,7 @@ def make_rua_policy(
 
     from .aperture import Aperture
 
-    rig = AlohaRig(root)
+    rig = AlohaRig(root, use_pad_tcp=use_pad_tcp)
     bridge = Bridge(
         rig,
         side,
