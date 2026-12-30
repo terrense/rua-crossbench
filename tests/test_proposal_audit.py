@@ -45,6 +45,18 @@ def encode(events):
 
 
 class ProposalAuditTests(unittest.TestCase):
+    def test_retry_counts_calls_without_inventing_another_decision(self):
+        events = turn(0, "contact_refined", True)
+        retry = {"event": "contact_retry", "seq": 0}
+        events.insert(2, retry)
+        counts = totals(summarize(encode(events)))
+        self.assertEqual(counts["off_menu_retries"], 1)
+        self.assertEqual(counts["off_menu_proposals"], 1)
+        self.assertEqual(counts["off_menu_dispatched"], 1)
+        events.insert(2, retry)
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            summarize(encode(events))
+
     def test_visual_extra_is_not_an_off_menu_proposal(self):
         events = turn(0, "rim_2")
         events.append({"event": "observe", "seq": 1, "regions": 99})

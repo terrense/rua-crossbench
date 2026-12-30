@@ -8,7 +8,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
-from tools.check_live import QWEN3, ROOT, validate, validate_contacts
+from tools.check_live import (
+    QWEN3,
+    ROOT,
+    validate,
+    validate_contacts,
+    validate_goal_audit,
+)
 from tools.export_live import export, gym_activity, verify_gym_controls
 from tools.panda_coverage import coverage
 
@@ -53,6 +59,8 @@ class BatchExportTests(unittest.TestCase):
             "track_handoff_age": 1,
             "track_handoff_mm": [2, 10],
             "track_ambiguous": False,
+            "label_read_tick": 48,
+            "label_conflict": True,
         }
         events = [
             {"event": "begin", "horizon": 600, "turns": 6},
@@ -111,6 +119,18 @@ class BatchExportTests(unittest.TestCase):
 
 
 class PublicRecordTests(unittest.TestCase):
+    def test_goal_analysis_cannot_add_an_unobserved_grasp(self):
+        motions = [{"skill": "grasp"}, {"skill": "move"}]
+        report = {"status": "resolved", "grasps": [{"seq": 1, "verified": False}]}
+        validate_goal_audit(motions, report)
+        report["grasps"][0]["target_contact_at_close"] = True
+        with self.assertRaisesRegex(ValueError, "unverified grasp"):
+            validate_goal_audit(motions, report)
+        with self.assertRaisesRegex(ValueError, "goal coverage"):
+            validate_goal_audit([], report)
+        with self.assertRaisesRegex(ValueError, "goal abstention"):
+            validate_goal_audit(motions, {**report, "status": "abstained"})
+
     def test_gym_activity_distinguishes_gripper_from_arm(self):
         action = {
             "action.end_effector_position": [0] * 3,

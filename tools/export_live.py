@@ -85,7 +85,7 @@ def summarize(path):
                     "track_samples track_start_tick track_expired velocity_um_per_tick "
                     "track_age_ticks rejected_shift_um track_stale track_shift_exceeded "
                     "track_handoff_tick track_handoff_age track_handoff_mm track_ambiguous "
-                    "correction_mm finger_obstacle",
+                    "correction_mm finger_obstacle label_read_tick label_conflict",
                 )
             )
         elif kind == "observe":

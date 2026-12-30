@@ -95,5 +95,22 @@
     "trace_sha256": "192138734d53c5cf409978174a5fe5c7d47270c030da38d7efcef75d3535c8c9",
     "native_events_sha256": "3eebfa3bdcafdefdd4c86302847756cd240ff64dba19a691d3655ca4512aca63",
     "lifts": []
+  },
+  "rua17": {
+    "trace_sha256": "7967e6660a80f2d663d7b1a321e568ab7e93f023b1fde245000c72286bf37288",
+    "native_events_sha256": "642b4bc3d81fb5ec780088d6ed04b73a171624754d45e62fe4f73b85e5f40b11",
+    "lifts": [
+      {
+        "seq": 6,
+        "start_s": 8.3,
+        "end_s": 9.450000000000001,
+        "initial_gap_mm": 64,
+        "final_gap_mm": 64,
+        "hand_rise_mm": 200,
+        "max_logged_center_rise_mm": 199.64,
+        "centers": 10,
+        "samples": 24
+      }
+    ]
   }
 }

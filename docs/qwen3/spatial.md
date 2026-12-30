@@ -34,6 +34,25 @@ Each entry shows the native termination and the number of control commands.
 | 8 | [stopped · 300](episodes/lib32.json) |
 | 9 | [stopped · 276](episodes/lib33.json) |
 
+## What the fingers actually touched
+
+The [offline replay tool](../../tools/audit_libero_contacts.py) checks the ledger, trace and control hashes, native termination and measured motion endpoints before reporting diagnostics for a uniquely resolved binary goal. No goal predicate or contact data is available to the running policy. The replay uses the same initialization and original controls in a separate process. Matching endpoints cannot prove every intermediate simulator state was identical.
+
+In the main pass all ten goals resolved. Of **22 blocked descents**, fingers touched a different free body in 16 and no free body in 6. None recorded a target touch on descent. Fixed obstacles and missed samples are possible. Of nine final closing samples, three contacted the target and two did so bilaterally. These are snapshots at the end of the controller's closing phase.
+
+- [Task 0](lib24-contacts.json) had bilateral target contact throughout all 17 lift samples. Target rise peaked at 191.73 mm. It was the only success.
+- [Task 1](lib25-contacts.json) contacted both the target and another free body at closure. The target rose 187.19 mm, with no bilateral target contact during lift.
+- [Task 2](lib26-contacts.json) and [task 3](lib27-contacts.json) each lifted with a different body at closure. Neither touched the target during the lift. Both target rises measured 0 mm.
+- [Task 8](lib32-contacts.json) contacted the target bilaterally at closure. Its rise peaked at 15.02 mm before the aperture guard interrupted the lift. A small measured gap cannot establish a drop by itself.
+
+## Moving-object check on RUABench
+
+[Six decisions](episodes/rua17.json) on C-TR-01, warehouse, seed 0, with [RUA 3f21570](https://github.com/terrense/ros2-multimodal-robot-collab/tree/3f21570a0b73e6728bd054576005509c8c970d8f) and a 600-command policy limit. The earlier [interruption](episodes/rua16.json) occurred after 94 mm of tracked lateral correction. Here the sixth choice began following at skill tick 12, re-established the reference at tick 49 with a one-tick-old measurement and completed descent with 101 mm of correction along the motion axis. The gap stayed at 64 mm while the hand rose 200 mm. In [24 synchronized samples](lift-audit.json) the largest rise among ten logged centres was 199.64 mm.
+
+The requested number was **5**. A manual review of the public wrist view at control tick 130 shows **3** on the object under the hand. The native evaluator awarded no interception credit. The run stopped dispatching after 189 commands and the environment reached its 160 s limit. Score **0/100**. Gripper closure and co-motion cannot establish correct identity. The evaluator's private entity mapping is neither reconstructed nor used as an input.
+
+![Motion and vertical displacement during checked lifts](lift-audit.svg)
+
 ## Additional native checks
 
 [RoboCasa365](episodes/casa02.json) ran PickPlaceCounterToCabinet on the pretrain split with all six asset packages verified. Initial seed 0, 750 registered ticks, six decisions, 121 commands, native failure. The open hand entered the workspace from a height of 621 mm and reached 385 mm. The first descent was blocked and subsequent recovery failed. The gripper never received a close command. The earlier [kitchen run](episodes/casa01.json) used another task, so the two outcomes cannot measure improvement.

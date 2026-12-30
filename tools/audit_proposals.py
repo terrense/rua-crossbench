@@ -41,6 +41,9 @@ def decision_counts(seq, events):
     if not set(proposed) <= set(menu) or selected not in shortlist:
         raise ValueError("decision outside recorded choices")
     attempts = events.get("contacts", [])
+    retries = int("contact_retry" in events)
+    if len(attempts) > 1 or retries > len(attempts):
+        raise ValueError("invalid contact attempts")
     accepted = sum(attempts)
     if ("contact_refined" in shortlist) != bool(accepted):
         raise ValueError("contact admission mismatch")
@@ -63,6 +66,7 @@ def decision_counts(seq, events):
         "selected_picks": int(bool(kind)),
         "dispatched_picks": int(dispatched),
         "off_menu_proposals": len(attempts),
+        **({"off_menu_retries": retries} if retries else {}),
         "off_menu_accepted": accepted,
         "off_menu_dispatched": int(kind == "refined" and dispatched),
     }
@@ -75,7 +79,7 @@ def summarize(data):
     for line in data.splitlines():
         event = json.loads(line)
         kind = event["event"]
-        if kind not in {"observe", "decision", "dispatch", "contact_proposal"}:
+        if kind not in {"observe", "decision", "dispatch", "contact_proposal", "contact_retry"}:
             continue
         if event["seq"] != len(decisions):
             raise ValueError("unexpected decision sequence")
@@ -84,6 +88,8 @@ def summarize(data):
                 raise ValueError("missing contact admission")
             pending.setdefault("contacts", []).append(event["accepted"])
             continue
+        if kind == "contact_retry" and "contacts" in pending:
+            raise ValueError("late contact retry")
         if kind == "decision":
             kind = event["stage"]
             if kind not in {"proposal", "selection"}:

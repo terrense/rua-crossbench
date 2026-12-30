@@ -3,10 +3,11 @@
 import argparse
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 from .audit_proposals import totals
-from .check_live import require, validate
+from .check_live import require, validate, validate_contacts
 
 
 def read_sweep(path, tasks):
@@ -44,6 +45,12 @@ def read_sweep(path, tasks):
                 decision["off_menu_dispatched"] <= decision["dispatched_picks"],
                 "off-menu dispatch",
             )
+            retries = decision.get("off_menu_retries", 0)
+            requested = decision["off_menu_proposals"]
+            calls = sum(
+                c["stage"] == "contact" and c["seq"] == seq for c in trace["calls"]
+            )
+            require(0 <= retries <= requested and calls == requested + retries, "contact calls")
         decisions.extend(sequence)
         trial = row["trial"]
         key = trial["task_id"]
@@ -80,18 +87,51 @@ def compare(paths, tasks):
     return sweeps
 
 
+def contact_totals(folder, table):
+    """Keep physical evidence separate from command and selection counts."""
+    counts = Counter()
+    for name, _, _ in table.values():
+        episode = json.loads((folder / "episodes" / f"{name}.json").read_bytes())
+        report = json.loads((folder / f"{name}-contacts.json").read_bytes())
+        validate_contacts(episode, report)
+        goal = report["goal_audit"]
+        counts[goal["status"]] += 1
+        for item in goal["grasps"]:
+            if not item["verified"]:
+                counts["unverified"] += 1
+                continue
+            counts["grasp"] += 1
+            if item["blocked_descent"]:
+                counts["blocked"] += 1
+                target = item["descent_touched_target"]
+                other = item["descent_touched_other"]
+                key = ("target" if target else "") + ("_other" if other else "")
+                counts["blocked_" + (key.strip("_") or "neither")] += 1
+            if item["target_contact_at_close"] is not None:
+                counts["close"] += 1
+                counts["target_at_close"] += item["target_contact_at_close"]
+                counts["target_bilateral_at_close"] += item["target_bilateral_at_close"]
+            if item["lift_samples"]:
+                counts["lift_attempted"] += 1
+                counts["target_at_lift_end"] += item["target_contact_at_lift_end"]
+    return dict(counts)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reports", type=Path, nargs="+")
     parser.add_argument("--tasks", type=int, required=True)
+    parser.add_argument("--contacts", action="store_true", help="Check and count replay evidence")
     args = parser.parse_args()
     runs = compare(args.reports, args.tasks)
-    for _, rev, table in runs:
+    for path, (_, rev, table) in zip(args.reports, runs, strict=True):
         print(
             rev[:7],
             sum(end == "success" for _, end, _ in table.values()),
             "/",
             len(table),
         )
+        if args.contacts:
+            print(json.dumps(contact_totals(path.parent, table), sort_keys=True))
     for task in range(args.tasks):
         print(task, *[" ".join(map(str, table[task])) for _, _, table in runs])
