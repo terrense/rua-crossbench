@@ -1,10 +1,12 @@
 # RUA CrossBench
 
-[Qwen3-1.7B 本地复测](docs/qwen3/README.md) · [逐局结果](docs/qwen3/episodes.csv) · [抬升与物体位移核验](docs/qwen3/lift-audit.json)
+[Qwen3-1.7B 本地复测](docs/qwen3/README.md) · [抓取复测与失败分析](docs/qwen3/retest.md) · [逐局结果](docs/qwen3/episodes.csv) · [抬升与物体位移核验](docs/qwen3/lift-audit.json)
 
-[完整 RUA 跨环境复测](docs/live-rua/README.md) · [逐局记录](docs/live-rua/episodes.csv) · [复现协议](docs/live-rua/PROTOCOL.md) · [夹持曲线](docs/live-rua/lift-profile.svg)
+本轮使用本地 Qwen3-1.7B。RUA `1bddfbc` 在 LIBERO Spatial 的 3 个条件中通过 2 个，均为任务 0 的不同初态。任务 1 搬运时未能到达放置点。robosuite Lift 在第 54 步成功。RUABench 仍为 0/100，[RoboCasa365 首局](docs/qwen3/episodes/casa01.json) 也未通过。各环境使用的提交、决策预算和原生结果见[配对记录](docs/qwen3/retest.md)。这些是本地开发样本，未提交官方排名。
 
-默认配置 [RUA 3ee5e7d](https://github.com/terrense/ros2-multimodal-robot-collab/tree/3ee5e7dbab4ef4533730c73c7c00a4c394740264) 的本地开发样本中，RUABench C-TR-01 离线得分为 0/100，LIBERO Spatial 通过 0/2，robosuite Lift 通过 2/2。抬升高度达标后仍可能失去夹持，未提交官方成绩。
+[早期完整 RUA 跨环境复测](docs/live-rua/README.md) · [逐局记录](docs/live-rua/episodes.csv) · [复现协议](docs/live-rua/PROTOCOL.md) · [夹持曲线](docs/live-rua/lift-profile.svg)
+
+早期配置 [RUA 3ee5e7d](https://github.com/terrense/ros2-multimodal-robot-collab/tree/3ee5e7dbab4ef4533730c73c7c00a4c394740264) 的本地开发样本中，RUABench C-TR-01 离线得分为 0/100，LIBERO Spatial 通过 0/2，robosuite Lift 通过 2/2。抬升高度达标后仍可能失去夹持，未提交官方成绩。
 
 ## 2026-12-29 · 本地 Qwen 与 RUA 的 32 局配对消融
 

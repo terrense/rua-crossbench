@@ -4,7 +4,13 @@
 
 These are local development runs. No submission, hosted evaluation or aggregate leaderboard estimate is implied. The trial unit is one task, initial condition, policy revision and execution mode. A repeated seed across revisions is a paired diagnostic, not additional coverage.
 
-## Paired development runs
+## Latest paired retests
+
+[Matched outcomes, contact checks and failures](retest.md) · [Full RUA change set](https://github.com/terrense/ros2-multimodal-robot-collab/pull/15)
+
+LIBERO spatial 0, trial 0 first reached native success in this series after 130 control ticks on revision `c3ebe9f`. A second task and a different initialization both failed on that revision. Read the retest table for the additional conditions and revisions. The episode index covers both series.
+
+## Initial paired development runs
 
 These 24 episodes cover two RUABench conditions, two LIBERO conditions and three robosuite initializations. Columns change the RUA revision. A dash means no run. Entries for Lift give the tick of native success in seed order. Other cells report the native score or success flag.
 
@@ -44,7 +50,7 @@ export RUA_MODEL_NAME=Qwen3-1.7B-Q8_0
 export RUA_MAX_TURNS=6
 ```
 
-The Linux clients used a loopback relay to that same Windows service. Use the [live runner conventions](../../bench/live/) for CLIP and per-episode directories. The RUABench driver takes the model name and URL as command-line arguments. Each trial gets six high-level choices, a 600-tick control ceiling on RUABench and LIBERO, and 200 ticks on robosuite. The full native RUABench clock runs independently after the policy stops. Native token coverage is reported as recorded and can be partial.
+The Linux clients used a loopback relay to that same Windows service. Use the [live runner conventions](../../bench/live/) for CLIP and per-episode directories. The RUABench driver takes the model name and URL as command-line arguments. The first RoboCasa365 arm run follows the registered 450-tick horizon and the same six-decision limit. The standard local protocol allows six high-level choices (ten for the separate lib20 budget diagnostic), a 600-tick control ceiling on RUABench and LIBERO, and 200 ticks on robosuite. The full native RUABench clock runs independently after the policy stops. Native token coverage is reported as recorded and can be partial.
 
 ## Failure analysis
 
@@ -62,7 +68,7 @@ The finger obstruction check stopped the final transit of `rua11`. It did not pr
 
 In `rua13` the language query identified both roles. The fifth choice followed an obstructed transit. At proposal time both visual matches were uncertain. The wrist observation at tick 240 showed a handle of the receiving container between the fingers. Aperture had plateaued at 33 mm, then fell to 2 mm as the hand rose 49 mm. Maximum rise among the 10 logged entity centres was 0.00 mm.
 
-A follow-up check held the language roles distinct and the subject unresolved on four saved public frames. The new veto removed zero of seven grasp proposals at each of ticks 100 and 150. It removed nine of nine at 160 and six of six at 170, including the handle pinch. This can defer a valid grasp if another region is obstructed. These are offline menu checks only. No score is attributed to this change.
+A follow-up check held the language roles distinct and the subject unresolved on four saved public frames. The new veto removed zero of seven grasp proposals at each of ticks 100 and 150. It removed nine of nine at 160 and six of six at 170, including the handle pinch. This can defer a valid grasp if another region is obstructed. These four checks were offline. The [native follow-up](retest.md) evaluates the merged guard, with no isolated attribution to the veto.
 
 ### LIBERO contact replay
 

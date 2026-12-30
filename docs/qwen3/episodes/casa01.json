@@ -1,0 +1,443 @@
+{
+  "id": "casa01",
+  "benchmark": "RoboCasa365",
+  "submitted": false,
+  "rua": "97907d5e06ec4400c38e6471c63bf6edabfd1abf",
+  "driver": "c5c95674b0c3975e1749c04ca5adbf786ce1a27a",
+  "model": "Qwen3-1.7B-Q8_0",
+  "weights_sha256": "0fad595ab9c88f3e99395ba9ef904266aa375b3e098357d7ff366e0f187105e1",
+  "trial": {
+    "suite": "robocasa365",
+    "task_id": "OpenToasterOvenDoor",
+    "trial": 0,
+    "seed": 0,
+    "horizon": 450,
+    "split": "pretrain",
+    "registry_horizon": 450,
+    "development_cap": false,
+    "robocasa": "1.0.1"
+  },
+  "native": {
+    "steps": 72,
+    "end": "stopped",
+    "success": false
+  },
+  "source_sha256": "e49c4cc4ad6364484162b0fee677e0c9d19ebd5436a4900155baf3732e3cc601",
+  "command_counts": {
+    "arm_commands": 0,
+    "base_commands": 0,
+    "jaw_switches": 0
+  },
+  "controls_sha256": "2cbb80315567f7605baff3778ade33b429edc8b5be9331d60bcf182ffc6b672e",
+  "trace": {
+    "horizon": 450,
+    "turns": 6,
+    "sha256": "6bae44ac947c151d9b7818d5db14231dcc88473682d3b44251f26bed587af7ad",
+    "calls": [
+      {
+        "seq": 0,
+        "stage": "language",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 64,
+        "output_tokens": 25,
+        "seconds": 2.3132
+      },
+      {
+        "seq": 0,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 204,
+        "output_tokens": 13,
+        "seconds": 1.9562
+      },
+      {
+        "seq": 0,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 341,
+        "output_tokens": 9,
+        "seconds": 3.0023
+      },
+      {
+        "seq": 1,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 259,
+        "output_tokens": 17,
+        "seconds": 2.4676
+      },
+      {
+        "seq": 1,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 396,
+        "output_tokens": 7,
+        "seconds": 2.6608
+      },
+      {
+        "seq": 2,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 258,
+        "output_tokens": 17,
+        "seconds": 2.3216
+      },
+      {
+        "seq": 2,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 395,
+        "output_tokens": 7,
+        "seconds": 2.6532
+      },
+      {
+        "seq": 3,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 258,
+        "output_tokens": 17,
+        "seconds": 2.3135
+      },
+      {
+        "seq": 3,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 395,
+        "output_tokens": 7,
+        "seconds": 2.5123
+      },
+      {
+        "seq": 4,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 258,
+        "output_tokens": 17,
+        "seconds": 2.6665
+      },
+      {
+        "seq": 4,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 395,
+        "output_tokens": 7,
+        "seconds": 2.8741
+      },
+      {
+        "seq": 5,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 258,
+        "output_tokens": 17,
+        "seconds": 2.7619
+      },
+      {
+        "seq": 5,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 395,
+        "output_tokens": 7,
+        "seconds": 2.5914
+      }
+    ],
+    "steps": [
+      {
+        "skill": "open",
+        "status": "reached",
+        "stage": "open",
+        "steps": 12,
+        "stage_steps": {
+          "open": 12
+        },
+        "error_mm": [
+          0,
+          0,
+          0
+        ],
+        "opening_mm": 78,
+        "orientation_error_mrad": 251,
+        "jaw": {
+          "start_mm": 41,
+          "target_mm": 70,
+          "tolerance_mm": 2,
+          "samples_mm": [
+            43,
+            47,
+            53,
+            60,
+            67,
+            72,
+            75,
+            76,
+            77,
+            77,
+            78,
+            78
+          ],
+          "tracking": "reached"
+        },
+        "identity": null,
+        "visual_carried": false
+      },
+      {
+        "skill": "open",
+        "status": "reached",
+        "stage": "open",
+        "steps": 12,
+        "stage_steps": {
+          "open": 12
+        },
+        "error_mm": [
+          0,
+          0,
+          0
+        ],
+        "opening_mm": 79,
+        "orientation_error_mrad": 251,
+        "jaw": {
+          "start_mm": 78,
+          "target_mm": 70,
+          "tolerance_mm": 2,
+          "samples_mm": [
+            78,
+            78,
+            78,
+            78,
+            78,
+            78,
+            78,
+            78,
+            79,
+            79,
+            79,
+            79
+          ],
+          "tracking": "reached"
+        },
+        "identity": null,
+        "visual_carried": false
+      },
+      {
+        "skill": "open",
+        "status": "reached",
+        "stage": "open",
+        "steps": 12,
+        "stage_steps": {
+          "open": 12
+        },
+        "error_mm": [
+          0,
+          0,
+          0
+        ],
+        "opening_mm": 79,
+        "orientation_error_mrad": 251,
+        "jaw": {
+          "start_mm": 79,
+          "target_mm": 70,
+          "tolerance_mm": 2,
+          "samples_mm": [
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79
+          ],
+          "tracking": "reached"
+        },
+        "identity": null,
+        "visual_carried": false
+      },
+      {
+        "skill": "open",
+        "status": "reached",
+        "stage": "open",
+        "steps": 12,
+        "stage_steps": {
+          "open": 12
+        },
+        "error_mm": [
+          0,
+          0,
+          0
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 251,
+        "jaw": {
+          "start_mm": 79,
+          "target_mm": 70,
+          "tolerance_mm": 2,
+          "samples_mm": [
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            79,
+            80,
+            80,
+            80
+          ],
+          "tracking": "reached"
+        },
+        "identity": null,
+        "visual_carried": false
+      },
+      {
+        "skill": "open",
+        "status": "reached",
+        "stage": "open",
+        "steps": 12,
+        "stage_steps": {
+          "open": 12
+        },
+        "error_mm": [
+          0,
+          0,
+          0
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 251,
+        "jaw": {
+          "start_mm": 80,
+          "target_mm": 70,
+          "tolerance_mm": 2,
+          "samples_mm": [
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80
+          ],
+          "tracking": "reached"
+        },
+        "identity": null,
+        "visual_carried": false
+      },
+      {
+        "skill": "open",
+        "status": "reached",
+        "stage": "open",
+        "steps": 12,
+        "stage_steps": {
+          "open": 12
+        },
+        "error_mm": [
+          0,
+          0,
+          0
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 251,
+        "jaw": {
+          "start_mm": 80,
+          "target_mm": 70,
+          "tolerance_mm": 2,
+          "samples_mm": [
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80
+          ],
+          "tracking": "reached"
+        },
+        "identity": null,
+        "visual_carried": false
+      }
+    ],
+    "views": [
+      {
+        "seq": 0,
+        "regions": 0,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 0,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 1,
+        "regions": 0,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 0,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 2,
+        "regions": 0,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 0,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 3,
+        "regions": 0,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 0,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 4,
+        "regions": 0,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 0,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 5,
+        "regions": 0,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 0,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 6,
+        "regions": 0,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 0,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      }
+    ],
+    "loop": {
+      "reason": "budget_turns",
+      "receipts": 6
+    },
+    "remaining": 378
+  }
+}

@@ -26,7 +26,9 @@ def validate(record):
     require(
         record["submitted"] is False and sha(record["source_sha256"]), "local record"
     )
-    require(b in ("RUABench", "LIBERO", "robosuite"), "unknown benchmark")
+    require(
+        b in ("RUABench", "LIBERO", "robosuite", "RoboCasa365"), "unknown benchmark"
+    )
     if record["model"] in {"q4_k_m", QWEN3}:
         require(sha(record["rua"], 40) and sha(record["driver"], 40), "revision")
         if record["model"] == QWEN3:
@@ -64,9 +66,34 @@ def validate(record):
         if native["end"] == "error":
             require(native["success"] is None and native["error"], "error score")
             return "invalid", ""
-        require(
-            native["end"] in {"success", "stopped", "horizon"}, "native termination"
-        )
+        endings = {"success", "stopped", "horizon"}
+        if b == "RoboCasa365":
+            endings.update(("terminated", "truncated"))
+            counts = record.get("command_counts", {})
+            for field in ("arm_commands", "base_commands", "jaw_switches"):
+                require(
+                    type(counts.get(field)) is int
+                    and 0
+                    <= counts[field]
+                    <= native["steps"] - int(field == "jaw_switches"),
+                    "Gym commands",
+                )
+            require(
+                trial["suite"] == "robocasa365"
+                and trial["robocasa"] == "1.0.1"
+                and trial["split"] in {"pretrain", "target"}
+                and 0 < native["steps"] <= trial["horizon"] <= trial["registry_horizon"]
+                and trial["development_cap"]
+                is (trial["horizon"] < trial["registry_horizon"]),
+                "Gym trial",
+            )
+            if native["end"] in {"horizon", "stopped"}:
+                require(
+                    (native["end"] == "horizon")
+                    == (native["steps"] == trial["horizon"]),
+                    "Gym horizon",
+                )
+        require(native["end"] in endings, "native termination")
         require(native["success"] is (native["end"] == "success"), "success mismatch")
         require(sha(record["controls_sha256"]), "controls")
         verdict, score = native["end"], int(native["success"])
@@ -97,6 +124,38 @@ def validate(record):
                 sum(action["stage_steps"].values()) == action["steps"],
                 "motion breakdown",
             )
+        if "track_start_tick" in action:
+            start = action["track_start_tick"]
+            require(
+                type(start) is int
+                and 0 <= start <= action["steps"]
+                and action.get("track_samples", 0) >= 5
+                and action["skill"] == "grasp"
+                and action["stage_steps"].get("transit", 0) > 0,
+                "invalid transit tracking evidence",
+            )
+        if {
+            "track_age_ticks",
+            "rejected_shift_um",
+            "track_stale",
+            "track_shift_exceeded",
+        } & action.keys():
+            age, shift = action.get("track_age_ticks"), action.get("rejected_shift_um")
+            require(
+                action.get("track_expired") is True
+                and action.get("status") == "blocked"
+                and type(age) is int
+                and 0 <= age <= action["steps"]
+                and type(shift) is int
+                and shift >= 0
+                and action.get("track_stale") is (age > 18)
+                and type(action.get("track_shift_exceeded")) is bool
+                and (
+                    shift == 95000 or action["track_shift_exceeded"] is (shift > 95000)
+                )
+                and (action["track_stale"] or action["track_shift_exceeded"]),
+                "invalid tracking stop",
+            )
         if "jaw" in action:
             stage = "close" if action["jaw"]["target_mm"] == 0 else "open"
             require(
@@ -106,8 +165,10 @@ def validate(record):
             if "settle_steps" in action["jaw"]:
                 extra = action["jaw"]["settle_steps"]
                 require(
-                    stage == "close" and action["skill"] == "grasp"
-                    and type(extra) is int and 1 <= extra <= 5
+                    stage == "close"
+                    and action["skill"] == "grasp"
+                    and type(extra) is int
+                    and 1 <= extra <= 5
                     and action["stage_steps"][stage] == 13 + extra,
                     "unaccounted settling ticks",
                 )
@@ -142,7 +203,8 @@ def validate_contacts(record, report):
     )
     motions = record["trace"]["steps"]
     expected = {
-        seq: step for seq, step in enumerate(motions, 1)
+        seq: step
+        for seq, step in enumerate(motions, 1)
         if step.get("stage_steps", {}).get("lift")
     }
     require(
@@ -157,7 +219,8 @@ def validate_contacts(record, report):
         require(
             item["lift_samples"] == ticks
             and abs(item["gap_at_close_mm"] - step["lift_z_gap_mm"][0][1]) <= 1
-            and type(matched) is int and 0 <= matched <= ticks
+            and type(matched) is int
+            and 0 <= matched <= ticks
             and (not matched or item["both_on_same_body_at_close"])
             and (not item["retained_bilateral_contact_at_lift_end"] or matched >= 2),
             "contact measurements",
@@ -198,7 +261,9 @@ def index(root=ROOT, *, model=None):
             require(record["model"] == model, "mixed model series")
             contacts = root / f"{file.stem}-contacts.json"
             if contacts.exists():
-                validate_contacts(record, json.loads(contacts.read_text(encoding="utf8")))
+                validate_contacts(
+                    record, json.loads(contacts.read_text(encoding="utf8"))
+                )
             weights = weights or record["weights_sha256"]
             require(record["weights_sha256"] == weights, "mixed model weights")
             trial = record["trial"]

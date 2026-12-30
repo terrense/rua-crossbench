@@ -1,0 +1,21 @@
+{
+  "controls_sha256": "7c56f000f3440ee30aa270967c400f093e45a9469d9c69b280fd2fab3c688292",
+  "checked_motion_endpoints": 6,
+  "lifts": [
+    {
+      "seq": 3,
+      "lift_samples": 19,
+      "gap_at_close_mm": 20,
+      "hand_rise_mm": 200.27,
+      "finger_sides_at_close": 2,
+      "both_on_same_body_at_close": false,
+      "max_rise_of_touched_bodies_mm": 199.87,
+      "bilateral_samples_in_lift": 0,
+      "retained_bilateral_contact_at_lift_end": false,
+      "post_lift_ticks_before_open_or_end": 53,
+      "terminal_gap_before_open_or_end_mm": 14,
+      "bilateral_contact_before_open_or_end": false,
+      "terminal_rise_before_open_or_end_mm": 193.81
+    }
+  ]
+}
