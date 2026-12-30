@@ -1,5 +1,6 @@
 """Check internal consistency of redacted live records, without scoring simulators."""
 
+import argparse
 import json
 import math
 import re
@@ -78,14 +79,109 @@ def check(record, name):
         require(reported == spent, "control totals")
 
 
+def check_interruption(row):
+    """Check the exported recovery timeline independently of task verdicts."""
+    require(
+        row["status"] == "unscored"
+        and row["episodes_verified"] == 0
+        and row["successes"] is None
+        and row["official_score"] is None
+        and row["official_submission"] is False
+        and row["measured_opening"] is False,
+        "mislabelled camera interruption",
+    )
+    require(0 < row["commands"] <= row["horizon"], "command count")
+    require(len(row["attempts"]) == row["recovery_steps"], "recovery count")
+    last = tick = 0
+    bursts = []
+    for sample in row["attempts"]:
+        n, k = sample["command"], sample["tick"]
+        require(last < n <= row["commands"] and 1 <= k <= 7, "out of order")
+        if k == 1:
+            bursts.append(1)
+        else:
+            require(tick + 1 == k and last + 1 == n, "missing recovery control")
+            bursts[-1] = k
+        last, tick = n, k
+        control = sample["osc"]
+        require(
+            len(control) == 7
+            and all(math.isfinite(v) for v in control)
+            and control[-1] == 0
+            and math.hypot(*control[:3]) * 0.05 <= 0.0100001
+            and math.hypot(*control[3:6]) * 0.3 <= 0.0550001,
+            "recovery motion limit",
+        )
+        if sample["source"] == "occluded":
+            require(sample["gap_mm"] is None, "imputed gap")
+        else:
+            require(
+                sample["source"] == "two_view_rgb_estimate"
+                and 0 <= sample["gap_mm"] <= 96,
+                "invalid optical gap",
+            )
+    confirmed = [e["ticks"] for e in row["confirmed"]]
+    require(
+        confirmed == bursts or (last == row["commands"] and confirmed == bursts[:-1]),
+        "inconsistent recovery confirmation",
+    )
+
+
+def coverage(rows):
+    """Report task identities separately from episode counts across revisions."""
+    groups = {}
+    for row in rows:
+        task, native = row["trial"], row["native"]
+        key = task["task"] if "task" in task else (task["suite"], task["task_id"])
+        success = (
+            native["status"] == "success"
+            if row["benchmark"] == "RUABench"
+            else native["success"]
+        )
+        groups.setdefault(row["benchmark"], []).append((key, success))
+    return {
+        name: {
+            "scored": len(entries),
+            "distinct_tasks": len({k for k, _ in entries}),
+            "successes": sum(ok for _, ok in entries),
+            "distinct_tasks_with_success": len({k for k, ok in entries if ok}),
+        }
+        for name, entries in sorted(groups.items())
+    }
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--coverage", action="store_true")
+    args = parser.parse_args()
     files = sorted(ROOT.glob("*.json"))
     require(files, "missing records")
+    records = {}
     for file in files:
         try:
-            check(json.loads(file.read_bytes()), file.stem)
+            row = json.loads(file.read_bytes())
+            check(row, file.stem)
+            require(row["source_sha256"] not in records, "duplicate source")
+            records[row["source_sha256"]] = row
         except (ValueError, KeyError, TypeError) as error:
             raise ValueError(f"{file.name}: {error}") from error
+    interruptions = sorted((ROOT.parent / "diagnostics").glob("twin*.json"))
+    for file in interruptions:
+        try:
+            check_interruption(json.loads(file.read_bytes()))
+        except (ValueError, KeyError, TypeError) as error:
+            raise ValueError(f"{file.name}: {error}") from error
+    if args.coverage:
+        print(
+            json.dumps(
+                {
+                    "local_cross_revision": coverage(records.values()),
+                    "separate_unscored_twin_diagnostics": len(interruptions),
+                },
+                indent=2,
+            )
+        )
+        return
     print(
         f"Checked {len(files)} local receipts. No simulator rerun or suite aggregate."
     )
