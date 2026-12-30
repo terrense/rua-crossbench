@@ -11,7 +11,7 @@ import uuid
 from collections import Counter
 from pathlib import Path
 
-from bench.live._sweep import coverage, execute, key, outcome
+from bench.live._sweep import coverage, execute, key, outcome, with_prior_coverage
 
 SUITES = ("libero_spatial", "libero_object", "libero_goal", "libero_10", "libero_90")
 
@@ -172,6 +172,7 @@ def main():
     p.add_argument("--horizon", type=int, default=600)
     p.add_argument("--timeout", type=int, default=1800)
     p.add_argument("--limit", type=int)
+    p.add_argument("--prior-coverage", type=Path)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--retry-errors", action="store_true")
     p.add_argument("--plan-only", action="store_true")
@@ -197,6 +198,7 @@ def main():
         "timeout": args.timeout,
         "jobs": jobs,
     }
+    header = with_prior_coverage(header, args.prior_coverage)
     print(json.dumps(report(header, {})), flush=True)
     if not args.plan_only:
         result = execute(args, header, worker, report)

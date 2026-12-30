@@ -22,6 +22,7 @@ async def serve(args):
         side=args.side,
         horizon=args.horizon,
         allow_rgb_estimate=args.allow_rgb_estimate,
+        **({"allow_unobserved_start": True} if args.allow_unobserved_start else {}),
     )
     endpoint = Endpoint(policy, run / "commands.jsonl")
     server = PolicyServer(
@@ -44,9 +45,14 @@ def main():
     parser.add_argument("--port", type=int, default=19274)
     parser.add_argument("--horizon", type=int, required=True)
     parser.add_argument("--allow-rgb-estimate", action="store_true")
+    parser.add_argument("--allow-unobserved-start", action="store_true")
     args = parser.parse_args()
     if not 1 <= args.port <= 65535 or args.horizon < 1:
         parser.error("invalid port or horizon")
+    if args.allow_unobserved_start and (
+        args.platform != "robotwin" or not args.allow_rgb_estimate
+    ):
+        parser.error("unobserved start requires RoboTwin with --allow-rgb-estimate")
     asyncio.run(serve(args))
 
 

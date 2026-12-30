@@ -56,6 +56,10 @@ def keep(d, names):
 # exception from another component could contain paths or prompt fragments.
 REJECTION_CODES = {
     "translation needs 4 to 110 mm and zero yaw": "translation_arguments",
+    "translation needs 4 to 60 mm and zero yaw": "contact_translation_arguments",
+    "same stalled direction": "stalled_direction",
+    "repeated vertical stop": "repeated_descent",
+    "redundant jaw command": "redundant_jaw",
     "this tool requires zero offsets": "nonzero_offsets",
     "turn needs zero translation and 5 to 30 degrees in either direction": "turn_arguments",
     "ambiguous contact or finger clearance": "contact_clearance",
@@ -77,6 +81,10 @@ def summarize(path):
     trace["steps"] = []
     for row in events:
         kind = row["event"]
+        if kind == "queries":
+            intent = (row.get("phrases") or {}).get("intent")
+            if intent in ("lift", "pull", "push", "rotate", "other"):
+                trace["contact_intent"] = intent
         if kind == "inference":
             trace["calls"].append(
                 keep(row, "seq stage model input_tokens output_tokens seconds")
@@ -94,7 +102,10 @@ def summarize(path):
         elif kind == "dispatch":
             if row["seq"] != len(trace["steps"]):
                 raise ValueError("action sequence")
-            trace["steps"].append({"skill": row["action"]["skill"]})
+            dispatched = {"skill": row["action"]["skill"]}
+            if row["action"].get("args", {}).get("lift") == 0:
+                dispatched["lift_requested"] = False
+            trace["steps"].append(dispatched)
         elif kind == "motion":
             action = trace["steps"][row["seq"] - 1]
             if action["skill"] != row["receipt"]["skill"]:
@@ -107,7 +118,7 @@ def summarize(path):
                     "status stage steps stage_steps error_mm opening_mm "
                     "orientation_error_mrad jaw transport_gap_lost guarded_move min_gap_mm "
                     "extended_descent extended_lift extended_transit lift_z_gap_mm ramped_lift "
-                    "lift_brake_at_mm lift_brake_steps lift_hold_samples "
+                    "lift_brake_at_mm lift_brake_steps lift_hold_samples contact_only contact_lost "
                     "thin_load_brakes transit_eta_steps track_recovered track_rejected_obstacle "
                     "track_samples track_start_tick track_expired velocity_um_per_tick "
                     "track_age_ticks rejected_shift_um track_stale track_shift_exceeded "

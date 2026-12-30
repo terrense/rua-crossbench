@@ -19,7 +19,7 @@ from collections import Counter
 from pathlib import Path
 from typing import NamedTuple
 
-from ._sweep import coverage, execute, key, outcome
+from ._sweep import coverage, execute, key, outcome, with_prior_coverage
 
 VERSION = "1.4.0"
 
@@ -296,6 +296,7 @@ def parse(argv):
     parser.add_argument("--plan-only", action="store_true")
     parser.add_argument("--verify-native", action="store_true")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--prior-coverage", type=Path)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--retry-errors", action="store_true")
     args = parser.parse_args(argv)
@@ -308,7 +309,7 @@ def main(argv=None):
     args = parse(argv)
     if args.verify_native:
         print(json.dumps({"native_single_arm": verify_native()}))
-    header = plan(args)
+    header = with_prior_coverage(plan(args), args.prior_coverage)
     if args.plan_only:
         blocked = {
             key(j): dict(j, end="blocked", success=None)

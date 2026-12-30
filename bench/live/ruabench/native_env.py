@@ -363,7 +363,7 @@ def compat(dest):
     return fingerprint(tree(dest))
 
 
-def local_model(url, name, max_turns, horizon=600):
+def local_model(url, name, max_turns, horizon=600, empty_view_hold_steps=0):
     endpoint = re.fullmatch(
         r"http://127\.0\.0\.1:([1-9][0-9]{0,4})/v1/chat/completions", url
     )
@@ -375,11 +375,16 @@ def local_model(url, name, max_turns, horizon=600):
     )
     require(type(max_turns) is int and max_turns > 0, "Invalid turn limit")
     require(type(horizon) is int and horizon > 0, "Invalid control horizon")
+    require(
+        type(empty_view_hold_steps) is int and 0 <= empty_view_hold_steps < horizon,
+        "Invalid empty-view budget",
+    )
     return {
         "url": url,
         "name": name,
         "max_turns": max_turns,
         "control_horizon": horizon,
+        **({"empty_view_hold_steps": empty_view_hold_steps} if empty_view_hold_steps else {}),
     }
 
 
@@ -412,6 +417,7 @@ def child_env(root, model, clip):
         RUA_MODEL_NAME=model["name"],
         RUA_MAX_TURNS=str(model["max_turns"]),
         RUA_CONTROL_HORIZON=str(model["control_horizon"]),
+        RUA_EMPTY_VIEW_HOLD_STEPS=str(model.get("empty_view_hold_steps", 0)),
     )
     if clip is not None:
         env["RUA_CLIP_DIR"] = str(clip.resolve(strict=True))

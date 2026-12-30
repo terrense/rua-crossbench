@@ -24,6 +24,15 @@ if UPSTREAM is not None:
 
 
 class LocalChecks(unittest.TestCase):
+    def test_optional_empty_view_budget_is_bound_to_the_model(self):
+        baseline = local_model(DEFAULT_URL, "local", 6)
+        self.assertNotIn("empty_view_hold_steps", baseline)
+        updated = local_model(DEFAULT_URL, "local", 6, 600, 120)
+        self.assertEqual(updated, dict(baseline, empty_view_hold_steps=120))
+        for bad in (-1, True, 10.5, 600, 601):
+            with self.assertRaisesRegex(ValueError, "empty-view"):
+                local_model(DEFAULT_URL, "local", 6, 600, bad)
+
     def test_all_panda_budgets_from_public_configuration(self):
         if UPSTREAM is None:
             self.skipTest("Set RUABENCH_HOME to check public native budgets")

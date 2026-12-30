@@ -6,6 +6,22 @@ The adapter targets [RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin/tre
 and its [XPolicyLab](https://github.com/XPolicyLab/XPolicyLab/tree/e17e8b0934d193374a1aa16d90c9f0c64ca46d2e)
 client. Run the CPU tests from the CrossBench root with NumPy and pytest.
 
+### Acquiring a view of the fingers
+
+The optional `--allow-unobserved-start` flag requires `--platform robotwin` and
+`--allow-rgb-estimate`. The default refuses action without independent visual
+evidence for both fingers. With both flags enabled, a Session may initially
+receive `opening=None`, `opening_source="unobserved"` and an
+`observation_target` in workspace metres. The target projects both public
+finger models over their full travel into the calibrated head camera.
+
+Before the first estimate, only lateral motion towards the centre is allowed,
+above 0.18 m with orientation and gripper targets held. The guard limits each
+step to 25 mm, travel to 240 mm and the probe to 20 steps. X or Z drift above
+8 mm aborts the probe. An observed opening remains a visual estimate. Losing
+either finger after an estimate ends the trial. The endpoint logs null for
+an unknown gap and always records `measured_opening=false`.
+
 ```sh
 python -m pytest -q bench/live/robotwin
 ```
@@ -53,3 +69,23 @@ The default probe validates the three views and converts both command vectors.
 Add `--apply-hold` to send the current setpoints once and read a second frame.
 The counter confirms command consumption only. This diagnostic skips episode
 selection and expert feasibility checks and never records a task outcome.
+
+### Starting with fingers outside the image
+
+The simulated bridge accepts `allow_unobserved_start=True` only with
+`allow_rgb_estimate=True`. If the initial gap is missing, a calibrated
+target brings both projected finger meshes into the head view. An early
+silhouette at the border is insufficient. Within 6 mm of the target, the
+bridge requires two consecutive RGB estimates agreeing within 3 mm per
+finger. Up to three stationary commands may be used for confirmation.
+These count toward the 20-command startup limit and the episode budget.
+The pose, orientation and both gripper targets remain unchanged during
+confirmation. The gap remains null until both estimates agree. Once the
+planner takes over, a missing estimate interrupts execution.
+
+If exactly one fingertip is missing, the estimator may check a second
+contour on the same rigid moving finger. It projects the slider geometry
+from the published prismatic link into the current images. It retains the
+same support and score thresholds as the pad detector, rejects conflicting
+views, and never copies the other finger extension or a previous gap.
+This remains an RGB estimate without independent physical ground truth.

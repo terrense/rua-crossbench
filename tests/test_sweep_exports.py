@@ -117,3 +117,27 @@ class TestSweepExports(unittest.TestCase):
             self.assertEqual(report["steps"][0]["lift_brake_at_mm"], [50, 31])
             self.assertEqual(report["steps"][0]["lift_brake_steps"], 4)
             self.assertEqual(report["steps"][0]["status"], "empty_closure")
+
+    def test_report_separates_intent_from_actual_in_place_contact(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "events.jsonl"
+            events = [
+                {"event": "begin", "horizon": 100, "turns": 4},
+                {"event": "queries", "phrases": {"subject": "private", "intent": "pull"}},
+                {"event": "tool_rejected", "reason": "repeated vertical stop"},
+                {"event": "dispatch", "seq": 0, "action": {"skill": "grasp", "args": {"lift": 0}}},
+                {
+                    "event": "motion", "seq": 1,
+                    "receipt": {"skill": "grasp", "stage": "close", "contact_only": True},
+                },
+            ]
+            file.write_text("\n".join(map(json.dumps, events)), encoding="utf8")
+            report = summarize(file)
+            self.assertEqual(report["contact_intent"], "pull")
+            self.assertEqual(report["rejection_counts"], {"repeated_descent": 1})
+            self.assertIs(report["steps"][0]["lift_requested"], False)
+            self.assertIs(report["steps"][0]["contact_only"], True)
+            self.assertNotIn("private", json.dumps(report))
+            events[1]["phrases"]["intent"] = "private"
+            file.write_text("\n".join(map(json.dumps, events)), encoding="utf8")
+            self.assertNotIn("contact_intent", summarize(file))

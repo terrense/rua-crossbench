@@ -62,6 +62,7 @@ def receipt(job, header, root):
         and all(data["trial"][k] == job[k] for k in ("task", "scene", "seed"))
         and model["name"] == header["model"]
         and model["control_horizon"] == header["horizon"]
+        and model.get("empty_view_hold_steps", 0) == header.get("empty_view_hold_steps", 0)
         and model["max_turns"] == header["turns"],
         "wrong task, tier, model or budget",
     )

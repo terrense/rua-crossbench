@@ -21,6 +21,12 @@ def _partition(job):
     return job["suite"]
 
 
+def _task(job):
+    if "suite" in job:
+        return job["suite"], job["task_id"]
+    return "panda", job["task"]
+
+
 def _result(row):
     if "suite" not in row:
         if row.get("score") is None:
@@ -43,6 +49,9 @@ def summarize(plan, stream):
     if not jobs or len(jobs) != len(plan["jobs"]):
         raise ValueError("invalid job inventory")
     groups = {}
+    tasks = {_task(job) for job in jobs.values()}
+    scored_tasks = set()
+    successful_tasks = set()
     seen = set()
     partial = False
     for job in jobs.values():
@@ -59,7 +68,12 @@ def summarize(plan, stream):
         if any(k not in row or row[k] != v for k, v in job.items()):
             raise ValueError("receipt differs from frozen job")
         seen.add(index)
-        groups[_partition(job)][_result(row)] += 1
+        outcome = _result(row)
+        groups[_partition(job)][outcome] += 1
+        if outcome in {"success", "failure"}:
+            scored_tasks.add(_task(job))
+        if outcome == "success":
+            successful_tasks.add(_task(job))
     for counts in groups.values():
         received = sum(n for key, n in counts.items() if key != "planned")
         counts["pending"] = counts["planned"] - received
@@ -69,6 +83,12 @@ def summarize(plan, stream):
         "driver": plan.get("driver_revision", plan.get("driver")),
         "unfinished_line": partial,
         "groups": groups,
+        "task_coverage": {
+            "planned": len(tasks),
+            "scored": len(scored_tasks),
+            "with_any_success": len(successful_tasks),
+            "scored_tasks": sorted(scored_tasks),
+        },
     }
 
 
@@ -83,8 +103,23 @@ def snapshot(root):
         return summarize(header, stream)
 
 
+def write_coverage(path, reports):
+    """Freeze task identities only. Never export scores to the next run."""
+    tasks = {
+        tuple(task)
+        for report in reports
+        for task in report["task_coverage"]["scored_tasks"]
+    }
+    with path.open("x", encoding="utf8", newline="\n") as out:
+        print(json.dumps({"schema": 1, "scored_tasks": sorted(tasks)}), file=out)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("roots", nargs="+", type=Path)
+    parser.add_argument("--save-coverage", type=Path)
     args = parser.parse_args()
-    print(json.dumps([snapshot(path) for path in args.roots], indent=2))
+    reports = [snapshot(path) for path in args.roots]
+    if args.save_coverage is not None:
+        write_coverage(args.save_coverage, reports)
+    print(json.dumps(reports, indent=2))

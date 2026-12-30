@@ -118,6 +118,41 @@ class AlohaRig:
             raise RuntimeError("fresh calibration required")
         return self._calibration
 
+    def observation_target(self, frame, side, pads, tcp):
+        """First lateral pose covering both fingers over their full public travel."""
+        if tcp[2] < 0.18 or abs(tcp[1]) <= 0.05:
+            return None
+        view = frame.head
+        h, w = view.rgb.shape[:2]
+        margin = min(h, w) / 12
+        motion = -np.sign(tcp[1])
+        pose = getattr(frame, side).ee_pose_wxyz
+        other = frame.right if side == "left" else frame.left
+        other_tcp = WORK @ (
+            other.ee_pose_wxyz[:3] + rot(other.ee_pose_wxyz[3:]) @ TIP - self.origin
+        )
+        cloud = np.vstack(
+            [tip + axis * end for tip, axis, _, limit in pads for end in (0.0, limit)]
+        )
+        world = cloud @ rot(pose[3:]).T + pose[:3]
+        e = view.camera_from_world
+        for distance in np.arange(0.0, 0.241, 0.005):
+            delta = np.array([0.0, motion * distance, 0.0])
+            target = tcp + delta
+            if (
+                target[1] * np.sign(tcp[1]) < 0.05
+                or np.linalg.norm(target - other_tcp) < 0.2
+            ):
+                return None
+            points = (world + WORK.T @ delta) @ e[:3, :3].T + e[:3, 3]
+            if np.any(points[:, 2] <= 0.1):
+                continue
+            uv = points @ view.intrinsic.T
+            xy = uv[:, :2] / uv[:, 2:]
+            if np.all(xy >= margin) and np.all(xy <= [w - margin, h - margin]):
+                return target if distance > 0 else None
+        return None
+
     def prepare(self, frame, side):
         for name in SIDES:
             arm = getattr(frame, name)
@@ -157,30 +192,101 @@ class ApertureUnavailable(RuntimeError):
 
 
 class Bridge:
-    def __init__(self, rig, side, *, estimator=None, allow_rgb_estimate=False):
-        if side not in SIDES or type(allow_rgb_estimate) is not bool:
+    def __init__(
+        self,
+        rig,
+        side,
+        *,
+        estimator=None,
+        allow_rgb_estimate=False,
+        allow_unobserved_start=False,
+    ):
+        if (
+            side not in SIDES
+            or type(allow_rgb_estimate) is not bool
+            or type(allow_unobserved_start) is not bool
+            or (allow_unobserved_start and not allow_rgb_estimate)
+        ):
             raise ValueError("explicit arm and boolean visual opt-in required")
         self.rig, self.side = rig, side
         self.estimator = estimator if allow_rgb_estimate else None
+        self.allow_unobserved_start = allow_unobserved_start
         self.clear()
 
     def clear(self):
         self.frame = None
         self.last_estimate = None
+        self._observed = False
+        self._start = self._target = self._position = None
+        self._probe_steps = 0
+        self._settling = False
+        self._candidate = None
+        self._holds = 0
 
     def observe(self, packet):
-        self.clear()
+        self.frame = self.last_estimate = None
         frame = observe(packet)
         if self.estimator is None:
             raise ApertureUnavailable("no measured gap in public state")
         sensors = self.rig.prepare(frame, self.side)
         gap = self.estimator.estimate(frame)
+        if gap is not None and (
+            gap.source != "two_view_rgb_estimate" or not 0 <= gap.gap_m <= 0.096
+        ):
+            raise ApertureUnavailable("invalid visual aperture")
+        if (
+            self.allow_unobserved_start
+            and not self._observed
+            and (gap is None or self._start is not None)
+        ):
+            pos = sensors["pos"]
+            if self._start is None:
+                self._start = pos.copy()
+                self._target = self.rig.observation_target(
+                    frame, self.side, self.estimator.pads, pos
+                )
+            if (
+                self._target is None
+                or pos[2] < 0.18
+                or np.any(np.abs((pos - self._start)[[0, 2]]) > 0.008)
+                or abs(pos[1] - self._start[1]) > 0.24
+            ):
+                raise ApertureUnavailable("safe finger observation pose unavailable")
+            self._position = pos.copy()
+            # A single partial silhouette at the image boundary can score
+            # well before both fingers are safely inside the calibrated view.
+            # Only hand off after two consistent frames at the requested pose.
+            # Session uses an explicit boolean for the stationary command.
+            # NumPy comparison scalars do not satisfy the Python flag contract.
+            near = bool(abs(pos[1] - self._target[1]) <= 0.006)
+            if self._settling and not near:
+                raise ApertureUnavailable("drift during visual confirmation")
+            self._settling = near
+            candidate = gap.jaw_extensions_m if near and gap is not None else None
+            confirmed = (
+                self._candidate is not None
+                and candidate is not None
+                and np.allclose(self._candidate, candidate, rtol=0, atol=0.003)
+            )
+            self._candidate = candidate
+            if not confirmed:
+                if self._probe_steps >= 20 or self._holds >= 3:
+                    raise ApertureUnavailable("two consecutive finger views required")
+                self.frame = frame
+                return dict(
+                    sensors,
+                    opening=None,
+                    opening_source="unobserved",
+                    observation_target=self._target.copy(),
+                    observation_hold=near,
+                )
         if (
             gap is None
             or gap.source != "two_view_rgb_estimate"
             or not 0 <= gap.gap_m <= 0.096
         ):
             raise ApertureUnavailable("insufficient visual evidence for both fingers")
+        self._observed = True
         self.last_estimate = gap
         self.frame = frame
         return dict(sensors, opening=gap.gap_m, opening_source=gap.source)
@@ -198,6 +304,23 @@ class Bridge:
             or cmd[6] not in (-1, 0, 1)
         ):
             raise ValueError("invalid normalized OSC command")
+        if self.last_estimate is None:
+            dy = 0.05 * cmd[1]
+            remaining = self._target[1] - self._position[1]
+            if (
+                not self.allow_unobserved_start
+                or self._observed
+                or (self._settling and dy != 0)
+                or np.any(cmd[[0, 2, 3, 4, 5, 6]] != 0)
+                or abs(dy) > 0.025
+                or dy * self._position[1] > 0
+                or dy * remaining < 0
+                or abs(dy) > abs(remaining) + 1e-7
+                or abs(self._position[1] + dy - self._start[1]) > 0.2400001
+            ):
+                raise ApertureUnavailable("only bounded lateral observation is allowed")
+            self._probe_steps += 1
+            self._holds += int(self._settling)
         targets = {}
         for name in SIDES:
             arm = getattr(frame, name)
@@ -222,7 +345,13 @@ class Bridge:
 
 
 def make_rua_policy(
-    *, root, side, horizon, allow_rgb_estimate=False, **session_options
+    *,
+    root,
+    side,
+    horizon,
+    allow_rgb_estimate=False,
+    allow_unobserved_start=False,
+    **session_options,
 ):
     from functools import partial
 
@@ -237,11 +366,14 @@ def make_rua_policy(
         side,
         estimator=Aperture(rig, side) if allow_rgb_estimate else None,
         allow_rgb_estimate=allow_rgb_estimate,
+        allow_unobserved_start=allow_unobserved_start,
     )
     return SessionPolicy(
         bridge=bridge,
         robot="ALOHA AgileX",
-        session_factory=partial(Session, **session_options),
+        session_factory=partial(
+            Session, allow_visibility_probe=allow_unobserved_start, **session_options
+        ),
         configure_public=configure_public,
         horizon=horizon,
     )
