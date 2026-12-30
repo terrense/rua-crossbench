@@ -1,0 +1,155 @@
+{
+  "task": "click_bell",
+  "profile": "demo_randomized",
+  "seed": 0,
+  "lane": "pilot",
+  "scope": "local_development_windows_renderer_single_active_arm",
+  "horizon": 400,
+  "rua": "25074ff42dc34a91bd99956e4a18e642ccdcf6db",
+  "driver": "cc5b24ac1fac1df0625686e86d8615e4d80c0976",
+  "model": "Qwen3-1.7B-Q8_0",
+  "manifest_sha256": "890764119bca70f14f7203593057bce745bbb1c6646b897b2fdc37bb41322131",
+  "status": "unscored",
+  "episodes_verified": 0,
+  "successes": null,
+  "official_submission": false,
+  "official_score": null,
+  "measured_opening": false,
+  "commanded_arm": "left",
+  "commands": 10,
+  "control_end": "refusal",
+  "refusal": "ApertureUnavailable",
+  "attempts": [
+    {
+      "command": 4,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 5,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 24.322,
+      "tick": 2,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 6,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 3,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 7,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 4,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 8,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 5,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 9,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 6,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 10,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 7,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "recovery_steps": 7,
+  "confirmed": [],
+  "observations": [
+    {
+      "decision": 0,
+      "regions": 2,
+      "graspable_regions": 2
+    }
+  ],
+  "dispatches": [
+    {
+      "skill": "press",
+      "args": {
+        "height": 26,
+        "u": 695,
+        "v": 548,
+        "yaw": 0
+      }
+    }
+  ],
+  "calls": 3,
+  "source_sha256": {
+    "result.json": "8a0bd68d7a8946f7740c683a6e4557b53555f7e6336f2a81d056bb7ba08050d9",
+    "events.jsonl": "e65a96eff64190a5c466f48ba3a6a3ea90cafd9c41dab7511029ee13efd5a843",
+    "commands.jsonl": "b6f972f9883cbdb9de9f5a531e850fea680cf6005688c5dde3a4668790f0d28e"
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "task": "click_bell",
+  "profile": "demo_randomized",
+  "seed": 0,
+  "lane": "pilot",
+  "scope": "local_development_windows_renderer_single_active_arm",
+  "horizon": 400,
+  "rua": "e6a2b19924c5bbeb0afd2ffe0943d0aa1c6abd0f",
+  "driver": "cc5b24ac1fac1df0625686e86d8615e4d80c0976",
+  "model": "Qwen3-1.7B-Q8_0",
+  "manifest_sha256": "25bdd0dfedd63dbd27f498cbab98dd50754fec1f7c600ac7288f5407462cb771",
+  "status": "unscored",
+  "episodes_verified": 0,
+  "successes": null,
+  "official_submission": false,
+  "official_score": null,
+  "measured_opening": false,
+  "commanded_arm": "left",
+  "commands": 57,
+  "control_end": "refusal",
+  "refusal": "ApertureUnavailable",
+  "attempts": [
+    {
+      "command": 21,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 22,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 2,
+      "osc": [
+        0.0009365274902647038,
+        -0.001890702548842067,
+        0.00041740071382153477,
+        0.0021571833629566183,
+        0.18327723587070768,
+        -0.003989045329735244,
+        0.0
+      ]
+    },
+    {
+      "command": 23,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 89.84,
+      "tick": 3,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 25,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 26,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 89.84,
+      "tick": 2,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 27,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 3,
+      "osc": [
+        -0.004142323346057804,
+        0.19981790871612148,
+        -0.007459525025927305,
+        0.0017311873920849063,
+        0.10904194202462107,
+        0.00164291038868087,
+        0.0
+      ]
+    },
+    {
+      "command": 28,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 89.84,
+      "tick": 4,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 30,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 31,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 2,
+      "osc": [
+        -0.056777669347384124,
+        -0.08679697702563827,
+        -0.014875172910875367,
+        -0.0007790969706748643,
+        0.1076119491453643,
+        -0.013246519995563465,
+        0.0
+      ]
+    },
+    {
+      "command": 32,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 89.344,
+      "tick": 3,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 46,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 47,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 89.344,
+      "tick": 2,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 48,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 3,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 49,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 89.344,
+      "tick": 4,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 51,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 52,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 2,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 53,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 3,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 54,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 4,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 55,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 5,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 56,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 6,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 57,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 7,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "recovery_steps": 21,
+  "confirmed": [
+    {
+      "decision": 3,
+      "ticks": 3
+    },
+    {
+      "decision": 4,
+      "ticks": 4
+    },
+    {
+      "decision": 5,
+      "ticks": 3
+    },
+    {
+      "decision": 6,
+      "ticks": 4
+    }
+  ],
+  "observations": [
+    {
+      "decision": 0,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 1,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 2,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 3,
+      "regions": 3,
+      "graspable_regions": 3
+    },
+    {
+      "decision": 4,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 5,
+      "regions": 2,
+      "graspable_regions": 2
+    }
+  ],
+  "dispatches": [
+    {
+      "skill": "press",
+      "args": {
+        "height": 26,
+        "u": 695,
+        "v": 548,
+        "yaw": 0
+      }
+    },
+    {
+      "skill": "release",
+      "args": {
+        "clearance": 110,
+        "height": 27,
+        "u": 359,
+        "v": 348
+      }
+    },
+    {
+      "skill": "grasp",
+      "args": {
+        "height": 30,
+        "u": 636,
+        "v": 540,
+        "yaw": 0
+      }
+    },
+    {
+      "skill": "grasp",
+      "args": {
+        "height": 30,
+        "u": 754,
+        "v": 539,
+        "yaw": 0
+      }
+    },
+    {
+      "skill": "grasp",
+      "args": {
+        "height": 30,
+        "u": 636,
+        "v": 546,
+        "yaw": 0
+      }
+    },
+    {
+      "skill": "grasp",
+      "args": {
+        "height": 30,
+        "u": 754,
+        "v": 540,
+        "yaw": 0
+      }
+    }
+  ],
+  "calls": 13,
+  "source_sha256": {
+    "result.json": "b26fc0eac879fb5bcf18388b45b0421ef3e2ac759d00d118d22efb0409c22888",
+    "events.jsonl": "b7028d5d883c1c4005351496dc9342f09ec24622042ff98fa7578e71cc1d4da1",
+    "commands.jsonl": "445c6295b684bc6aeb9cbb904afb813df0b51fa37a7e7f3cab592a7550d1fb22"
+  }
+}
