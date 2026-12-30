@@ -75,7 +75,7 @@ def test_contact_face_must_straddle_the_axis_beyond_the_reference():
 def test_rotation_arc_can_cross_surface_with_both_endpoints_clear():
     pad = PadTCP(np.array([0.15, 0, 0]), np.array([[0.16, 0, 0]]), 0.16)
     start, end = Rotation.from_euler(
-        "y", np.pi / 2 + np.array([-0.12, 0.12])
+        "y", np.pi / 2 + np.array([[-0.12], [0.12]])
     ).as_matrix()
     p = np.array([0, 0, 0.1595])
     assert all(p[2] + (r @ pad.envelope[0])[2] > 0 for r in [start, end])
