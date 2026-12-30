@@ -86,6 +86,30 @@ class AdapterTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.adapter.action(command)
 
+    def test_reset_hold_uses_bounded_pulses_until_an_explicit_drive(self):
+        for gap, first in ((0.041, 0), (0.042, 1)):
+            adapter = CasaAdapter(from_reset=True)
+            drives = []
+            for signal in (0, 0, 0, 0, 1, 0, -1, 0):
+                adapter.observe(reading(gap))
+                action = adapter.action([0] * 6 + [signal])
+                drives.append(action["action.gripper_close"].item())
+            self.assertEqual(drives, [first, 1 - first] * 2 + [1, 1, 0, 0])
+
+    def test_midgap_outside_reset_window_does_not_guess_previous_drive(self):
+        adapter = CasaAdapter(from_reset=True)
+        for gap in (0.025, 0.041):
+            adapter.observe(reading(gap))
+            with self.assertRaisesRegex(ValueError, "unknown initial"):
+                adapter.action(np.zeros(7))
+
+    def test_explicit_close_cancels_a_pending_reset_pulse(self):
+        adapter = CasaAdapter(from_reset=True)
+        for signal in (0, 1, 0):
+            adapter.observe(reading(0.042))
+            action = adapter.action([0] * 6 + [signal])
+            self.assertEqual(action["action.gripper_close"].item(), 1)
+
     def test_session_sensing_and_arm_pulses(self):
         with tempfile.TemporaryDirectory() as directory:
             s = self.adapter.observe(reading())

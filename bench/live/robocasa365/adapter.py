@@ -28,12 +28,18 @@ def _image(frame):
 
 
 class CasaAdapter:
-    def __init__(self, *, origin=(0.45, 0.0, 0.0)):
+    # Stock PandaGripper.init_qpos is (+0.020833, -0.020833) m.
+    RESET_GAP = 2 * 0.020833
+
+    def __init__(self, *, origin=(0.45, 0.0, 0.0), from_reset=False):
         # A nominal work surface at the mobile support height. This is an
         # explicit robot-centred prior, not a measured kitchen countertop.
         self.origin = _vector(origin, 3).tolist()
         self.instruction = None
         self._drive = None
+        self._first_reset = from_reset
+        self._reset_hold = False
+        self._pulse = None
         self._ready = False
 
     def observe(self, obs):
@@ -67,7 +73,11 @@ class CasaAdapter:
             wrist_wxyz=(0, 0.707107, 0.707107, 0),
         )
         self.instruction = instruction
-        if self._drive is None and (gap >= 0.070 or gap <= 0.005):
+        self._gap = gap
+        if self._first_reset:
+            self._reset_hold = abs(gap - self.RESET_GAP) <= 0.003
+            self._first_reset = False
+        if self._drive is None and not self._reset_hold and (gap >= 0.070 or gap <= 0.005):
             self._drive = float(gap <= 0.005)
         self._ready = True
         return rig.normalize(
@@ -87,7 +97,21 @@ class CasaAdapter:
             raise ValueError("expected bounded OSC with a discrete jaw command")
         if cmd[-1]:
             self._drive = float(cmd[-1] > 0)
-        if self._drive is None:
+            self._reset_hold = False
+            self._pulse = None
+        drive = self._drive
+        if self._reset_hold:
+            # Gym thresholds every request to +/-1. At the documented neutral
+            # reset the native finger reference integrates by 0.2 per tick.
+            # Approximate hold with opposite pairs, starting toward the reset
+            # gap. A single unpaired pulse is possible before the next action.
+            if self._pulse is None:
+                drive = float(self._gap > self.RESET_GAP)
+                self._pulse = drive
+            else:
+                drive = 1.0 - self._pulse
+                self._pulse = None
+        if drive is None:
             raise ValueError("unknown initial binary jaw drive")
         self._ready = False
         # The stock hybrid controller uses base-relative OSC deltas. The
@@ -95,7 +119,7 @@ class CasaAdapter:
         return {
             "action.end_effector_position": cmd[:3].astype(np.float32),
             "action.end_effector_rotation": cmd[3:6].astype(np.float32),
-            "action.gripper_close": np.array([self._drive], dtype=np.float32),
+            "action.gripper_close": np.array([drive], dtype=np.float32),
             "action.base_motion": np.zeros(4, dtype=np.float32),
             "action.control_mode": np.zeros(1, dtype=np.float32),
         }
@@ -105,7 +129,7 @@ class Policy:
     """Create once for each environment reset. Caller owns scoring and limits."""
 
     def __init__(self, horizon, *, directory):
-        self.adapter = CasaAdapter()
+        self.adapter = CasaAdapter(from_reset=True)
         self.session = None
         self.horizon = horizon
         self.directory = directory

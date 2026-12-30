@@ -102,3 +102,9 @@ The adapter assumes the [default fixed camera mounts](https://github.com/robocas
 It holds the mobile base and torso stationary. Its nominal work plane is at
 the robot support height, with origin 0.45 m forward. Countertop height,
 reachability and grasp accuracy remain unverified in native scenes.
+
+### Neutral jaw at reset
+
+The stock Panda model initializes the two finger positions at +0.020833 m and −0.020833 m. Its reference starts at zero and integrates a signed 0.2 per control step. The Gym wrapper maps every action to one of two signs, including a request for zero. A fresh `Policy` therefore enables a limited approximation only when the first public aperture lies within 3 mm of the nominal reset aperture. For a hold, the adapter sends opposite pulses in pairs, choosing the first direction from the observed aperture. The reference returns to neutral after a complete pair. An odd-length hold may leave one pulse outstanding. This can move the fingers. It is not an exact hold.
+
+An explicit close or open supersedes the pulse sequence immediately. Subsequent hold commands preserve the last explicit binary drive. Direct `CasaAdapter()` clients and ambiguous resets outside the window retain the previous refusal. No extra simulation steps, hidden measurements, object identities or task-specific branches are used.
