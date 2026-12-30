@@ -4,6 +4,8 @@
 
 [本地全目录计划、原生判分与复测记录](docs/qwen3/grounded.md)
 
+[第 38–40 轮实测与失败分析](docs/qwen3/coverage.md#放置指令与低位受阻)新增 12 个有原生判分的回合，均未成功。RoboTwin [同条件复测](docs/qwen3/coverage.md#robotwin-同配置移动复测)中，夹距缺测由 35 步中的 12 步降至 48 步中的 2 步。两次运行都中断，未计分。所有记录均为本地开发实验。
+
 [早期同版本快照](docs/qwen3/grounded.md#3ba9b6b-首批快照)使用 RUA `3ba9b6b` 和本地 Qwen3-1.7B。LIBERO Spatial 和 robosuite Lift 各通过一个旧样本。RUABench C-TR-01 离线 0/100，RoboCasa365 两局均失败，RoboDojo 单臂试跑失败，RoboTwin 尚未计分。当前只报告已复核的开发回合。
 
 [五套 LIBERO 首局对照](docs/qwen3/grounded.md#五套首局的配对复测)中，`d99667e` 为 0/5，`6dc164d` 为 1/5，仅 Spatial 通过。每套只有一局，不能估计全量成功率。[RoboDojo 单臂试跑](docs/qwen3/grounded.md#robodojo-单臂试跑)中，`c47670e` 两次执行菜单外平移并到达，四次抓取仍在横移阶段受阻，原生得分为 0。
