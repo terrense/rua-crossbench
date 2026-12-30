@@ -1,5 +1,7 @@
 # RoboTwin public dual-arm interface
 
+The [shared Session endpoint](../xpolicy/README.md) supports the ALOHA AgileX embodiment with the nominal 0.74 m tabletop. It requires public calibrated RGB views and poses. It drives one selected arm and holds the other. The experimental estimator projects each finger's published distal geometry into the wrist and head images independently. Missing, ambiguous or conflicting edge support can abort a request. The other jaw can leave the narrow wrist view when the hand opens. The estimator does not mirror the visible finger or use the commanded aperture. Its accuracy on contact and clutter remains unvalidated. No native scored run is implied.
+
 The adapter targets [RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin/tree/11702113eb0ef07d57222e2de88770d020b925c5)
 and its [XPolicyLab](https://github.com/XPolicyLab/XPolicyLab/tree/e17e8b0934d193374a1aa16d90c9f0c64ca46d2e)
 client. Run the CPU tests from the CrossBench root with NumPy and pytest.

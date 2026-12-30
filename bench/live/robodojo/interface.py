@@ -13,6 +13,8 @@ import numpy as np
 import yaml
 from scipy.spatial.transform import Rotation
 
+from bench.live.xpolicy.bridge import guard_pose
+
 SIDES = ("left", "right")
 # TCP local +z is the approach direction, +y is the finger axis.
 LINK_FROM_TCP = np.array([[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]])
@@ -83,6 +85,17 @@ class X5Rig:
         refs = defaults["config"]
         if refs["robot"] != "dual_x5":
             raise ValueError("unsupported robot configuration")
+        mounts = _cfg(config / "robot" / "dual_x5.yml")["robots"]
+        self.bases = {
+            side: vec(mount["default_root_pos"], 3)
+            for side, mount in zip(SIDES, mounts, strict=True)
+        }
+        self.reach = sum(
+            np.linalg.norm(
+                _urdf_transform(self.urdf.find(f"joint[@name='{name}']"))[:3, 3]
+            )
+            for name in self.robot["arm_joints_name"]
+        )
         if not all(Path(refs[key]).name == refs[key] for key in ("camera", "scene")):
             raise ValueError("invalid static calibration reference")
         table = _cfg(config / "scene" / (refs["scene"] + ".yml"))["Table"]
@@ -203,6 +216,8 @@ def public_frame(packet, rig):
     for name in SIDES:
         pose = vec(state[name + "_ee_pose"], 7)
         rot(pose[3:])
+        if hasattr(rig, "bases"):
+            guard_pose(pose, rig.bases[name], rig.reach)
         cmd = float(vec(state[name + "_ee_joint_state"], 1)[0])
         if not -0.00001 <= cmd <= 1.00001:
             raise ValueError("invalid previous gripper command")
@@ -297,6 +312,8 @@ class Bridge:
                 target = self.rig.link(pos, axes)
                 if cmd[-1]:
                     drive = float(cmd[-1] < 0)
+            if hasattr(self.rig, "bases"):
+                guard_pose(target, self.rig.bases[name], self.rig.reach)
             out[name + "_ee_pose"] = target
             out[name + "_ee_joint_state"] = np.array([drive], dtype=float)
         return out

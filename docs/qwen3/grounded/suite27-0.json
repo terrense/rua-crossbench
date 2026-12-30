@@ -1,0 +1,91 @@
+{
+  "id": "suite27-0",
+  "benchmark": "robosuite",
+  "submitted": false,
+  "rua": "25ae1c62f392a65e554e43d17bfa63b15adafe11",
+  "driver": "526b3d874c37cfbe9466f9c426d89d4a96e0749e",
+  "model": "Qwen3-1.7B-Q8_0",
+  "weights_sha256": "0fad595ab9c88f3e99395ba9ef904266aa375b3e098357d7ff366e0f187105e1",
+  "source_sha256": "9261537dd3a5fd1bd0060c1b61e3395a163aeb9bb004b3c2f7034730adf1ed6b",
+  "batch_sha256": "82f2445f520886797c35fa11f72b6dcc86f0fc59716d991519bcb1385dc3cacf",
+  "batch_row": 0,
+  "trial": {
+    "suite": "robosuite",
+    "task_id": "Lift",
+    "trial": 0,
+    "seed": 0,
+    "horizon": 1000,
+    "warmup": 10
+  },
+  "native": {
+    "steps": 54,
+    "end": "success",
+    "success": true
+  },
+  "controls_sha256": "c5a502ac5cfddcc1d1ff5ce484c2f6511462f2d4ae9ab9be58871103525a413f",
+  "trace": {
+    "horizon": 1000,
+    "turns": 8,
+    "sha256": "73ac5491b04a102671039def2b9de8970fa0226d202774dbf5394ab907f465f2",
+    "calls": [
+      {
+        "seq": 0,
+        "stage": "language",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 66,
+        "output_tokens": 23,
+        "seconds": 2.0028
+      },
+      {
+        "seq": 0,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 322,
+        "output_tokens": 47,
+        "seconds": 5.992
+      },
+      {
+        "seq": 0,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 225,
+        "output_tokens": 6,
+        "seconds": 0.7147
+      }
+    ],
+    "steps": [
+      {
+        "skill": "grasp"
+      }
+    ],
+    "views": [
+      {
+        "seq": 0,
+        "regions": 1,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 1,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0,
+        "label_excluded": false
+      }
+    ],
+    "comparisons": [
+      {
+        "seq": 0,
+        "selected": 0,
+        "presentation": [
+          0,
+          1,
+          2
+        ],
+        "novel": false
+      }
+    ],
+    "unverified": {
+      "stage": "lift",
+      "reason": "no_terminal_observation"
+    },
+    "remaining": 946
+  }
+}

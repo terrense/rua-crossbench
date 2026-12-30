@@ -16,7 +16,7 @@ from .native_env import (
     save,
     system_env,
 )
-from .run import flags, native_budget, resolve_tier
+from .run import flags, native_budget, native_spec, resolve_tier
 from .verify import recheck
 
 if UPSTREAM is not None:
@@ -36,6 +36,10 @@ class LocalChecks(unittest.TestCase):
         foreign = next(r["task_id"] for r in catalogue if r["number"] > 42)
         with self.assertRaisesRegex(ValueError, "single-arm"):
             native_budget(foreign, UPSTREAM)
+        self.assertEqual(native_spec("F-DEV-01", UPSTREAM), ("home", 18000, 200))
+        self.assertEqual(
+            native_spec("L-DISTILL-01", UPSTREAM), ("laboratory", 36000, 200)
+        )
 
     def test_asset_metadata(self):
         base = asset_files("C-TR-01")
@@ -222,6 +226,15 @@ class LocalChecks(unittest.TestCase):
             checked = recheck(root, *args)
             self.assertIsNone(checked["score"])
             self.assertFalse(checked["valid"])
+
+    def test_diagnostic_never_appears_as_a_full_budget_trial(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            state, pre, trial = self.fixture(root, "failure")
+            pre["request"]["diagnostic_steps"] = trial["budget"]["max_env_steps"]
+            checked = recheck(root, state, pre, trial)
+            self.assertEqual(checked["scope"], "local_diagnostic")
+            self.assertFalse(checked["submitted"])
 
 
 if __name__ == "__main__":

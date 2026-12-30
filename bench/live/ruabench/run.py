@@ -24,6 +24,7 @@ from .native_env import (
     UPSTREAM,
     adapter_digest,
     asset_summary,
+    catalogue,
     check_sources,
     child_env,
     compat,
@@ -31,6 +32,7 @@ from .native_env import (
     fingerprint,
     load,
     local_model,
+    panda_row,
     prepare_driver,
     require,
     run_dir,
@@ -48,20 +50,63 @@ def resolve_tier(name):
     return resolve(name)
 
 
-def native_budget(task, upstream):
-    """Resolve public actuator-independent limits from the pinned input files."""
+def native_spec(task, upstream):
+    """Resolve the task's own robot, scene and public physics budget."""
     import yaml
 
     base = upstream / "ruabench"
-    catalogue = load(base / "task/catalogue.json")
-    (row,) = (r for r in catalogue if r["task_id"] == task)
-    require(1 <= row["number"] <= 42, "Expected a single-arm gripper task")
+    row = panda_row(task, upstream)
+    if str(upstream) not in sys.path:
+        sys.path.insert(0, str(upstream))
+    from ruabench.runner.evaluation.run.layouts import detect_task_embodiment
+
+    require(
+        detect_task_embodiment(task) == "panda_gripper",
+        "Expected the task's native single-arm Panda gripper",
+    )
     document = yaml.safe_load((base / "task" / row["config"]).read_bytes())
     require(document["task_id"] == task, "Native task definition differs")
     overrides = document["overrides"]
     defaults = yaml.safe_load((base / "configs/simulation.yaml").read_bytes())
     hz = overrides.get("simulation", {}).get("physics_hz", defaults["physics_hz"])
-    return overrides["runtime"]["max_env_steps"], hz
+    return overrides["scene"]["kind"], overrides["runtime"]["max_env_steps"], hz
+
+
+def native_budget(task, upstream):
+    return native_spec(task, upstream)[1:]
+
+
+def check_adapter(env):
+    """PandaAdapter sends joint_abs with a physical width in both jaw modes."""
+    robot = env["robot"]
+    arms = robot["arms"]
+    require(len(arms) == 1, "Expected one Panda arm")
+    arm = next(iter(arms.values()))
+    require(
+        arm["name"] == "panda"
+        and robot["gripper_mode"] in {"binary", "incremental_position"}
+        and 0 < (arm.get("gripper_max_width_m") or 0) <= 0.081
+        and set(arm["arm_joint_names"]) == {f"panda_joint{i}" for i in range(1, 8)}
+        and len(arm["arm_joint_names"]) == 7
+        and set(arm["hand_joint_names"])
+        == {"panda_finger_joint1", "panda_finger_joint2"}
+        and len(arm["hand_joint_names"]) == 2,
+        "Unsupported native robot or gripper",
+    )
+    camera = env["camera"]
+    require(
+        camera["enabled"] is True
+        and camera["depth"] is True
+        and camera["wrist"]["enabled"] is True,
+        "Expected public RGB-D and wrist observations",
+    )
+
+
+def check_budget(steps, native):
+    require(
+        steps is None or (type(steps) is int and 0 < steps < native),
+        "Diagnostic steps must be a positive integer below the native budget",
+    )
 
 
 def plan(config, requested):
@@ -71,10 +116,12 @@ def plan(config, requested):
     camera = env["camera"]
     tier = requested["tier"]
     task, seed = requested["task"], requested["seed"]
+    native_scene, native_steps, native_hz = native_spec(task, UPSTREAM)
+    check_budget(requested["diagnostic_steps"], native_steps)
     scene = env["scene"]["kind"]
     require(
         config["task"]["id"] == task
-        and (not requested["scene"] or requested["scene"] == scene)
+        and (requested["scene"] or native_scene) == scene
         and run["seed"] == seed
         and run["seeds"] == [seed]
         and run["num_envs"] == 1,
@@ -94,13 +141,13 @@ def plan(config, requested):
         and run["evaluation_checkpoint"] == requested["checkpoint"],
         "Unexpected policy, transport or agent identity",
     )
-    require(
-        camera["enabled"] is True and camera["depth"] is True,
-        "Expected public RGB-D observations",
-    )
+    check_adapter(env)
     hz, steps = env["simulation"]["physics_hz"], run["max_env_steps"]
     require(
-        steps > 0 and hz > 0 and math.isclose(steps / hz, run["max_sim_time_s"]),
+        type(steps) is int
+        and steps > 0
+        and hz == native_hz
+        and math.isclose(steps / hz, run["max_sim_time_s"]),
         "Inconsistent native budget",
     )
     if requested["diagnostic_steps"] is not None:
@@ -109,7 +156,7 @@ def plan(config, requested):
         )
     else:
         require(
-            (steps, hz) == native_budget(task, UPSTREAM),
+            steps == native_steps,
             "Unexpected native task budget",
         )
     return {
@@ -141,16 +188,9 @@ def build_request(args, project, driver):
         args.model_url, args.model_name, args.max_turns, args.control_horizon
     )
     tier = resolve_tier(args.difficulty)
-    require(
-        args.task
-        in {t["task_id"] for t in load(UPSTREAM / "ruabench/task/catalogue.json")},
-        "Unknown native task",
-    )
+    _, native_steps, _ = native_spec(args.task, UPSTREAM)
     require(args.seed >= 0, "Expected a nonnegative development seed")
-    require(
-        args.diagnostic_steps is None or args.diagnostic_steps > 0,
-        "Invalid diagnostic budget",
-    )
+    check_budget(args.diagnostic_steps, native_steps)
     clip = None
     if args.clip_dir:
         clip = {
@@ -171,7 +211,7 @@ def build_request(args, project, driver):
     )
     return {
         "task": args.task,
-        "scene": args.scene or ("warehouse" if args.task == "C-TR-01" else None),
+        "scene": args.scene,
         "seed": args.seed,
         "tier": tier,
         "diagnostic_steps": args.diagnostic_steps,
@@ -427,7 +467,14 @@ def parser():
     p.add_argument("--name", required=True)
     p.add_argument("--kit-python", required=True, type=Path)
     p.add_argument("--project", type=Path, default=RUA)
-    p.add_argument("--task", choices=("C-TR-01", "C-TR-02", "W-U02"), default="C-TR-01")
+    tasks = None
+    if UPSTREAM is not None:
+        tasks = [
+            key for key, row in catalogue(UPSTREAM).items() if 1 <= row["number"] <= 42
+        ]
+    p.add_argument(
+        "--task", choices=tasks, default="C-TR-01", help="Native Panda task ID"
+    )
     p.add_argument("--scene", choices=("warehouse", "laboratory", "home"))
     p.add_argument("--seed", type=int, default=0)
     p.add_argument(
