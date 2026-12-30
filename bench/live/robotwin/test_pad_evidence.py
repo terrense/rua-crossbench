@@ -51,6 +51,7 @@ def test_same_moving_link_and_independent_current_frame_only(monkeypatch):
         [None] * 4,
         [40, 55, None, None],
         [40, None, None, None, None, None],
+        [76, None, None, None, None, 42],
         [None, None, 40, None, 44, 52],
     ],
 )

@@ -137,6 +137,11 @@ class Aperture:
             values = measure(i, self.sliders[i])
             if not values or max(values) - min(values) > 0.003:
                 return None
+            # Image displacement along the slide axis can mimic jaw travel.
+            # Veto asymmetric fallback fits without filling in either value.
+            pair = values + readings[1 - i]
+            if max(pair) - min(pair) > 0.003:
+                return None
             readings[i] = values
         ext = tuple(v[0] for v in readings)
         gap = sum(e + p[2] for e, p in zip(ext, self.pads, strict=True))
