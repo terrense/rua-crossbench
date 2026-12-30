@@ -61,6 +61,7 @@ REJECTION_CODES = {
     "ambiguous contact or finger clearance": "contact_clearance",
     "insufficient clearance for free translation": "translation_clearance",
     "same blocked contact": "blocked_contact",
+    "same stalled approach": "stalled_approach",
     "visited endpoint": "visited_endpoint",
     "workspace or command budget": "workspace_or_budget",
 }

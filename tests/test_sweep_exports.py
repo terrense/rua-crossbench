@@ -3,11 +3,30 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from tools.check_grounded import ROOT, check
 from tools.export_live import read_episode, summarize
 from tools.sweep_status import summarize as coverage
 
 
 class TestSweepExports(unittest.TestCase):
+    def test_native_success_can_interrupt_only_the_last_motion(self):
+        record = json.loads((ROOT / "full27-0.json").read_bytes())
+        check(record, "full27-0")
+        del record["trace"]["steps"][0]["steps"]
+        with self.assertRaisesRegex(ValueError, "missing motion receipt"):
+            check(record, "full27-0")
+
+    def test_grounded_record_requires_recheck_and_accurate_rejection_count(self):
+        record = json.loads((ROOT / "p25-01-0-0.json").read_bytes())
+        check(record, "p25-01-0-0")
+        record["native"]["official_summary_rechecked"] = False
+        with self.assertRaisesRegex(ValueError, "Panda verification"):
+            check(record, "p25-01-0-0")
+        record["native"]["official_summary_rechecked"] = True
+        record["trace"]["tool_rejected"] += 1
+        with self.assertRaisesRegex(ValueError, "histogram"):
+            check(record, "p25-01-0-0")
+
     def test_partial_live_read_never_counts_a_missing_result(self):
         a = {"name": "one", "task": "test", "seed": 0, "scene": "lab"}
         b = dict(a, name="two", seed=1)
