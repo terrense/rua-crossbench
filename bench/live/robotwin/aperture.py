@@ -207,6 +207,9 @@ def fit(view, dist, world, *, housing=None, whole_link=False):
     pixels = uv[:, :, :2] / uv[:, :, 2:]
     scores = []
     reliable = np.zeros(len(pixels), dtype=bool)
+    unresolved = np.zeros(len(pixels), dtype=bool)
+    travel = pixels[-1].mean(axis=0) - pixels[0].mean(axis=0)
+    edge_tolerance = 1.5
     height, width = dist.shape
     for index, poly in enumerate(pixels):
         xy = _perimeter(poly)
@@ -222,7 +225,7 @@ def fit(view, dist, world, *, housing=None, whole_link=False):
         d = dist[visible[:, 1], visible[:, 0]]
         # A long clipped silhouette can have a short but discriminative
         # triangular tip in view. Require actual edge support in two dimensions.
-        evidence = visible[d <= 1.5]
+        evidence = visible[d <= edge_tolerance]
         area = (
             cv2.contourArea(cv2.convexHull(evidence.astype("f")))
             if len(evidence) >= 10
@@ -231,6 +234,14 @@ def fit(view, dist, world, *, housing=None, whole_link=False):
         if area < 14:
             scores.append(0.0)
             continue
+        if not mask.all():
+            # A long sliver at the image border can have substantial area
+            # yet fit a single background edge. Require support wider than
+            # its uncertainty band along the projected slide axis. Keep the
+            # score as a competitor: never promote a weaker peak in its place.
+            unresolved[index] = np.ptp(evidence @ travel) <= (
+                2 * edge_tolerance * np.linalg.norm(travel)
+            )
         if hidden is not None:
             # Retain weaker matches as competing peaks, but require more
             # independent two-dimensional support to select a partial fit.
@@ -238,7 +249,7 @@ def fit(view, dist, world, *, housing=None, whole_link=False):
         scores.append(float(np.exp(-0.5 * (d / 1.2) ** 2).mean()))
     i = int(np.argmax(scores))
     alternative = max((s for j, s in enumerate(scores) if abs(i - j) > 8), default=0.0)
-    if scores[i] < 0.65 or scores[i] - alternative < 0.16:
+    if unresolved[i] or scores[i] < 0.65 or scores[i] - alternative < 0.16:
         return None
     if hidden is not None and (
         not reliable[i] or scores[i] < 0.85 or scores[i] - alternative < 0.20
