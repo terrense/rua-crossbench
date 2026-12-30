@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -21,8 +22,44 @@ def sha(text, length=64):
     return bool(re.fullmatch(f"[a-f0-9]{{{length}}}", text))
 
 
+def validate_exclusions(trace):
+    """A short-lived conflict must have a preceding rejected approach."""
+    views = trace.get("views", [])
+    if not any("label_excluded" in v for v in views):
+        return
+    age = None
+    for i, view in enumerate(views):
+        excluded = view.get("label_excluded")
+        require(
+            i <= len(trace["steps"]) and view["seq"] == i and type(excluded) is bool,
+            "label observation",
+        )
+        if i:
+            last = trace["steps"][i - 1]
+            if last.get("label_conflict"):
+                age = 0
+            elif age is not None:
+                age += last["steps"]
+        if excluded:
+            require(
+                age is not None and age <= 36
+                and view.get("depth_available") is True and view["depth_contacts"] > 0,
+                "unverified exclusion",
+            )
+        else:
+            age = None
+
+
 def validate(record):
     b, trial, native = record["benchmark"], record["trial"], record["native"]
+    if {"batch_sha256", "batch_row"} & record.keys():
+        require(
+            b != "RUABench"
+            and sha(record.get("batch_sha256", ""))
+            and type(record.get("batch_row")) is int
+            and record["batch_row"] >= 0,
+            "invalid batch reference",
+        )
     require(
         record["submitted"] is False and sha(record["source_sha256"]), "local record"
     )
@@ -113,6 +150,7 @@ def validate(record):
     else:
         for key in ("input_tokens", "output_tokens"):
             require(sum(c[key] for c in t["calls"]) == native["observed_" + key], key)
+    validate_exclusions(t)
     completed = 0
     for i, action in enumerate(t["steps"]):
         if "status" not in action:
@@ -124,6 +162,26 @@ def validate(record):
                 sum(action["stage_steps"].values()) == action["steps"],
                 "motion breakdown",
             )
+        if "label_read_tick" in action or "label_conflict" in action:
+            tick = action.get("label_read_tick")
+            phases = action["stage_steps"]
+            approach = phases.get("raise", 0) + phases.get("transit", 0)
+            require(
+                action["skill"] == "grasp"
+                and type(tick) is int
+                and approach + 2 <= tick <= approach + phases.get("descend", 0),
+                "invalid label read",
+            )
+            if "label_conflict" in action:
+                require(
+                    action["label_conflict"] is True
+                    and action["stage"] == "descend"
+                    and action["status"] == "blocked"
+                    and action["steps"] == tick
+                    and not phases.get("close")
+                    and not phases.get("lift"),
+                    "invalid label conflict",
+                )
         if "track_start_tick" in action:
             start = action["track_start_tick"]
             require(
@@ -133,6 +191,33 @@ def validate(record):
                 and action["skill"] == "grasp"
                 and action["stage_steps"].get("transit", 0) > 0,
                 "invalid transit tracking evidence",
+            )
+        if {
+            "track_handoff_tick",
+            "track_handoff_age",
+            "track_handoff_mm",
+        } & action.keys():
+            stages = action["stage_steps"]
+            age = action.get("track_handoff_age")
+            shift = action.get("track_handoff_mm")
+            tick = action.get("track_handoff_tick")
+            require(
+                action["skill"] == "grasp"
+                and type(tick) is int
+                and tick > 0
+                and tick == stages.get("raise", 0) + stages.get("transit", 0)
+                and type(age) is int
+                and 0 <= age <= 2
+                and type(shift) is int
+                and 0 <= shift <= 95,
+                "invalid tracking handoff",
+            )
+        if "track_ambiguous" in action:
+            require(
+                action["track_ambiguous"] is True
+                and action["skill"] == "grasp"
+                and action["status"] == "blocked",
+                "ambiguous track cannot continue",
             )
         if {
             "track_age_ticks",
@@ -202,6 +287,8 @@ def validate_contacts(record, report):
         "contact provenance",
     )
     motions = record["trace"]["steps"]
+    if "goal_audit" in report:
+        validate_goal_audit(motions, report["goal_audit"])
     expected = {
         seq: step
         for seq, step in enumerate(motions, 1)
@@ -224,6 +311,69 @@ def validate_contacts(record, report):
             and (not matched or item["both_on_same_body_at_close"])
             and (not item["retained_bilateral_contact_at_lift_end"] or matched >= 2),
             "contact measurements",
+        )
+
+
+def validate_goal_audit(motions, audit):
+    """The goal analysis can abstain, but never add a pick or a lift."""
+    if audit["status"] == "abstained":
+        require(audit["grasps"] == [], "goal abstention")
+        return
+    picks = {i: s for i, s in enumerate(motions, 1) if s["skill"] == "grasp"}
+    require(
+        audit["status"] == "resolved"
+        and [g["seq"] for g in audit["grasps"]] == list(picks),
+        "goal coverage",
+    )
+    for g in audit["grasps"]:
+        step = picks[g["seq"]]
+        require(g["verified"] is ("status" in step), "goal verification")
+        if not g["verified"]:
+            require(set(g) == {"seq", "verified"}, "unverified grasp evidence")
+            continue
+        n = step["stage_steps"].get("lift", 0)
+        touched = g["target_contact_lift_samples"]
+        both = g["target_bilateral_lift_samples"]
+        peak = g["target_peak_rise_mm"]
+        require(
+            type(g["lift_samples"]) is int
+            and g["lift_samples"] == n
+            and type(touched) is int
+            and type(both) is int
+            and 0 <= both <= touched <= n
+            and g["blocked_descent"]
+            is (step["stage"] == "descend" and step["status"] == "blocked")
+            and type(g["receiver_touched"]) is bool,
+            "goal motion",
+        )
+        for phase, fields in [
+            ("descend", ["descent_touched_target", "descent_touched_other"]),
+            (
+                "close",
+                [
+                    "target_contact_at_close",
+                    "target_bilateral_at_close",
+                    "other_contact_at_close",
+                ],
+            ),
+            ("lift", ["target_contact_at_lift_end"]),
+        ]:
+            for field in fields:
+                require(
+                    type(g[field]) is bool
+                    if step["stage_steps"].get(phase)
+                    else g[field] is None,
+                    "goal phase",
+                )
+        require(
+            (not g["target_bilateral_at_close"] or g["target_contact_at_close"])
+            and (not g["target_contact_at_lift_end"] or touched > 0)
+            and (
+                (type(peak) in (int, float) and math.isfinite(peak) and peak >= 0)
+                if n
+                else peak is None
+            ),
+            "goal contact",
         )
 
 

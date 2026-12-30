@@ -1,0 +1,42 @@
+{
+  "controls_sha256": "f71b6e7a382734c8ec128852ff2133a2cac1673601b1cbd42501a36fde38b8e3",
+  "checked_motion_endpoints": 2,
+  "lifts": [
+    {
+      "seq": 1,
+      "lift_samples": 18,
+      "gap_at_close_mm": 8,
+      "hand_rise_mm": 193.91,
+      "finger_sides_at_close": 2,
+      "both_on_same_body_at_close": true,
+      "max_rise_of_touched_bodies_mm": 191.73,
+      "bilateral_samples_in_lift": 18,
+      "retained_bilateral_contact_at_lift_end": true,
+      "post_lift_ticks_before_open_or_end": 47,
+      "terminal_gap_before_open_or_end_mm": 6,
+      "bilateral_contact_before_open_or_end": true,
+      "terminal_rise_before_open_or_end_mm": 103.98
+    }
+  ],
+  "goal_audit": {
+    "status": "resolved",
+    "grasps": [
+      {
+        "seq": 1,
+        "verified": true,
+        "receiver_touched": false,
+        "blocked_descent": false,
+        "descent_touched_target": false,
+        "descent_touched_other": false,
+        "target_contact_at_close": true,
+        "other_contact_at_close": false,
+        "target_bilateral_at_close": true,
+        "lift_samples": 17,
+        "target_contact_lift_samples": 17,
+        "target_bilateral_lift_samples": 17,
+        "target_contact_at_lift_end": true,
+        "target_peak_rise_mm": 191.73
+      }
+    ]
+  }
+}

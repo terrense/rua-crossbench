@@ -1,0 +1,26 @@
+{
+  "controls_sha256": "651030ac5e0d6ba5876eafb79d41c9189e7783ea3283c135be13f97937aaa32d",
+  "checked_motion_endpoints": 6,
+  "lifts": [],
+  "goal_audit": {
+    "status": "resolved",
+    "grasps": [
+      {
+        "seq": 1,
+        "verified": true,
+        "receiver_touched": false,
+        "blocked_descent": false,
+        "descent_touched_target": true,
+        "descent_touched_other": false,
+        "target_contact_at_close": null,
+        "other_contact_at_close": null,
+        "target_bilateral_at_close": null,
+        "lift_samples": 0,
+        "target_contact_lift_samples": 0,
+        "target_bilateral_lift_samples": 0,
+        "target_contact_at_lift_end": null,
+        "target_peak_rise_mm": null
+      }
+    ]
+  }
+}

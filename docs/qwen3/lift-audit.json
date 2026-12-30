@@ -95,5 +95,49 @@
     "trace_sha256": "192138734d53c5cf409978174a5fe5c7d47270c030da38d7efcef75d3535c8c9",
     "native_events_sha256": "3eebfa3bdcafdefdd4c86302847756cd240ff64dba19a691d3655ca4512aca63",
     "lifts": []
+  },
+  "rua17": {
+    "trace_sha256": "7967e6660a80f2d663d7b1a321e568ab7e93f023b1fde245000c72286bf37288",
+    "native_events_sha256": "642b4bc3d81fb5ec780088d6ed04b73a171624754d45e62fe4f73b85e5f40b11",
+    "lifts": [
+      {
+        "seq": 6,
+        "start_s": 8.3,
+        "end_s": 9.450000000000001,
+        "initial_gap_mm": 64,
+        "final_gap_mm": 64,
+        "hand_rise_mm": 200,
+        "max_logged_center_rise_mm": 199.64,
+        "centers": 10,
+        "samples": 24
+      }
+    ]
+  },
+  "rua18": {
+    "trace_sha256": "dac633fac4746babd567ebaebfc5dece29b6d91854a0bfd13eb2bdf5624d8ae2",
+    "native_events_sha256": "4b225f44285752b817bc046ebf636cc4ef0a7263c6a70006c9852258fb6e3c14",
+    "lifts": [
+      {
+        "seq": 6,
+        "start_s": 8.3,
+        "end_s": 9.450000000000001,
+        "initial_gap_mm": 64,
+        "final_gap_mm": 64,
+        "hand_rise_mm": 200,
+        "max_logged_center_rise_mm": 199.64,
+        "centers": 10,
+        "samples": 24
+      }
+    ]
+  },
+  "rua19": {
+    "trace_sha256": "6220e7035c030d5de6b17a15d58fa0e8df3785f182dc8fd8547c85befa5f31bf",
+    "native_events_sha256": "f8dc7212a77f332b4c33966c2cba0f2a6463f0206e7d7a4e65ddf348f8e12c93",
+    "lifts": []
+  },
+  "rua20": {
+    "trace_sha256": "ea0435c6011c2f339c27d916fe60a1b7eab90cd9ea7c403660c9ded1409362e0",
+    "native_events_sha256": "c82fbdc37a626c59106f90f4d240d8a64bf7c378e30525b2677f1939ff277391",
+    "lifts": []
   }
 }

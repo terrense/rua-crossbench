@@ -1,0 +1,349 @@
+{
+  "id": "casa02",
+  "benchmark": "RoboCasa365",
+  "submitted": false,
+  "rua": "3f21570a0b73e6728bd054576005509c8c970d8f",
+  "driver": "0cd7a0c6cc4df257cb6748569387642dd257505d",
+  "model": "Qwen3-1.7B-Q8_0",
+  "weights_sha256": "0fad595ab9c88f3e99395ba9ef904266aa375b3e098357d7ff366e0f187105e1",
+  "source_sha256": "c41387bece887040ef7e93176b2230f768e0994d854acd82f2839cbd0e821ca0",
+  "trial": {
+    "suite": "robocasa365",
+    "task_id": "PickPlaceCounterToCabinet",
+    "trial": 0,
+    "seed": 0,
+    "horizon": 750,
+    "split": "pretrain",
+    "registry_horizon": 750,
+    "development_cap": false,
+    "robocasa": "1.0.1"
+  },
+  "native": {
+    "steps": 121,
+    "end": "stopped",
+    "success": false
+  },
+  "command_counts": {
+    "arm_commands": 109,
+    "base_commands": 0,
+    "jaw_switches": 0
+  },
+  "controls_sha256": "a2f337d366d24511024d0ec29c8257cdf6b3b80ff249c66450d6b145c9e3a98f",
+  "trace": {
+    "horizon": 750,
+    "turns": 6,
+    "sha256": "4b34b03626eb5caa3995a10757009f2dad1a7fd605d770dc8807c5b164397554",
+    "calls": [
+      {
+        "seq": 0,
+        "stage": "language",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 71,
+        "output_tokens": 25,
+        "seconds": 2.1293
+      },
+      {
+        "seq": 0,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 219,
+        "output_tokens": 17,
+        "seconds": 2.2012
+      },
+      {
+        "seq": 0,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 356,
+        "output_tokens": 9,
+        "seconds": 2.9118
+      },
+      {
+        "seq": 1,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 299,
+        "output_tokens": 18,
+        "seconds": 2.7168
+      },
+      {
+        "seq": 1,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 483,
+        "output_tokens": 8,
+        "seconds": 3.4323
+      },
+      {
+        "seq": 2,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 298,
+        "output_tokens": 19,
+        "seconds": 3.1094
+      },
+      {
+        "seq": 2,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 439,
+        "output_tokens": 9,
+        "seconds": 3.1051
+      },
+      {
+        "seq": 3,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 331,
+        "output_tokens": 21,
+        "seconds": 3.2142
+      },
+      {
+        "seq": 3,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 504,
+        "output_tokens": 9,
+        "seconds": 3.379
+      },
+      {
+        "seq": 4,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 342,
+        "output_tokens": 21,
+        "seconds": 3.1744
+      },
+      {
+        "seq": 4,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 520,
+        "output_tokens": 11,
+        "seconds": 4.01
+      },
+      {
+        "seq": 5,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 333,
+        "output_tokens": 22,
+        "seconds": 3.1187
+      },
+      {
+        "seq": 5,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 489,
+        "output_tokens": 10,
+        "seconds": 3.5341
+      }
+    ],
+    "steps": [
+      {
+        "skill": "open",
+        "status": "reached",
+        "stage": "open",
+        "steps": 12,
+        "stage_steps": {
+          "open": 12
+        },
+        "error_mm": [
+          0,
+          0,
+          0
+        ],
+        "opening_mm": 78,
+        "orientation_error_mrad": 355,
+        "jaw": {
+          "start_mm": 41,
+          "target_mm": 70,
+          "tolerance_mm": 2,
+          "samples_mm": [
+            43,
+            47,
+            53,
+            60,
+            67,
+            72,
+            75,
+            76,
+            77,
+            77,
+            78,
+            78
+          ],
+          "tracking": "reached"
+        },
+        "identity": null,
+        "visual_carried": false
+      },
+      {
+        "skill": "move",
+        "status": "reached",
+        "stage": "move",
+        "steps": 20,
+        "stage_steps": {
+          "move": 20
+        },
+        "error_mm": [
+          3,
+          0,
+          5
+        ],
+        "opening_mm": 79,
+        "orientation_error_mrad": 17,
+        "identity": null,
+        "visual_carried": false
+      },
+      {
+        "skill": "move",
+        "status": "reached",
+        "stage": "move",
+        "steps": 9,
+        "stage_steps": {
+          "move": 9
+        },
+        "error_mm": [
+          -3,
+          0,
+          0
+        ],
+        "opening_mm": 79,
+        "orientation_error_mrad": 1,
+        "identity": null,
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "blocked",
+        "stage": "descend",
+        "steps": 61,
+        "stage_steps": {
+          "transit": 35,
+          "descend": 26
+        },
+        "error_mm": [
+          23,
+          12,
+          8
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 188,
+        "correction_mm": [
+          0,
+          0,
+          0
+        ],
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "move",
+        "status": "blocked",
+        "stage": "move",
+        "steps": 13,
+        "stage_steps": {
+          "move": 13
+        },
+        "error_mm": [
+          43,
+          -11,
+          13
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 105,
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "blocked",
+        "stage": "raise",
+        "steps": 6,
+        "stage_steps": {
+          "raise": 6
+        },
+        "error_mm": [
+          25,
+          -29,
+          123
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 188,
+        "identity": "uncertain",
+        "visual_carried": false
+      }
+    ],
+    "views": [
+      {
+        "seq": 0,
+        "regions": 1,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 1,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 1,
+        "regions": 1,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 1,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 2,
+        "regions": 0,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 0,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 3,
+        "regions": 2,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 1,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 4,
+        "regions": 2,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 0,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 5,
+        "regions": 1,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 1,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 6,
+        "regions": 2,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 1,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      }
+    ],
+    "loop": {
+      "reason": "budget_turns",
+      "receipts": 6
+    },
+    "remaining": 629
+  }
+}

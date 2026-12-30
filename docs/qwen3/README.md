@@ -1,10 +1,14 @@
 # Local Qwen3 manipulation experiments
 
+[LIBERO Spatial, all 10 tasks](spatial.md)
+
+At one matched initialization per task, one task passed in each ten-task sweep. The [comparison](spatial.md#paired-retest) includes independent post-run contact checks for all 20 trials. Four selected follow-up trials are reported separately. See the [moving-object check](spatial.md#moving-object-check-on-ruabench) for measured wrist and entity displacement.
+
 [Episode index](episodes.csv) · [Native summaries](episodes/) · [Lift audit](lift-audit.json) · [Earlier Qwen2.5 series](../live-rua/README.md)
 
 These are local development runs. No submission, hosted evaluation or aggregate leaderboard estimate is implied. The trial unit is one task, initial condition, policy revision and execution mode. A repeated seed across revisions is a paired diagnostic, not additional coverage.
 
-## Latest paired retests
+## Earlier paired retests
 
 [Matched outcomes, contact checks and failures](retest.md) · [Full RUA change set](https://github.com/terrense/ros2-multimodal-robot-collab/pull/15)
 

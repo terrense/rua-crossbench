@@ -1,8 +1,14 @@
 # RUA CrossBench
 
+[LIBERO Spatial 全部 10 项与失败分解](docs/qwen3/spatial.md)
+
+本地 Qwen3-1.7B 跑完 LIBERO Spatial 全部 10 个任务。每项固定同一初态，两版均为 1/10，仅任务 0 通过。两轮共 20 局，均已单独回放核验。新版提出 9 个菜单外抓点，7 个进入最终比较，0 个被执行。[逐项对照与接触证据](docs/qwen3/spatial.md#paired-retest)另列 4 局针对失败的诊断，不计入这两轮。
+
+[RUABench 移动抓取](docs/qwen3/spatial.md#moving-object-check-on-ruabench)在 6 次决策内完成跟随和抬升，但抓到的可见编号与指令不符，0/100。[另三局 14 次决策的复测](docs/qwen3/spatial.md#extending-only-the-decision-limit)也均为 0/100，其中一版连续三次在闭夹前拦截编号冲突。最终版 [robosuite Lift](docs/qwen3/episodes/suite24.json) 第 54 步通过，[RoboCasa365](docs/qwen3/episodes/casa02.json) 未通过。所有结果均为本地开发测试。
+
 [Qwen3-1.7B 本地复测](docs/qwen3/README.md) · [抓取复测与失败分析](docs/qwen3/retest.md) · [逐局结果](docs/qwen3/episodes.csv) · [抬升与物体位移核验](docs/qwen3/lift-audit.json)
 
-本轮使用本地 Qwen3-1.7B。RUA `1bddfbc` 在 LIBERO Spatial 的 3 个条件中通过 2 个，均为任务 0 的不同初态。任务 1 搬运时未能到达放置点。robosuite Lift 在第 54 步成功。RUABench 仍为 0/100，[RoboCasa365 首局](docs/qwen3/episodes/casa01.json) 也未通过。各环境使用的提交、决策预算和原生结果见[配对记录](docs/qwen3/retest.md)。这些是本地开发样本，未提交官方排名。
+较早一轮使用本地 Qwen3-1.7B。RUA `1bddfbc` 在 LIBERO Spatial 的 3 个条件中通过 2 个，均为任务 0 的不同初态。任务 1 搬运时未能到达放置点。robosuite Lift 在第 54 步成功。RUABench 仍为 0/100，[RoboCasa365 首局](docs/qwen3/episodes/casa01.json) 也未通过。各环境使用的提交、决策预算和原生结果见[配对记录](docs/qwen3/retest.md)。这些是本地开发样本，未提交官方排名。
 
 [早期完整 RUA 跨环境复测](docs/live-rua/README.md) · [逐局记录](docs/live-rua/episodes.csv) · [复现协议](docs/live-rua/PROTOCOL.md) · [夹持曲线](docs/live-rua/lift-profile.svg)
 

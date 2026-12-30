@@ -3,6 +3,11 @@
 Run in a separate process after scoring. The policy is never loaded as an
 agent and receives none of this information. No names, target IDs, poses or
 control sequences are exported. This tool cannot submit or change a score.
+
+With --goal-audit, also inspect a single binary BDDL relation after the replay
+checks pass. Contact means at least one finger on a free root. Other includes
+the receiver. Lift samples exclude the last closure tick. Rise is relative to
+that tick. Missing stages have no contact or height verdict.
 """
 
 import argparse
@@ -12,6 +17,67 @@ import re
 from pathlib import Path
 
 import numpy as np
+
+if __package__:
+    from .export_live import read_episode
+else:  # Direct use from a simulator's Python environment.
+    from export_live import read_episode
+
+
+def verified_episode(path, record):
+    """Resolve a trace only after checking its ledger and selected row."""
+    index = record.get("batch_row")
+    if ("batch_row" in record or "batch_sha256" in record) and (
+        type(index) is not int or "batch_sha256" not in record
+    ):
+        raise ValueError("incomplete batch provenance")
+    row, provenance = read_episode(path, index)
+    if any(record.get(key) != value for key, value in provenance.items()):
+        raise ValueError("local archive digest mismatch")
+    for key in ("suite", "task_id", "trial", "seed", "horizon", "warmup"):
+        if key in row and row[key] != record["trial"].get(key):
+            raise ValueError("local trial mismatch")
+    return row
+
+
+def _free_root(model, body):
+    while model.body_parentid[body]:
+        body = int(model.body_parentid[body])
+    if model.body_jntnum[body] and model.jnt_type[model.body_jntadr[body]] == 0:
+        return body
+    return None
+
+
+def _goal_pair(plant):
+    """Resolve only a single public binary predicate and two distinct free roots."""
+    try:
+        goals = plant.parsed_problem["goal_state"]
+        if not isinstance(goals, (list, tuple)) or len(goals) != 1:
+            return None
+        goal = goals[0]
+        if not isinstance(goal, (list, tuple)) or len(goal) != 3:
+            return None
+        if not all(isinstance(v, str) and v for v in goal) or goal[0].lower() not in {
+            "on",
+            "in",
+        }:
+            return None
+        model = plant.sim.model
+        roots = []
+        for name in goal[1:]:
+            body = plant.obj_body_id[name]
+            if (
+                isinstance(body, bool)
+                or not isinstance(body, (int, np.integer))
+                or body < 1
+            ):
+                return None
+            roots.append(_free_root(model, int(body)))
+    except (AttributeError, KeyError, IndexError, TypeError):
+        return None
+    if None in roots or roots[0] == roots[1]:
+        return None
+    return tuple(roots)
 
 
 def grasp_contacts(sim, gripper):
@@ -35,18 +101,91 @@ def grasp_contacts(sim, gripper):
         for a, b in ((contact.geom1, contact.geom2), (contact.geom2, contact.geom1)):
             for i, group in enumerate(sides):
                 if a in group and b not in sides[0] and b not in sides[1]:
-                    body = int(sim.model.geom_bodyid[b])
-                    while sim.model.body_parentid[body]:
-                        body = int(sim.model.body_parentid[body])
-                    if (
-                        sim.model.body_jntnum[body]
-                        and sim.model.jnt_type[sim.model.body_jntadr[body]] == 0
-                    ):
+                    body = _free_root(sim.model, int(sim.model.geom_bodyid[b]))
+                    if body is not None:
                         hits[i].add(body)
     return hits
 
 
-def replay(folder, record):
+def _grasp_evidence(seq, receipt, stop, samples, pair):
+    target, receiver = pair
+    counts = receipt["stage_steps"]
+    lift = counts.get("lift", 0)
+    close = stop - lift
+    has_close = counts.get("close", 0) > 0
+    descent_end = close - counts.get("close", 0)
+    descent = range(descent_end - counts.get("descend", 0) + 1, descent_end + 1)
+    lifting = range(close + 1, stop + 1)
+    if lift and not has_close:
+        raise ValueError("lift without a closing sample")
+
+    def touched(i):
+        return samples[i][2] | samples[i][3]
+
+    def bilateral(i):
+        return target in samples[i][2] and target in samples[i][3]
+
+    return {
+        "seq": seq,
+        "verified": True,
+        "receiver_touched": any(
+            receiver in touched(i) for i in range(stop - receipt["steps"] + 1, stop + 1)
+        ),
+        "blocked_descent": receipt["stage"] == "descend"
+        and receipt["status"] == "blocked",
+        "descent_touched_target": any(target in touched(i) for i in descent)
+        if descent
+        else None,
+        "descent_touched_other": any(touched(i) - {target} for i in descent)
+        if descent
+        else None,
+        "target_contact_at_close": target in touched(close) if has_close else None,
+        "other_contact_at_close": bool(touched(close) - {target})
+        if has_close
+        else None,
+        "target_bilateral_at_close": bilateral(close) if has_close else None,
+        "lift_samples": lift,
+        "target_contact_lift_samples": sum(target in touched(i) for i in lifting),
+        "target_bilateral_lift_samples": sum(bilateral(i) for i in lifting),
+        "target_contact_at_lift_end": target in touched(stop) if lift else None,
+        "target_peak_rise_mm": round(
+            float(
+                max(samples[i][5][target] for i in range(close, stop + 1))
+                - samples[close][5][target]
+            ),
+            2,
+        )
+        if lift
+        else None,
+    }
+
+
+def goal_report(trace, samples, pair):
+    if pair is None:
+        return {"status": "abstained", "grasps": []}
+    results = []
+    stop = 0
+    for event in trace:
+        if event["event"] == "dispatch" and event["action"]["skill"] == "grasp":
+            results.append({"seq": event["seq"] + 1, "verified": False})
+        if event["event"] != "motion":
+            continue
+        receipt = event["receipt"]
+        stop += receipt["steps"]
+        if receipt["skill"] == "grasp":
+            if (
+                not results
+                or results[-1]["seq"] != event["seq"]
+                or results[-1]["verified"]
+            ):
+                raise ValueError("inconsistent grasp sequence")
+            if sum(receipt["stage_steps"].values()) != receipt["steps"]:
+                raise ValueError("invalid grasp phases")
+            results[-1] = _grasp_evidence(event["seq"], receipt, stop, samples, pair)
+    return {"status": "resolved", "grasps": results}
+
+
+def replay(folder, record, *, goal_audit=False):
     from libero.libero import benchmark
 
     from bench.live.libero import _environment, action, observe
@@ -63,7 +202,7 @@ def replay(folder, record):
         or record["native"]["end"] == "error"
     ):
         raise ValueError("need a completed local LIBERO trace")
-    (row,) = read("episodes.jsonl", record["source_sha256"])
+    row = verified_episode(folder / "episodes.jsonl", record)
     if not re.fullmatch("[0-9a-f]{32}", row["session"]):
         raise ValueError("invalid local session")
     folder = folder / row["session"]
@@ -71,6 +210,17 @@ def replay(folder, record):
     trace = read("events.jsonl", record["trace"]["sha256"])
     if trace[-1]["event"] != "end" or len(commands) != row["steps"]:
         raise ValueError("incomplete trace")
+    if goal_audit and (
+        trace[-1].get("failed") is not False
+        or row["end"] not in {"stopped", "horizon", "success"}
+        or row["success"] is not (row["end"] == "success")
+        or any(row[key] != record["native"][key] for key in ("steps", "end", "success"))
+        or any(
+            c["done"] is not (i == len(commands) and row["success"])
+            for i, c in enumerate(commands, 1)
+        )
+    ):
+        raise ValueError("invalid completed episode")
     suite = benchmark.get_benchmark_dict()[row["suite"]]()
     start = stop = 0
     lifts = []
@@ -115,6 +265,8 @@ def replay(folder, record):
                 heights,
                 np.copy(sim.data.body_xpos[:, 2]) * 1000,
             )
+        if goal_audit:
+            pair = _goal_pair(plant)
 
     result = []
     for seq, first, end in lifts:
@@ -164,11 +316,14 @@ def replay(folder, record):
                 else None,
             }
         )
-    return {
+    report = {
         "controls_sha256": record["controls_sha256"],
         "checked_motion_endpoints": len(margins),
         "lifts": result,
     }
+    if goal_audit:
+        report["goal_audit"] = goal_report(trace, samples, pair)
+    return report
 
 
 if __name__ == "__main__":
@@ -176,7 +331,16 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("record", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--goal-audit",
+        action="store_true",
+        help="Include offline BDDL contact diagnostics",
+    )
     args = parser.parse_args()
-    result = replay(args.directory, json.loads(args.record.read_text(encoding="utf8")))
+    result = replay(
+        args.directory,
+        json.loads(args.record.read_text(encoding="utf8")),
+        goal_audit=args.goal_audit,
+    )
     with args.out.open("x", encoding="utf8") as f:
         print(json.dumps(result, indent=2, allow_nan=False), file=f)

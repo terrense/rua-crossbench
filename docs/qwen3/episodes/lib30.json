@@ -1,0 +1,358 @@
+{
+  "id": "lib30",
+  "benchmark": "LIBERO",
+  "submitted": false,
+  "rua": "5ad342e6e587907ad2a5cd55cddac35113779794",
+  "driver": "0cd7a0c6cc4df257cb6748569387642dd257505d",
+  "model": "Qwen3-1.7B-Q8_0",
+  "weights_sha256": "0fad595ab9c88f3e99395ba9ef904266aa375b3e098357d7ff366e0f187105e1",
+  "source_sha256": "122edc7e41c3483998db5d4a5e9e688bc9e4121c69766a1764058da8d2f9c37d",
+  "batch_sha256": "9a08807791549adaa0d5f7291e3dda6ff027cdab144b178bac483631da258b93",
+  "batch_row": 6,
+  "trial": {
+    "suite": "libero_spatial",
+    "task_id": 6,
+    "trial": 0,
+    "seed": 0,
+    "horizon": 600,
+    "warmup": 5
+  },
+  "native": {
+    "steps": 280,
+    "end": "stopped",
+    "success": false
+  },
+  "controls_sha256": "08e1997fef02e16e87f438e85f70ec0809e76f0f63ba7db9e7a82d242d3591dd",
+  "trace": {
+    "horizon": 600,
+    "turns": 6,
+    "sha256": "3707b7f4bd1c06a5f7bdac4a9413b0e4e5bae85d8b66f6c35c359935f838681f",
+    "calls": [
+      {
+        "seq": 0,
+        "stage": "language",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 74,
+        "output_tokens": 24,
+        "seconds": 1.9653
+      },
+      {
+        "seq": 0,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 385,
+        "output_tokens": 22,
+        "seconds": 3.7715
+      },
+      {
+        "seq": 0,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 428,
+        "output_tokens": 10,
+        "seconds": 3.1182
+      },
+      {
+        "seq": 1,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 459,
+        "output_tokens": 22,
+        "seconds": 3.9079
+      },
+      {
+        "seq": 1,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 578,
+        "output_tokens": 12,
+        "seconds": 4.3458
+      },
+      {
+        "seq": 2,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 459,
+        "output_tokens": 22,
+        "seconds": 4.2655
+      },
+      {
+        "seq": 2,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 562,
+        "output_tokens": 15,
+        "seconds": 4.5713
+      },
+      {
+        "seq": 3,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 462,
+        "output_tokens": 23,
+        "seconds": 4.0708
+      },
+      {
+        "seq": 3,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 579,
+        "output_tokens": 10,
+        "seconds": 3.9957
+      },
+      {
+        "seq": 4,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 478,
+        "output_tokens": 22,
+        "seconds": 4.2263
+      },
+      {
+        "seq": 4,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 576,
+        "output_tokens": 10,
+        "seconds": 4.2415
+      },
+      {
+        "seq": 5,
+        "stage": "proposal",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 466,
+        "output_tokens": 22,
+        "seconds": 4.3108
+      },
+      {
+        "seq": 5,
+        "stage": "selection",
+        "model": "Qwen3-1.7B-Q8_0",
+        "input_tokens": 574,
+        "output_tokens": 13,
+        "seconds": 4.271
+      }
+    ],
+    "steps": [
+      {
+        "skill": "grasp",
+        "status": "blocked",
+        "stage": "descend",
+        "steps": 42,
+        "stage_steps": {
+          "transit": 17,
+          "descend": 25
+        },
+        "error_mm": [
+          0,
+          0,
+          -22
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 10,
+        "correction_mm": [
+          -4,
+          1,
+          0
+        ],
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "blocked",
+        "stage": "descend",
+        "steps": 45,
+        "stage_steps": {
+          "raise": 16,
+          "transit": 7,
+          "descend": 22
+        },
+        "error_mm": [
+          9,
+          -3,
+          5
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 13,
+        "correction_mm": [
+          0,
+          0,
+          0
+        ],
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "blocked",
+        "stage": "descend",
+        "steps": 46,
+        "stage_steps": {
+          "raise": 17,
+          "transit": 7,
+          "descend": 22
+        },
+        "error_mm": [
+          10,
+          -2,
+          5
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 13,
+        "correction_mm": [
+          0,
+          0,
+          0
+        ],
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "blocked",
+        "stage": "descend",
+        "steps": 47,
+        "stage_steps": {
+          "raise": 18,
+          "transit": 7,
+          "descend": 22
+        },
+        "error_mm": [
+          8,
+          -1,
+          4
+        ],
+        "opening_mm": 80,
+        "orientation_error_mrad": 11,
+        "correction_mm": [
+          0,
+          0,
+          0
+        ],
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "blocked",
+        "stage": "descend",
+        "steps": 61,
+        "stage_steps": {
+          "raise": 18,
+          "transit": 22,
+          "descend": 21
+        },
+        "error_mm": [
+          -2,
+          1,
+          -21
+        ],
+        "opening_mm": 81,
+        "orientation_error_mrad": 11,
+        "correction_mm": [
+          -4,
+          1,
+          0
+        ],
+        "identity": "uncertain",
+        "visual_carried": false
+      },
+      {
+        "skill": "grasp",
+        "status": "blocked",
+        "stage": "descend",
+        "steps": 39,
+        "stage_steps": {
+          "raise": 16,
+          "transit": 3,
+          "descend": 20
+        },
+        "error_mm": [
+          0,
+          0,
+          -22
+        ],
+        "opening_mm": 81,
+        "orientation_error_mrad": 10,
+        "correction_mm": [
+          -2,
+          -3,
+          0
+        ],
+        "identity": "uncertain",
+        "visual_carried": false
+      }
+    ],
+    "views": [
+      {
+        "seq": 0,
+        "regions": 6,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 6,
+        "destination_conflicts": 3,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 1,
+        "regions": 6,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 5,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 2,
+        "regions": 7,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 6,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 3,
+        "regions": 7,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 6,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 4,
+        "regions": 9,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 7,
+        "destination_conflicts": 3,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 5,
+        "regions": 7,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 5,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      },
+      {
+        "seq": 6,
+        "regions": 7,
+        "depth_available": false,
+        "depth_contacts": 0,
+        "graspable_regions": 5,
+        "destination_conflicts": 0,
+        "obstructed_regions": 0
+      }
+    ],
+    "loop": {
+      "reason": "budget_turns",
+      "receipts": 6
+    },
+    "remaining": 320
+  }
+}
