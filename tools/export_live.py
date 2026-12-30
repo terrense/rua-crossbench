@@ -52,6 +52,20 @@ def keep(d, names):
     return {k: d[k] for k in names.split() if k in d}
 
 
+# Only these constant policy messages may enter the public histogram. An
+# exception from another component could contain paths or prompt fragments.
+REJECTION_CODES = {
+    "translation needs 4 to 110 mm and zero yaw": "translation_arguments",
+    "this tool requires zero offsets": "nonzero_offsets",
+    "turn needs zero translation and 5 to 30 degrees in either direction": "turn_arguments",
+    "ambiguous contact or finger clearance": "contact_clearance",
+    "insufficient clearance for free translation": "translation_clearance",
+    "same blocked contact": "blocked_contact",
+    "visited endpoint": "visited_endpoint",
+    "workspace or command budget": "workspace_or_budget",
+}
+
+
 def summarize(path):
     events = lines(path)
     if not events or events[0]["event"] != "begin":
@@ -72,6 +86,10 @@ def summarize(path):
             )
         elif kind in {"tool_rejected", "tool_fallback"}:
             trace[kind] = trace.get(kind, 0) + 1
+            if kind == "tool_rejected":
+                codes = trace.setdefault("rejection_counts", {})
+                code = REJECTION_CODES.get(row.get("reason"), "other")
+                codes[code] = codes.get(code, 0) + 1
         elif kind == "dispatch":
             if row["seq"] != len(trace["steps"]):
                 raise ValueError("action sequence")
@@ -88,6 +106,7 @@ def summarize(path):
                     "status stage steps stage_steps error_mm opening_mm "
                     "orientation_error_mrad jaw transport_gap_lost guarded_move min_gap_mm "
                     "extended_descent extended_lift extended_transit lift_z_gap_mm ramped_lift "
+                    "lift_brake_at_mm lift_brake_steps "
                     "thin_load_brakes transit_eta_steps track_recovered track_rejected_obstacle "
                     "track_samples track_start_tick track_expired velocity_um_per_tick "
                     "track_age_ticks rejected_shift_um track_stale track_shift_exceeded "

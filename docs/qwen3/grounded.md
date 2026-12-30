@@ -9,6 +9,7 @@
 | [d99667e](https://github.com/terrense/ros2-multimodal-robot-collab/tree/d99667e84acadab1b7795978f85e491ee5519091) | LIBERO Spatial 0，初态 0 | [失败](grounded/full31-0.json) | 201 | 18 |
 | [3dd894d](https://github.com/terrense/ros2-multimodal-robot-collab/tree/3dd894d9f85f0cf72a3bbc4bb7467105ebc699d8) | LIBERO Spatial 0，初态 0 | [成功](grounded/full25-0.json) | 150 | 5 |
 | 3dd894d | robosuite 1.4 Lift，种子 0 | [成功](grounded/suite25-0.json) | 54 | 3 |
+| [ce18a9d](https://github.com/terrense/ros2-multimodal-robot-collab/tree/ce18a9db77d78b4439e7216dc8a01d6862131979) | LIBERO Spatial 0，初态 0 | [成功](grounded/full26-0.json) | 150 | 5 |
 
 第一版把启动时的半开夹爪当作可以放置的信号。第一次接近接收面在 31 步后受阻。后续抓取曾把末端抬到 226 mm，横移 11 步后夹距由 7 mm 降到 4 mm，驱动报告失去夹持。第二版要求先有抓取或视觉持物证据，并按实测速度限制薄物体横向加速。第二版直接抓取、放置，第 150 步原生完成信号为真。
 
@@ -55,3 +56,30 @@ RUABench 使用 [原生执行说明](../../bench/live/ruabench/README.md)。小�
 ## 核对运行进度
 
 运行 `python tools/sweep_status.py RUN_DIRECTORY [RUN_DIRECTORY ...]` 读取已写入的完整记录。工具只读计划与回执，分开列出已计分局、有效失败、跳过原因与待跑数量。正在写入的半行不会被计入分母。遇到重复、跨计划或与冻结条件不符的回执会报错。该工具不替代原生评分器。
+
+## 转腕与抬升反馈
+
+[ce18a9d](https://github.com/terrense/ros2-multimodal-robot-collab/tree/ce18a9db77d78b4439e7216dc8a01d6862131979) 加入受限的原地转腕和按工具类型收紧的参数重试。[Spatial 复测](grounded/full26-0.json)和 [3dd894d](grounded/full25-0.json) 同在第 150 步完成，控制流的 SHA-256 相同。两局都没有请求转腕。这个对照只能检查已有动作的回归，不能证明已学会操作旋钮。
+
+[25ae1c6](https://github.com/terrense/ros2-multimodal-robot-collab/tree/25ae1c62f392a65e554e43d17bfa63b15adafe11) 在抬升中观察最近三次夹距。若夹距快速收窄，暂时停止手臂运动，保持闭夹命令，稳定后分两步恢复。夹空、受阻、超时检查照常生效。公共记录保留首次制动的高度及夹距、制动步数和最终状态。仅靠夹距不能确认物体身份，注入传感器序列的单元测试不计入成功率。
+
+## 双臂评测范围
+
+RoboDojo 的 X5 原生配置有 54 项，每项 3 个种子。90 组各 50 局，72 组各 25 局，共 6,300 局。布局文件数不等于回合数。单局试跑与原生批次分开，未完成的资产、缺少控制记录和原生异常都不得计分。当前适配器只能主动控制一侧，夹距依赖腕部 RGB 估算。
+
+## RUABench 本地离线计分
+
+[3dd894d 的原生回执](grounded/p25-01-0-0.json)对应 C-TR-01、warehouse、种子 0。原生评测器在 160 秒仿真时限结束后判定失败，汇总复核得分 **0/100**。目标拦截未达标。此版本有 1 个有效条件，另外 629 个没有结果。没有计算总体平均分。
+
+这局运行 14 轮决策、306 步控制和 48 次本地推理。3 次抓取尝试中，第一次闭夹后丢失夹持信号，第二次在横移途中受阻，第三次横移超时。第一抓开始抬升时末端高度 24 mm，夹距 34 mm。升至 48 mm 时夹距 36 mm，随后五个读数依次为 31、25、16、7、2 mm，最终高度 76 mm。无法仅从这些读数确定是否曾抓住目标包裹。
+
+7 轮使用了动作比较，其中 3 次执行菜单外平移，3 次抓取均来自已有候选。另 7 轮退回菜单。19 次参数拒绝中，15 次不满足平移长度或零转角约束，4 次为不接受偏移的工具提供了非零值。参数拒绝数按模型调用统计，每轮可能出现多次。后续的参数重试和夹距制动尚未在这一条件上证明提分。
+
+## 制动版匹配复测
+
+| 策略 | 条件 | 结果 | 控制步 | 推理请求 |
+|---|---|---|---:|---:|
+| [25ae1c6](https://github.com/terrense/ros2-multimodal-robot-collab/tree/25ae1c62f392a65e554e43d17bfa63b15adafe11) | robosuite 1.4 Lift，种子 0 | [成功](grounded/suite27-0.json) | 54 | 3 |
+| 25ae1c6 | LIBERO Spatial 0，初态 0 | [成功](grounded/full27-0.json) | 150 | 5 |
+
+两局与各自的 3dd894d 对照具有相同的控制序列哈希，都未触发制动。结果支持已通过样本没有退化。评估制动是否有效还需要在同一版本下完成发生夹距骤缩的场景和未筛选的初态。

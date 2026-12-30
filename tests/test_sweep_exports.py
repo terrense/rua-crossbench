@@ -66,5 +66,35 @@ class TestSweepExports(unittest.TestCase):
             file.write_text("\n".join(map(json.dumps, events)), encoding="utf8")
             report = summarize(file)
             self.assertEqual(report["tool_rejected"], 1)
+            self.assertEqual(report["rejection_counts"], {"other": 1})
             self.assertEqual(report["comparisons"], [{"seq": 0, "novel": True}])
             self.assertNotIn("private", json.dumps(report))
+
+    def test_brake_is_measured_telemetry_and_rejections_are_aggregated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "events.jsonl"
+            rejection = {"event": "tool_rejected", "reason": "this tool requires zero offsets"}
+            events = [
+                {"event": "begin", "horizon": 100, "turns": 7},
+                rejection,
+                rejection,
+                {"event": "dispatch", "seq": 0, "action": {"skill": "grasp"}},
+                {
+                    "event": "motion",
+                    "seq": 1,
+                    "receipt": {
+                        "stage": "lift",
+                        "skill": "grasp",
+                        "actual_mm": [1, 2, 70],
+                        "lift_brake_at_mm": [50, 31],
+                        "lift_brake_steps": 4,
+                        "status": "empty_closure",
+                    },
+                },
+            ]
+            file.write_text("\n".join(map(json.dumps, events)), encoding="utf8")
+            report = summarize(file)
+            self.assertEqual(report["rejection_counts"], {"nonzero_offsets": 2})
+            self.assertEqual(report["steps"][0]["lift_brake_at_mm"], [50, 31])
+            self.assertEqual(report["steps"][0]["lift_brake_steps"], 4)
+            self.assertEqual(report["steps"][0]["status"], "empty_closure")
