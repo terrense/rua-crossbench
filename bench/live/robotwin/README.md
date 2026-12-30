@@ -82,3 +82,10 @@ These count toward the 20-command startup limit and the episode budget.
 The pose, orientation and both gripper targets remain unchanged during
 confirmation. The gap remains null until both estimates agree. Once the
 planner takes over, a missing estimate interrupts execution.
+
+If exactly one fingertip is missing, the estimator may check a second
+contour on the same rigid moving finger. It projects the slider geometry
+from the published prismatic link into the current images. It retains the
+same support and score thresholds as the pad detector, rejects conflicting
+views, and never copies the other finger extension or a previous gap.
+This remains an RGB estimate without independent physical ground truth.
