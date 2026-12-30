@@ -12,7 +12,7 @@ import uuid
 from collections import Counter
 from pathlib import Path
 
-from bench.live._sweep import execute, key, outcome
+from bench.live._sweep import execute, key, outcome, with_prior_coverage
 
 from .catalog import TABLE, UPSTREAM, distribution, read_table, select
 
@@ -66,6 +66,7 @@ def parse(argv):
         help="offline coverage report without launching or writing",
     )
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--prior-coverage", type=Path)
     parser.add_argument(
         "--retry-errors",
         action="store_true",
@@ -306,7 +307,7 @@ def coverage(header, rows):
 
 def main(argv=None):
     args = parse(argv)
-    header = plan(args)
+    header = with_prior_coverage(plan(args), args.prior_coverage)
     if args.plan_only:
         blocked = {
             key(job): dict(job, end="blocked", success=None)

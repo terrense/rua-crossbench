@@ -1,9 +1,10 @@
 """Simulator-independent, sequential sweeps with a frozen plan and resumable episode ledger."""
 
+import hashlib
 import json
 import os
 import uuid
-from collections import Counter
+from collections import Counter, deque
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -18,6 +19,56 @@ def outcome(row):
     if row["success"] is None:
         return row["end"]
     return "success" if row["success"] else "failure"
+
+
+def with_prior_coverage(header, source):
+    """Reorder an entire new campaign without importing scores or skipping jobs.
+
+    Alternate three previously unseen tasks with one matched repeat. Visit
+    every task once before another initial condition of the same task. Keep
+    per-task seed and split order, and bind the input bytes to the plan.
+    """
+    if source is None:
+        return header
+    raw = Path(source).read_bytes()
+    coverage = json.loads(raw)
+    if set(coverage) != {"schema", "scored_tasks"} or coverage["schema"] != 1:
+        raise ValueError("invalid prior coverage snapshot")
+    prior = set()
+    for pair in coverage["scored_tasks"]:
+        if (
+            type(pair) is not list
+            or len(pair) != 2
+            or type(pair[0]) is not str
+            or type(pair[1]) not in (int, str)
+            or tuple(pair) in prior
+        ):
+            raise ValueError("invalid or duplicate task in coverage")
+        prior.add(tuple(pair))
+    buckets = {}
+    for job in header["jobs"]:
+        buckets.setdefault((job["suite"], job["task_id"]), deque()).append(job)
+    if prior and not prior.intersection(buckets):
+        raise ValueError("prior coverage has no tasks in this plan")
+    fresh = deque(k for k in buckets if k not in prior)
+    seen = deque(k for k in reversed(buckets) if k in prior)
+    order = []
+    while fresh or seen:
+        for _ in range(min(3, len(fresh))):
+            order.append(fresh.popleft())
+        if seen:
+            order.append(seen.popleft())
+    jobs = []
+    while order:
+        for k in order:
+            jobs.append(buckets[k].popleft())
+        order = [k for k in order if buckets[k]]
+    return dict(
+        header,
+        jobs=jobs,
+        ordering="three_new_one_matched",
+        prior_coverage_sha256=hashlib.sha256(raw).hexdigest(),
+    )
 
 
 def coverage(header, rows):
