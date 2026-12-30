@@ -26,3 +26,7 @@ jobs:
         run: python3 -I -B tools/check_single.py
       - name: Verify 32 paired CPU episodes and media
         run: python3 -I -B tools/check_ablate_archive.py
+      - name: Validate live summaries and the local Qwen3 series
+        run: |
+          python3 -I -B tools/check_live.py
+          python3 -I -B tools/check_live.py --qwen3

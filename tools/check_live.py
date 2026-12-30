@@ -23,6 +23,14 @@ def sha(text, length=64):
 
 def validate(record):
     b, trial, native = record["benchmark"], record["trial"], record["native"]
+    if {"batch_sha256", "batch_row"} & record.keys():
+        require(
+            b != "RUABench"
+            and sha(record.get("batch_sha256", ""))
+            and type(record.get("batch_row")) is int
+            and record["batch_row"] >= 0,
+            "invalid batch reference",
+        )
     require(
         record["submitted"] is False and sha(record["source_sha256"]), "local record"
     )
@@ -133,6 +141,33 @@ def validate(record):
                 and action["skill"] == "grasp"
                 and action["stage_steps"].get("transit", 0) > 0,
                 "invalid transit tracking evidence",
+            )
+        if {
+            "track_handoff_tick",
+            "track_handoff_age",
+            "track_handoff_mm",
+        } & action.keys():
+            stages = action["stage_steps"]
+            age = action.get("track_handoff_age")
+            shift = action.get("track_handoff_mm")
+            tick = action.get("track_handoff_tick")
+            require(
+                action["skill"] == "grasp"
+                and type(tick) is int
+                and tick > 0
+                and tick == stages.get("raise", 0) + stages.get("transit", 0)
+                and type(age) is int
+                and 0 <= age <= 2
+                and type(shift) is int
+                and 0 <= shift <= 95,
+                "invalid tracking handoff",
+            )
+        if "track_ambiguous" in action:
+            require(
+                action["track_ambiguous"] is True
+                and action["skill"] == "grasp"
+                and action["status"] == "blocked",
+                "ambiguous track cannot continue",
             )
         if {
             "track_age_ticks",

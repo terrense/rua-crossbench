@@ -19,6 +19,35 @@ def lines(path):
     return [json.loads(line) for line in path.read_text(encoding="utf8").splitlines()]
 
 
+def read_episode(path, index=None):
+    """Hash the selected bytes and the batch from the same ledger snapshot."""
+    data = path.read_bytes()
+    records = data.splitlines(keepends=True)
+    if index is None:
+        if len(records) != 1:
+            raise ValueError("expected one episode without --row")
+        return json.loads(records[0].decode("utf8")), {
+            "source_sha256": hashlib.sha256(data).hexdigest()
+        }
+    if type(index) is not int or not 0 <= index < len(records):
+        raise ValueError("episode row out of range")
+    rows = [json.loads(raw.decode("utf8")) for raw in records]
+    seen = set()
+    for row in rows:
+        try:
+            key = (row["suite"], row["task_id"], row["trial"], row["seed"])
+            if key in seen:
+                raise ValueError("duplicate episode in batch")
+            seen.add(key)
+        except (KeyError, TypeError) as error:
+            raise ValueError("invalid batch episode identity") from error
+    return rows[index], {
+        "source_sha256": hashlib.sha256(records[index]).hexdigest(),
+        "batch_sha256": hashlib.sha256(data).hexdigest(),
+        "batch_row": index,
+    }
+
+
 def keep(d, names):
     return {k: d[k] for k in names.split() if k in d}
 
@@ -55,6 +84,7 @@ def summarize(path):
                     "extended_descent extended_lift extended_transit lift_z_gap_mm ramped_lift "
                     "track_samples track_start_tick track_expired velocity_um_per_tick "
                     "track_age_ticks rejected_shift_um track_stale track_shift_exceeded "
+                    "track_handoff_tick track_handoff_age track_handoff_mm track_ambiguous "
                     "correction_mm finger_obstacle",
                 )
             )
@@ -135,8 +165,11 @@ def gym_activity(ticks):
 
 
 def export(args):
+    index = getattr(args, "row", None)
+    if index is not None and args.benchmark == "RUABench":
+        raise ValueError("RUABench does not support --row")
     result = {
-        "id": args.name,
+        "id": args.name if index is None else args.out.stem,
         "benchmark": args.benchmark,
         "submitted": False,
         "rua": args.rua,
@@ -168,14 +201,14 @@ def export(args):
         files = list((args.root / "agent" / args.name).glob("*/events.jsonl"))
     else:
         episode = args.root / args.name / "episodes.jsonl"
-        (row,) = lines(episode)
+        row, provenance = read_episode(episode, index)
+        result.update(provenance)
         result["trial"] = keep(row, "suite task_id trial seed horizon warmup")
         if args.benchmark == "RoboCasa365":
             result["trial"].update(
                 keep(row, "split registry_horizon development_cap robocasa")
             )
         result["native"] = keep(row, "steps end success error")
-        result["source_sha256"] = digest(episode)
         files = []
         if row["success"] is not None:
             folder = episode.parent / row["session"]
@@ -202,6 +235,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("name")
+    parser.add_argument(
+        "--row",
+        type=int,
+        help="Zero-based episodes.jsonl row. The output filename stem becomes the episode ID.",
+    )
     parser.add_argument(
         "--benchmark",
         choices=["RUABench", "LIBERO", "robosuite", "RoboCasa365"],

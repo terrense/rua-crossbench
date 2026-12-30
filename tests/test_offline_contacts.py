@@ -1,9 +1,13 @@
 """A bilateral hold requires two fingers and the same movable root."""
 
+import hashlib
+import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
-from tools.audit_libero_contacts import grasp_contacts
+from tools.audit_libero_contacts import grasp_contacts, verified_episode
 
 
 def contacts(*pairs):
@@ -26,6 +30,36 @@ def contacts(*pairs):
 
 
 class ContactTests(unittest.TestCase):
+    def test_replay_checks_batch_and_selected_episode_before_using_session(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "episodes.jsonl"
+            a = b'{"suite":"spatial","task_id":1,"trial":0,"seed":0}\r\n'
+            b = b'{"suite":"spatial","task_id":1,"trial":1,"seed":0}'
+            path.write_bytes(a + b)
+            row = json.loads(b)
+            record = {
+                "trial": row,
+                "source_sha256": hashlib.sha256(b).hexdigest(),
+                "batch_row": 1,
+                "batch_sha256": hashlib.sha256(a + b).hexdigest(),
+            }
+            self.assertEqual(verified_episode(path, record), row)
+            for key, wrong in (
+                ("batch_row", 0),
+                ("batch_row", None),
+                ("batch_sha256", "0" * 64),
+                ("source_sha256", "0" * 64),
+                ("trial", json.loads(a)),
+            ):
+                with self.subTest(key=key, wrong=wrong), self.assertRaises(ValueError):
+                    verified_episode(path, {**record, key: wrong})
+            path.write_bytes(a.replace(b"\r\n", b"\n") + b)
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                verified_episode(path, record)
+            path.write_bytes(b)
+            legacy = {"trial": row, "source_sha256": record["source_sha256"]}
+            self.assertEqual(verified_episode(path, legacy), row)
+
     def test_two_different_bodies_do_not_make_a_hold(self):
         a, b = contacts((0, 2, 0), (3, 1, -0.001))
         self.assertTrue(a and b)

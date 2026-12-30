@@ -13,6 +13,27 @@ from pathlib import Path
 
 import numpy as np
 
+if __package__:
+    from .export_live import read_episode
+else:  # Direct use from a simulator's Python environment.
+    from export_live import read_episode
+
+
+def verified_episode(path, record):
+    """Resolve a trace only after checking its ledger and selected row."""
+    index = record.get("batch_row")
+    if ("batch_row" in record or "batch_sha256" in record) and (
+        type(index) is not int or "batch_sha256" not in record
+    ):
+        raise ValueError("incomplete batch provenance")
+    row, provenance = read_episode(path, index)
+    if any(record.get(key) != value for key, value in provenance.items()):
+        raise ValueError("local archive digest mismatch")
+    for key in ("suite", "task_id", "trial", "seed", "horizon", "warmup"):
+        if key in row and row[key] != record["trial"].get(key):
+            raise ValueError("local trial mismatch")
+    return row
+
 
 def grasp_contacts(sim, gripper):
     """Count simultaneous left and right contact on the same free body."""
@@ -63,7 +84,7 @@ def replay(folder, record):
         or record["native"]["end"] == "error"
     ):
         raise ValueError("need a completed local LIBERO trace")
-    (row,) = read("episodes.jsonl", record["source_sha256"])
+    row = verified_episode(folder / "episodes.jsonl", record)
     if not re.fullmatch("[0-9a-f]{32}", row["session"]):
         raise ValueError("invalid local session")
     folder = folder / row["session"]
