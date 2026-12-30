@@ -56,6 +56,10 @@ def keep(d, names):
 # exception from another component could contain paths or prompt fragments.
 REJECTION_CODES = {
     "translation needs 4 to 110 mm and zero yaw": "translation_arguments",
+    "translation needs 4 to 60 mm and zero yaw": "contact_translation_arguments",
+    "same stalled direction": "stalled_direction",
+    "repeated vertical stop": "repeated_descent",
+    "redundant jaw command": "redundant_jaw",
     "this tool requires zero offsets": "nonzero_offsets",
     "turn needs zero translation and 5 to 30 degrees in either direction": "turn_arguments",
     "ambiguous contact or finger clearance": "contact_clearance",
@@ -77,6 +81,10 @@ def summarize(path):
     trace["steps"] = []
     for row in events:
         kind = row["event"]
+        if kind == "queries":
+            intent = (row.get("phrases") or {}).get("intent")
+            if intent in ("lift", "pull", "push", "rotate", "other"):
+                trace["contact_intent"] = intent
         if kind == "inference":
             trace["calls"].append(
                 keep(row, "seq stage model input_tokens output_tokens seconds")

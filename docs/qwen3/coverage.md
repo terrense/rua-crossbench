@@ -27,3 +27,31 @@ Stack 在第 99 步达到原生成功条件。夹取成功后搬运和释放均�
 原始任务、种子、初态、预算和判分规则保持不变。快照摘要和新顺序写入冻结计划，恢复时需传入同一快照。任务是否曾成功、奖励、评测器状态都不会传给策略。统计时分开报告已计分任务数、至少成功一次的任务数和单局结果。
 
 完整范围和历史对照见[本地评测记录](grounded.md)。
+
+## 3ba9b6b 后续四项
+
+| 条件 | 原生结果 | 步数 |
+|---|---|---:|
+| LIBERO Goal 1 | [失败](grounded/full30-7.json) | 464 |
+| LIBERO 10 任务 1 | [失败](grounded/full30-8.json) | 434 |
+| LIBERO 90 任务 1 | [失败](grounded/full30-9.json) | 160 |
+| LIBERO Spatial 2 | [失败](grounded/full30-10.json) | 264 |
+
+合并同版本前一张表，LIBERO 的 11 个不同任务中仅 Spatial 0 成功，robosuite 的 5 个不同任务中 2 个成功。两者均为每项单个初态。成功局此前的覆盖、停止规则和未运行的初态限制了这些结果的解释范围。
+
+## f074508 首次跨环境检验
+
+[策略](https://github.com/terrense/ros2-multimodal-robot-collab/tree/f074508d7e784e694556df4397498b4695c8fcd1)与[调度器](https://github.com/terrense/rua-crossbench/tree/9d8d6dc12fe55253d1d1978f2084b5886251d96d)均按提交冻结。两项都选了此前批次没跑过的任务，不能直接与前一版相减。
+
+| 条件 | 原生结果 | 过程 |
+|---|---|---|
+| robosuite NutAssemblyRound，种子 0 | [失败，318 步](grounded/arena31-0.json) | 6 次下降受阻，2 次横移受阻。没有完成闭夹。 |
+| LIBERO Object 2，初态 0 | [失败，438 步](grounded/spread31-0.json) | 首次空夹，随后完成一次抬升和松爪。原生判据未满足，后五次接近均受阻。 |
+
+两局都预测要搬运物体，均没有请求原地闭夹。不能据此判断原地闭夹的效果。控制器到达抬升目标也不能证明拿对了物体。
+
+## 重复下降的诊断
+
+在三段装配记录里，夹爪多次停在同一高度附近。水平误差较小，垂直方向仍离目标有数十毫米。仅凭位置残差无法确定障碍物的身份。下一版 [4e97cb3](https://github.com/terrense/ros2-multimodal-robot-collab/tree/4e97cb3f06e6d95bedf0b88908d436d603a41dfc) 使用最近六次动作的开放夹距与位姿回执，对重复受阻的路径保留短期记忆。
+
+按已记录的动作逐步回放，只允许使用当时已产生的回执。在 PegsArena 的公开相机与工作面标定下，NutAssembly 的第 8 次、NutAssemblySingle 的第 5 和第 7 次、NutAssemblyRound 的第 8 次提议会被排除。回放没有生成替代轨迹，不能记为任务成功。
