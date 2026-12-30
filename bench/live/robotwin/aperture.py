@@ -51,7 +51,7 @@ def _geometry(rig, name):
     slider = vertices[x <= x.min() + np.ptp(x) * 0.25]
     if len(slider) < 4 or slider[:, 0].max() >= tip[:, 0].min():
         slider = None
-    return pad, slider
+    return pad, slider, vertices
 
 
 def pad(rig, name):
@@ -86,13 +86,100 @@ def _camera_box(rig, side):
     return corners
 
 
-def distances(view):
+def _gray(view):
     gray = cv2.cvtColor(view.rgb, cv2.COLOR_RGB2GRAY)
-    edges = cv2.Canny(cv2.GaussianBlur(gray, (3, 3), 0.8), 40, 100)
+    return cv2.GaussianBlur(gray, (3, 3), 0.8)
+
+
+def distances(view):
+    edges = cv2.Canny(_gray(view), 40, 100)
     return cv2.distanceTransform(255 - edges, cv2.DIST_L2, 3)
 
 
-def fit(view, dist, world, *, housing=None):
+def _perimeter(poly, *, oriented=False):
+    # Sample the projected perimeter without introducing a clipped image-border edge.
+    hull = cv2.convexHull(poly.astype("f")).reshape(-1, 2)
+    edges = np.roll(hull, -1, axis=0) - hull
+    lengths = np.linalg.norm(edges, axis=1)
+    counts = np.clip(np.ceil(lengths * 1.5), 1, 192).astype(int)
+    idx = np.repeat(np.arange(len(hull)), counts)
+    frac = (np.arange(len(idx)) - (np.cumsum(counts) - counts)[idx]) / counts[idx]
+    samples = np.rint(hull[idx] + edges[idx] * frac[:, None]).astype(int)
+    if not oriented:
+        return np.unique(samples, axis=0)
+    xy, first = np.unique(samples, axis=0, return_index=True)
+    normals = np.column_stack((edges[:, 1], -edges[:, 0]))
+    normals /= np.maximum(lengths[:, None], 1e-6)
+    return xy, normals[idx[first]]
+
+
+def _link_edges(view, dist, pixels, index):
+    """Require current-image gradients on both flanks and a transverse edge."""
+    xy, normals = _perimeter(pixels[index], oriented=True)
+    x, y = xy.T
+    height, width = dist.shape
+    if (
+        (x < 2).any()
+        or (x >= width - 2).any()
+        or (y < 2).any()
+        or (y >= height - 2).any()
+    ):
+        return False
+    # Resolve flanks along this joint's projected travel, independent of the
+    # wrist attitude. A near end-on projection cannot constrain displacement.
+    travel = pixels[-1].mean(axis=0) - pixels[0].mean(axis=0)
+    length = np.linalg.norm(travel)
+    if length <= 3:
+        return False
+    # Reject a broken or multiply superimposed silhouette. Ignore the outer
+    # uncertainty band (twice the 1.5-pixel edge tolerance) and count strong
+    # interior edges relative to the projected link's short dimension.
+    hull = cv2.convexHull(xy.astype(np.int32))
+    interior = np.zeros(dist.shape, dtype=np.uint8)
+    cv2.fillConvexPoly(interior, hull, 1)
+    interior = cv2.erode(interior, np.ones((7, 7), np.uint8))
+    if np.count_nonzero((dist == 0) & (interior != 0)) >= min(cv2.minAreaRect(hull)[1]):
+        return False
+    along = normals @ (travel / length)
+    diagonal = np.sqrt(0.5)
+    parts = (along > diagonal, along < -diagonal, np.abs(along) <= diagonal)
+    gray = _gray(view)
+    gradient = np.column_stack(
+        [cv2.Sobel(gray, cv2.CV_32F, a, b)[y, x] for a, b in ((1, 0), (0, 1))]
+    )
+    strength = np.linalg.norm(gradient, axis=1)
+    normal = (gradient * normals).sum(axis=1)
+    edge = (dist[y, x] <= 1.5) & (strength >= 40)
+    # Contrast may point inward or outward, but it must agree around the
+    # contour. A single line or an unrelated crossing cannot support a fit.
+    for sign in (1, -1):
+        aligned = edge & (sign * normal >= diagonal * strength)
+        if all((aligned & part).sum() >= max(10, 0.4 * part.sum()) for part in parts):
+            return True
+    return False
+
+
+def _in_clear_view(view, link, housing):
+    """A head-only estimate of a fully exposed link can be cross-checked."""
+    e = view.camera_from_world
+    polygons = []
+    for points in (link, housing):
+        uv = (points @ e[:3, :3].T + e[:3, 3]) @ view.intrinsic.T
+        if (uv[:, 2] <= 0.001).any():
+            return False
+        polygons.append(cv2.convexHull((uv[:, :2] / uv[:, 2:]).astype("f")))
+    x, y, w, h = cv2.boundingRect(polygons[0])
+    height, width = view.rgb.shape[:2]
+    return (
+        x >= 2
+        and y >= 2
+        and x + w <= width - 2
+        and y + h <= height - 2
+        and cv2.intersectConvexConvex(*polygons)[0] == 0
+    )
+
+
+def fit(view, dist, world, *, housing=None, whole_link=False):
     e = view.camera_from_world
     uv = (world @ e[:3, :3].T + e[:3, 3]) @ view.intrinsic.T
     if np.any(uv[:, :, 2] <= 0.001):
@@ -122,15 +209,7 @@ def fit(view, dist, world, *, housing=None):
     reliable = np.zeros(len(pixels), dtype=bool)
     height, width = dist.shape
     for index, poly in enumerate(pixels):
-        hull = cv2.convexHull(poly.astype("f")).reshape(-1, 2)
-        # Sample the projected perimeter without introducing a clipped image-border edge.
-        edges = np.roll(hull, -1, axis=0) - hull
-        lengths = np.linalg.norm(edges, axis=1)
-        counts = np.clip(np.ceil(lengths * 1.5), 1, 192).astype(int)
-        idx = np.repeat(np.arange(len(hull)), counts)
-        frac = (np.arange(len(idx)) - (np.cumsum(counts) - counts)[idx]) / counts[idx]
-        samples = hull[idx] + edges[idx] * frac[:, None]
-        xy = np.unique(np.rint(samples).astype(int), axis=0)
+        xy = _perimeter(poly)
         x, y = xy.T
         mask = (x >= 2) & (x < width - 2) & (y >= 2) & (y < height - 2)
         visible = xy[mask]
@@ -165,11 +244,14 @@ def fit(view, dist, world, *, housing=None):
         not reliable[i] or scores[i] < 0.85 or scores[i] - alternative < 0.20
     ):
         return None
+    if whole_link and not _link_edges(view, dist, pixels, i):
+        return None
     return i
 
 
 class Aperture:
     housing = None
+    links = None
 
     def __init__(self, rig, side):
         self.side = side
@@ -177,12 +259,15 @@ class Aperture:
         geometry = [_geometry(rig, name) for name in rig.jaws[side]]
         self.pads = [entry[0] for entry in geometry]
         self.sliders = [entry[1] for entry in geometry]
+        self.links = [entry[2] for entry in geometry]
 
     def estimate(self, frame):
         pose = getattr(frame, self.side).ee_pose_wxyz
         views = (getattr(frame, self.side + "_wrist"), frame.head)
         maps = [distances(view) for view in views]
         rotation = rot(pose[3:]).T
+        wrist_seen = set()
+        whole = {}
 
         def sweep(index, points):
             _, axis, _, limit = self.pads[index]
@@ -193,7 +278,15 @@ class Aperture:
         def measure(index, points):
             steps, world = sweep(index, points)
             choices = [fit(v, d, world) for v, d in zip(views, maps, strict=True)]
+            if choices[0] is not None:
+                wrist_seen.add(index)
             return [float(steps[i]) for i in choices if i is not None]
+
+        def complete(index):
+            steps, world = sweep(index, self.links[index])
+            j = fit(frame.head, maps[1], world, whole_link=True)
+            whole[index] = None if j is None else float(steps[j])
+            return whole[index]
 
         readings = [measure(i, p[0]) for i, p in enumerate(self.pads)]
         # Preserve every valid tip fit. Neither disagreements nor two missing
@@ -212,6 +305,12 @@ class Aperture:
                 j = fit(frame.head, maps[1], world, housing=box)
                 if j is not None:
                     values = [float(steps[j])]
+            if not values and self.links is not None:
+                # A side-on wrist exposes a single continuous outline. The
+                # cuts between the slider and pad are not physical edges.
+                value = complete(i)
+                if value is not None:
+                    values = [value]
             if not values or max(values) - min(values) > 0.003:
                 return None
             # Image displacement along the slide axis can mimic jaw travel.
@@ -220,6 +319,18 @@ class Aperture:
             if max(pair) - min(pair) > 0.003:
                 return None
             readings[i] = values
+        if self.links is not None and self.housing is not None:
+            # A shifted head image can make an unrelated edge look like a pad.
+            # Require independent agreement when that entire link is in view.
+            box = self.housing @ rotation + pose[:3]
+            for i, values in enumerate(readings):
+                if i in wrist_seen or i in whole:
+                    continue
+                link = self.links[i] + self.pads[i][1] * values[0]
+                if _in_clear_view(frame.head, link @ rotation + pose[:3], box):
+                    verified = complete(i)
+                    if verified is None or abs(verified - values[0]) > 0.003:
+                        return None
         ext = tuple(v[0] for v in readings)
         gap = sum(e + p[2] for e, p in zip(ext, self.pads, strict=True))
         return Estimate(gap, ext)

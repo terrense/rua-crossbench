@@ -38,3 +38,14 @@ python -m unittest bench.live.robodojo.test_calibration
 ```
 
 See [local RUA Session service](../xpolicy/README.md) for the one-arm deployment and its feedback restrictions.
+
+### Optional first-frame arm selection
+
+Use `allow_arm_selection=True` together with `allow_rgb_estimate=True` on
+the Python factory. When both wrist views independently support an open
+gripper, the first Session step receives both public sensor samples and static
+link bounds. RUA may select a side once, before issuing its first command.
+The callback expires at the end of that step. The active side persists until
+reset. The command audit records the actual side. A reset record describes
+the default side. This only supports one moving arm per episode and the
+extension bounds cannot guarantee a feasible path.

@@ -22,6 +22,27 @@ step to 25 mm, travel to 240 mm and the probe to 20 steps. X or Z drift above
 either finger after an estimate ends the trial. The endpoint logs null for
 an unknown gap and always records `measured_opening=false`.
 
+### Optional movement recovery
+
+The Python factory accepts `allow_camera_recovery=True` along with
+`allow_rgb_estimate=True` for a compatible RUA Session. This overrides the
+default stop on a missing estimate during motion. Each recovery control costs
+one native step. The bridge checks an unchanged jaw drive and limits any
+high, open-hand retreat to an observed segment. The limits are 10 mm and
+0.055 rad per command and 30 mm and 0.15 rad overall. Two fresh consistent
+estimates must confirm the gap. The bridge refuses further recovery after
+seven controls. A possible payload or low pose permits only a hold.
+
+The planner receives a calibrated square view containing the entire head
+camera image with neutral padding. Estimation uses the original camera images.
+With `allow_instruction_arm=True`, an unambiguous arm name in the public
+instruction determines the active arm before its first observation. Otherwise
+the configured side is used. The first command and Session log identify the
+actual side, which remains fixed until reset. These options are off by default.
+
+[Development evidence](../../../docs/qwen3/coverage.md) distinguishes interruption
+from a completed episode.
+
 ```sh
 python -m pytest -q bench/live/robotwin
 ```
