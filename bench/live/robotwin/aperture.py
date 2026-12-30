@@ -179,7 +179,20 @@ def _in_clear_view(view, link, housing):
     )
 
 
-def fit(view, dist, world, *, housing=None, whole_link=False):
+def _supported_housing(projected, dist):
+    # Before using the visual shell to mask a partial jaw, verify its
+    # independently projected boundary against this same head image.
+    xy = _perimeter(projected)
+    x, y = xy.T
+    h, w = dist.shape
+    visible = xy[(x >= 2) & (x < w - 2) & (y >= 2) & (y < h - 2)]
+    if len(visible) < 40 or len(visible) * 2 < len(xy):
+        return False
+    d = dist[visible[:, 1], visible[:, 0]]
+    return (d <= 1.5).mean() >= 0.95
+
+
+def fit(view, dist, world, *, housing=None, whole_link=False, visual_hull=False):
     e = view.camera_from_world
     uv = (world @ e[:3, :3].T + e[:3, 3]) @ view.intrinsic.T
     if np.any(uv[:, :, 2] <= 0.001):
@@ -190,13 +203,16 @@ def fit(view, dist, world, *, housing=None, whole_link=False):
         # A projected overlap only implies occlusion if the housing is
         # strictly in front of the finger over the entire travel interval.
         if (
-            box.shape != (8, 3)
+            (not visual_hull and box.shape != (8, 3))
             or not np.isfinite(box).all()
             or box[:, 2].min() <= 0.001
             or box[:, 2].max() >= uv[:, :, 2].min()
         ):
             return None
-        corners = np.rint(box[:, :2] / box[:, 2:]).astype(np.int32)
+        projected = box[:, :2] / box[:, 2:]
+        if visual_hull and not _supported_housing(projected, dist):
+            return None
+        corners = np.rint(projected).astype(np.int32)
         hidden = np.zeros(dist.shape, np.uint8)
         cv2.fillConvexPoly(hidden, cv2.convexHull(corners), 1)
         # Keep a two-pixel uncertainty band around the collision envelope.
@@ -362,9 +378,11 @@ def _near_closed(view, dist, sweeps):
 class Aperture:
     housing = None
     links = None
+    rig = None
 
     def __init__(self, rig, side):
         self.side = side
+        self.rig = rig
         self.housing = _camera_box(rig, side)
         geometry = [_geometry(rig, name) for name in rig.jaws[side]]
         self.pads = [entry[0] for entry in geometry]
@@ -446,7 +464,30 @@ class Aperture:
                 if value is not None:
                     values = [value]
             if not values:
-                return closed_estimate()
+                near = closed_estimate()
+                if near is not None:
+                    return near
+                # The published collision box and visual camera shell have
+                # different origins. Use the latter only when its outline
+                # matches the head image and the wrist sees the other jaw.
+                if self.rig is None or self.housing is None or 1 - i not in wrist_seen:
+                    return None
+                from .visual_housing import camera_visual
+
+                shell = camera_visual(self.rig, self.side)
+                if shell is None:
+                    return None
+                steps, world = sweep(i, self.pads[i][0])
+                j = fit(
+                    frame.head,
+                    maps[1],
+                    world,
+                    housing=shell @ rotation + pose[:3],
+                    visual_hull=True,
+                )
+                if j is None:
+                    return None
+                values = [float(steps[j])]
             if max(values) - min(values) > 0.003:
                 return None
             # Image displacement along the slide axis can mimic jaw travel.
