@@ -326,13 +326,24 @@ def artifact_paths(root):
     return {p.relative_to(root).as_posix(): digest(p) for p in files if p.is_file()}
 
 
+def _simulator_env(env):
+    # Match the pinned batch collector's cold-start allowance on the first
+    # camera frame. This does not extend control or rendering deadlines later.
+    return dict(
+        env,
+        CUDA_VISIBLE_DEVICES="0",
+        OMNI_KIT_ACCEPT_EULA="YES",
+        RUABENCH_COLLECTION_STARTUP_TIMEOUT_S="900",
+    )
+
+
 def native(root, command, env, request):
     # Test only loopback reachability. Model contents and requests belong to the agent.
     with socket.create_connection(
         ("127.0.0.1", urlsplit(request["model"]["url"]).port), timeout=5
     ):
         pass
-    sim_env = dict(env, CUDA_VISIBLE_DEVICES="0", OMNI_KIT_ACCEPT_EULA="YES")
+    sim_env = _simulator_env(env)
     start = time.monotonic()
     with (root / "run.log").open("xb") as log:
         child = subprocess.run(
@@ -375,6 +386,7 @@ def native(root, command, env, request):
         "simulated": True,
         "returncode": child.returncode,
         "metrics_exit": score_exit,
+        "initial_frame_timeout_s": int(sim_env["RUABENCH_COLLECTION_STARTUP_TIMEOUT_S"]),
         "process_wall_s": elapsed,
         "artifacts": artifact_paths(root),
     }

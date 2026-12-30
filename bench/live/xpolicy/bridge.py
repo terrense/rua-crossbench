@@ -36,7 +36,7 @@ class SessionPolicy:
 
     def reset(self):
         self.close()
-        self.bridge.clear()
+        getattr(self.bridge, "reset_episode", self.bridge.clear)()
         self.session = None
         self.instruction = None
         self.count = 0
@@ -69,7 +69,11 @@ class SessionPolicy:
                         opening_source=sensors["opening_source"],
                         measured_opening=False,
                     )
-            osc = self.session.step(sensors)
+            try:
+                osc = self.session.step(sensors)
+            finally:
+                if getattr(self.bridge, "allow_arm_selection", False):
+                    self.bridge.lock_arm()
             action = None if osc is None else self.bridge.action(osc)
         except Exception:
             self.close()
