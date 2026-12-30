@@ -80,7 +80,8 @@ def probing_bridge(estimator=None):
 
 def test_unobserved_start_never_turns_a_setpoint_into_a_measurement():
     p = packet()
-    readings = iter([None, None, Estimate(0.04, (0.02, 0.02)), None, None])
+    seen = Estimate(0.04, (0.02, 0.02))
+    readings = iter([None, None, seen, seen, None, seen, seen, None, None])
     b = probing_bridge(SimpleNamespace(estimate=lambda _: next(readings), pads=()))
     s = b.observe(p)
     assert s["opening"] is None and s["opening_source"] == "unobserved"
@@ -101,11 +102,39 @@ def test_unobserved_start_never_turns_a_setpoint_into_a_measurement():
     )
     np.testing.assert_allclose(b.observe(p)["observation_target"], goal)
     b.action(np.zeros(7))
+    assert b.observe(p)["opening"] is None  # early silhouette, far from target
+    b.action(np.zeros(7))
+    p["state"]["right_ee_pose"][0] -= 0.10
+    p["vision"]["cam_right_wrist"]["extrinsics_matrix"][0, 3] += 0.10
+    for _ in range(3):
+        sensor = b.observe(p)
+        assert sensor["observation_hold"] and sensor["opening"] is None
+        b.action(np.zeros(7))
     assert b.observe(p)["opening"] == 0.04
     assert b.action([0, 0, 0, 0, 0, 0, 1])["right_ee_joint_state"][0] == 0
     for _ in range(2):
         with pytest.raises(ApertureUnavailable):
             b.observe(p)
+
+
+def test_moving_finger_or_unstable_pair_cannot_confirm():
+    first = Estimate(0.04, (0.02, 0.02))
+    second = Estimate(0.04, (0.03, 0.01))
+    readings = iter([None, first, second, first, second, first])
+    b = probing_bridge(SimpleNamespace(estimate=lambda _: next(readings), pads=()))
+    p = packet()
+    b.observe(p)
+    b.action(np.zeros(7))
+    p["state"]["right_ee_pose"][0] -= 0.098
+    p["vision"]["cam_right_wrist"]["extrinsics_matrix"][0, 3] += 0.098
+    assert b.observe(p)["observation_hold"]
+    with pytest.raises(ApertureUnavailable):
+        b.action([0, -0.01, 0, 0, 0, 0, 0])
+    for _ in range(3):
+        assert b.observe(p)["opening"] is None
+        b.action(np.zeros(7))
+    with pytest.raises(ApertureUnavailable):
+        b.observe(p)
 
 
 @pytest.mark.parametrize(

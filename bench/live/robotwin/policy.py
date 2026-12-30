@@ -219,6 +219,9 @@ class Bridge:
         self._observed = False
         self._start = self._target = self._position = None
         self._probe_steps = 0
+        self._settling = False
+        self._candidate = None
+        self._holds = 0
 
     def observe(self, packet):
         self.frame = self.last_estimate = None
@@ -227,7 +230,15 @@ class Bridge:
             raise ApertureUnavailable("no measured gap in public state")
         sensors = self.rig.prepare(frame, self.side)
         gap = self.estimator.estimate(frame)
-        if gap is None and self.allow_unobserved_start and not self._observed:
+        if gap is not None and (
+            gap.source != "two_view_rgb_estimate" or not 0 <= gap.gap_m <= 0.096
+        ):
+            raise ApertureUnavailable("invalid visual aperture")
+        if (
+            self.allow_unobserved_start
+            and not self._observed
+            and (gap is None or self._start is not None)
+        ):
             pos = sensors["pos"]
             if self._start is None:
                 self._start = pos.copy()
@@ -239,17 +250,34 @@ class Bridge:
                 or pos[2] < 0.18
                 or np.any(np.abs((pos - self._start)[[0, 2]]) > 0.008)
                 or abs(pos[1] - self._start[1]) > 0.24
-                or self._probe_steps >= 20
             ):
                 raise ApertureUnavailable("safe finger observation pose unavailable")
             self._position = pos.copy()
-            self.frame = frame
-            return dict(
-                sensors,
-                opening=None,
-                opening_source="unobserved",
-                observation_target=self._target.copy(),
+            # A single partial silhouette at the image boundary can score
+            # well before both fingers are safely inside the calibrated view.
+            # Only hand off after two consistent frames at the requested pose.
+            near = abs(pos[1] - self._target[1]) <= 0.006
+            if self._settling and not near:
+                raise ApertureUnavailable("drift during visual confirmation")
+            self._settling = near
+            candidate = gap.jaw_extensions_m if near and gap is not None else None
+            confirmed = (
+                self._candidate is not None
+                and candidate is not None
+                and np.allclose(self._candidate, candidate, rtol=0, atol=0.003)
             )
+            self._candidate = candidate
+            if not confirmed:
+                if self._probe_steps >= 20 or self._holds >= 3:
+                    raise ApertureUnavailable("two consecutive finger views required")
+                self.frame = frame
+                return dict(
+                    sensors,
+                    opening=None,
+                    opening_source="unobserved",
+                    observation_target=self._target.copy(),
+                    observation_hold=near,
+                )
         if (
             gap is None
             or gap.source != "two_view_rgb_estimate"
@@ -280,6 +308,7 @@ class Bridge:
             if (
                 not self.allow_unobserved_start
                 or self._observed
+                or (self._settling and dy != 0)
                 or np.any(cmd[[0, 2, 3, 4, 5, 6]] != 0)
                 or abs(dy) > 0.025
                 or dy * self._position[1] > 0
@@ -289,6 +318,7 @@ class Bridge:
             ):
                 raise ApertureUnavailable("only bounded lateral observation is allowed")
             self._probe_steps += 1
+            self._holds += int(self._settling)
         targets = {}
         for name in SIDES:
             arm = getattr(frame, name)

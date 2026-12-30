@@ -69,3 +69,16 @@ The default probe validates the three views and converts both command vectors.
 Add `--apply-hold` to send the current setpoints once and read a second frame.
 The counter confirms command consumption only. This diagnostic skips episode
 selection and expert feasibility checks and never records a task outcome.
+
+### Starting with fingers outside the image
+
+The simulated bridge accepts `allow_unobserved_start=True` only with
+`allow_rgb_estimate=True`. If the initial gap is missing, a calibrated
+target brings both projected finger meshes into the head view. An early
+silhouette at the border is insufficient. Within 6 mm of the target, the
+bridge requires two consecutive RGB estimates agreeing within 3 mm per
+finger. Up to three stationary commands may be used for confirmation.
+These count toward the 20-command startup limit and the episode budget.
+The pose, orientation and both gripper targets remain unchanged during
+confirmation. The gap remains null until both estimates agree. Once the
+planner takes over, a missing estimate interrupts execution.

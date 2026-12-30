@@ -185,7 +185,11 @@ def plan(config, requested):
 
 def build_request(args, project, driver):
     model = local_model(
-        args.model_url, args.model_name, args.max_turns, args.control_horizon
+        args.model_url,
+        args.model_name,
+        args.max_turns,
+        args.control_horizon,
+        args.empty_view_hold_steps,
     )
     tier = resolve_tier(args.difficulty)
     _, native_steps, _ = native_spec(args.task, UPSTREAM)
@@ -487,6 +491,7 @@ def parser():
     p.add_argument("--model-name", default="Qwen2.5-3B-Instruct")
     p.add_argument("--max-turns", type=int, default=6)
     p.add_argument("--control-horizon", type=int, default=600)
+    p.add_argument("--empty-view-hold-steps", type=int, default=0)
     p.add_argument("--clip-dir", type=Path)
     p.add_argument(
         "--config-only",
