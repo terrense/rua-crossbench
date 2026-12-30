@@ -51,3 +51,7 @@ RUABench 使用 [原生执行说明](../../bench/live/ruabench/README.md)。小�
 `3dd894d` 的 [RoboCasa365 首局](grounded/casa25-0.json) 在 pretrain 分布使用种子 1654615998。调整烤箱温度任务在 163 步后失败。6 轮中出现三次抓取受阻，五次参数拒绝和一次回退。当前接口可以请求平移与抓取角度，对保持接触后的任意轴转动支持不足。该局没有进入有效的旋钮操作阶段，尚不能将失败单独归因于旋转能力。
 
 双臂平台的原生环境检查另行记录。RoboDojo 在双 X5 场景完成重置、服务握手和三路相机采集。RoboTwin 加载了 ALOHA，关闭 OIDN 后可在 Windows 采集双腕图，原始降噪路径仍报错。两个 [XPolicyLab 适配器](../../bench/live/xpolicy/README.md) 目前只控制显式选择的一侧，另一侧保持。没有计分回合，不能视为通过双臂评测。
+
+## 核对运行进度
+
+运行 `python tools/sweep_status.py RUN_DIRECTORY [RUN_DIRECTORY ...]` 读取已写入的完整记录。工具只读计划与回执，分开列出已计分局、有效失败、跳过原因与待跑数量。正在写入的半行不会被计入分母。遇到重复、跨计划或与冻结条件不符的回执会报错。该工具不替代原生评分器。
