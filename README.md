@@ -2,6 +2,8 @@
 
 [本地全目录计划、原生判分与复测记录](docs/qwen3/grounded.md)
 
+[五套 LIBERO 首局对照](docs/qwen3/grounded.md#五套首局的配对复测)中，`d99667e` 为 0/5，`6dc164d` 为 1/5，仅 Spatial 通过。每套只有一局，不能估计全量成功率。[RoboDojo 单臂试跑](docs/qwen3/grounded.md#robodojo-单臂试跑)中，`c47670e` 两次执行菜单外平移并到达，四次抓取仍在横移阶段受阻，原生得分为 0。
+
 本地 Qwen3-1.7B 复测中，RUA `25ae1c6` 通过了 [robosuite Lift](docs/qwen3/grounded/suite27-0.json) 和 [LIBERO Spatial 任务 0](docs/qwen3/grounded/full27-0.json) 的原有样本，两局均未触发新制动。此前版本 `3dd894d` 的 [RUABench C-TR-01](docs/qwen3/grounded/p25-01-0-0.json) 得分为 0/100，[RoboCasa365 首局](docs/qwen3/grounded/casa25-0.json) 失败。各版本和套件分开统计，均未提交官方排名。
 
 [LIBERO Spatial 全部 10 项与失败分解](docs/qwen3/spatial.md)
