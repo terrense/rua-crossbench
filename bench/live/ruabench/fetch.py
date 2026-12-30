@@ -1,4 +1,4 @@
-"""Optionally obtain the hash-locked public asset subset without credentials."""
+"""Verify or complete a locked subset or full public asset inventory."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 from urllib.request import ProxyHandler, build_opener
 
-from .native_env import ASSETS_REV, asset_files, digest, require
+from .native_env import ASSETS_REV, asset_files, digest, require, verify_files
 
 DATASET = "https://huggingface.co/datasets/RLinf/RUABench"
 
@@ -56,26 +56,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     parser.add_argument(
-        "--task", choices=("C-TR-01", "C-TR-02", "W-U02"), default="C-TR-01"
+        "--task",
+        default="C-TR-01",
+        help="Native Panda task ID. Other than the three subsets, supply a pinned sibling manifest.",
     )
     parser.add_argument(
         "--download", action="store_true", help="Explicitly fetch missing files"
     )
     args = parser.parse_args()
     root = args.destination.resolve()
-    files = asset_files(args.task)
+    files = asset_files(args.task, root)
     if args.download:
         with ThreadPoolExecutor(4) as pool:
             downloaded = sum(
                 pool.map(lambda item: download(root, *item), files.items())
             )
         print(f"Downloaded {downloaded} bytes")
-    for name, expected in files.items():
-        path = (root / name).resolve()
-        require(
-            path.is_relative_to(root) and path.is_file() and digest(path) == expected,
-            f"Missing or altered file: {name}",
-        )
+    verify_files(root, files)
     print(f"Verified {len(files)} public assets from revision {ASSETS_REV}")
 
 

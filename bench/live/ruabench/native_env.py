@@ -34,6 +34,10 @@ NATIVE_REV = "136e2f3a9f2f96f3555da96b5bf4e19ed114d116"
 LAB_REV = "37ddf626871758333d6ed89cf64ad702aef127d0"
 ASSETS_REV = "8a20b85ab5f0bf491f92fe5078cc918b5c186738"
 ASSET_LOCK = "cbae0a1f1402d8cc0a5126faf80e1a01ffba997f62c6d7959b19a46556e7e684"
+SUBSET_TASKS = frozenset(("C-TR-01", "C-TR-02", "W-U02"))
+CATALOGUE_HASH = "9c54c68653a4bc4e8e29a1c978abb90905f193a1fe184312a85dfc34e2aaffd5"
+FULL_ASSET_COUNT = 9591
+FULL_ASSET_LOCK = "e4b63c0f9ae5612f8e5a021ec79a9a7576cb57aa0c94dc34000bb4052b28c56b"
 PATCH_HASH = "39d7d9ab13caae9cb1eaa660853a19a1d4f4246745a68ca96da9268095808e5d"
 DEFAULT_URL = "http://127.0.0.1:18875/v1/chat/completions"
 
@@ -148,7 +152,45 @@ def check_sources():
         )
 
 
-def asset_files(task):
+def catalogue(upstream):
+    """Read the pinned native IDs, never aliases, paths or replacement tasks."""
+    require(upstream is not None, "Set RUABENCH_HOME to the native checkout")
+    rows = load(upstream / "ruabench/task/catalogue.json")
+    require(fingerprint(rows) == CATALOGUE_HASH, "Native catalogue changed")
+    return {row["task_id"]: row for row in rows}
+
+
+def panda_row(task, upstream):
+    row = catalogue(upstream).get(task)
+    require(row is not None, "Unknown native task ID")
+    # Pinned registry: 1-32 atomic, 33-42 composite. 43-65 require two
+    # arms and 66-73 require a dexterous hand even though they are single-arm.
+    require(
+        1 <= row["number"] <= 42
+        and row.get("embodiment", "panda_gripper") == "panda_gripper",
+        "Expected a single-arm Panda gripper task",
+    )
+    return row
+
+
+def asset_files(task, root=None):
+    if task not in SUBSET_TASKS:
+        panda_row(task, UPSTREAM)
+        root = ASSETS if root is None else root
+        require(root is not None, "Set RUABENCH_USD_ASSETS to the full asset root")
+        manifest = root.parent / (root.name + ".sha256.json")
+        require(
+            manifest.is_file() and not manifest.is_symlink(),
+            "Missing full asset manifest",
+        )
+        files = load(manifest)
+        require(
+            isinstance(files, dict)
+            and len(files) == FULL_ASSET_COUNT
+            and fingerprint(files) == FULL_ASSET_LOCK,
+            "Full asset manifest differs from the pinned dataset",
+        )
+        return files
     lock = load(PACKAGE / "assets.lock.json")
     canonical = json.dumps(lock, sort_keys=True, indent=2) + "\n"
     require(
@@ -167,18 +209,23 @@ def asset_summary(task):
         ASSETS and ASSETS.is_dir(), "Set RUABENCH_USD_ASSETS to the pinned asset root"
     )
     files = asset_files(task)
-    for name, expected in files.items():
-        path = (ASSETS / name).resolve()
-        require(
-            path.is_relative_to(ASSETS) and path.is_file() and digest(path) == expected,
-            f"Missing or altered public dataset file: {name}",
-        )
+    verify_files(ASSETS, files)
     return {
         "revision": ASSETS_REV,
         "files": len(files),
         "subset_sha256": fingerprint(files),
-        "lock_sha256": ASSET_LOCK,
+        "lock_sha256": ASSET_LOCK if task in SUBSET_TASKS else FULL_ASSET_LOCK,
     }
+
+
+def verify_files(root, files):
+    """The lock authenticates the inventory; verify the materialized bytes too."""
+    for name, expected in files.items():
+        path = (root / name).resolve()
+        require(
+            path.is_relative_to(root) and path.is_file() and digest(path) == expected,
+            f"Missing or altered public dataset file: {name}",
+        )
 
 
 def prepare_driver(path):

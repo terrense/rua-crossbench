@@ -15,6 +15,7 @@ from .native_env import (
     PATCH_HASH,
     UPSTREAM,
     adapter_digest,
+    asset_summary,
     check_sources,
     digest,
     fingerprint,
@@ -64,6 +65,10 @@ def inputs(root):
         "Project snapshot changed",
     )
     req = pre["request"]
+    require(
+        pre["assets"] == asset_summary(req["task"]),
+        "Materialized asset inventory differs from preflight",
+    )
     checkpoint = (
         "rua-"
         + fingerprint(
@@ -120,7 +125,9 @@ def recheck(root, state, pre, trial):
 
     req = pre["request"]
     info = {
-        "scope": "local_diagnostic" if req["diagnostic_steps"] else "local_development",
+        "scope": "local_diagnostic"
+        if req["diagnostic_steps"] is not None
+        else "local_development",
         "submitted": False,
         "upstream_revision": NATIVE_REV,
         "windows_compatibility": True,
