@@ -108,7 +108,7 @@ def test_unobserved_start_never_turns_a_setpoint_into_a_measurement():
     p["vision"]["cam_right_wrist"]["extrinsics_matrix"][0, 3] += 0.10
     for _ in range(3):
         sensor = b.observe(p)
-        assert sensor["observation_hold"] and sensor["opening"] is None
+        assert sensor["observation_hold"] is True and sensor["opening"] is None
         b.action(np.zeros(7))
     assert b.observe(p)["opening"] == 0.04
     assert b.action([0, 0, 0, 0, 0, 0, 1])["right_ee_joint_state"][0] == 0
@@ -127,7 +127,7 @@ def test_moving_finger_or_unstable_pair_cannot_confirm():
     b.action(np.zeros(7))
     p["state"]["right_ee_pose"][0] -= 0.098
     p["vision"]["cam_right_wrist"]["extrinsics_matrix"][0, 3] += 0.098
-    assert b.observe(p)["observation_hold"]
+    assert b.observe(p)["observation_hold"] is True
     with pytest.raises(ApertureUnavailable):
         b.action([0, -0.01, 0, 0, 0, 0, 0])
     for _ in range(3):
@@ -135,6 +135,30 @@ def test_moving_finger_or_unstable_pair_cannot_confirm():
         b.action(np.zeros(7))
     with pytest.raises(ApertureUnavailable):
         b.observe(p)
+
+
+def test_controller_and_adapter_agree_on_stationary_handoff():
+    probe = pytest.importorskip(
+        "agent_harness.manipulation.visibility"
+    ).VisibilityProbe()
+    seen = Estimate(0.08, (0.04, 0.04))
+    readings = iter([None, None, None, seen, seen, seen])
+    b = probing_bridge(SimpleNamespace(estimate=lambda _: next(readings), pads=()))
+    p = packet()
+    for _ in range(4):
+        sensors = b.observe(p)
+        b.action(probe.step(sensors))
+        # Return a measured lateral displacement just short of the target.
+        p["state"]["right_ee_pose"][0] -= 0.02465
+        p["vision"]["cam_right_wrist"]["extrinsics_matrix"][0, 3] += 0.02465
+    waiting = b.observe(p)
+    assert waiting["opening"] is None and waiting["observation_hold"] is True
+    stationary = probe.step(waiting)
+    assert not stationary.any()
+    b.action(stationary)
+    confirmed = b.observe(p)
+    probe.confirm(confirmed)
+    assert probe.finished and probe.steps == 5 and confirmed["opening"] == 0.08
 
 
 @pytest.mark.parametrize(

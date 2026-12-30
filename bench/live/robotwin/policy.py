@@ -256,7 +256,9 @@ class Bridge:
             # A single partial silhouette at the image boundary can score
             # well before both fingers are safely inside the calibrated view.
             # Only hand off after two consistent frames at the requested pose.
-            near = abs(pos[1] - self._target[1]) <= 0.006
+            # Session uses an explicit boolean for the stationary command.
+            # NumPy comparison scalars do not satisfy the Python flag contract.
+            near = bool(abs(pos[1] - self._target[1]) <= 0.006)
             if self._settling and not near:
                 raise ApertureUnavailable("drift during visual confirmation")
             self._settling = near
