@@ -249,6 +249,105 @@ def fit(view, dist, world, *, housing=None, whole_link=False):
     return i
 
 
+def _outer_fit(pixels, dist, gradient):
+    """Locate one jaw from its outward flank and transverse tip, not the seam."""
+    direction = pixels[-1].mean(0) - pixels[0].mean(0)
+    length = np.linalg.norm(direction)
+    if length <= 3:
+        return None
+    direction /= length
+    height, width = dist.shape
+    scores = np.zeros(len(pixels))
+    evidence = {}
+    for i, poly in enumerate(pixels):
+        xy, normals = _perimeter(poly, oriented=True)
+        x, y = xy.T
+        visible = (x >= 2) & (x < width - 2) & (y >= 2) & (y < height - 2)
+        along = normals @ direction
+        flank = visible & (along >= 0.5)
+        end = visible & (np.abs(along) <= 0.25)
+        if flank.sum() < 20 or end.sum() < 4:
+            continue
+        # Require both parts of this finger to be supported by gradients
+        # of one polarity. Never count the projected image border.
+        g = gradient[y[visible], x[visible]]
+        magnitude = np.linalg.norm(g, axis=1)
+        signed = (g * normals[visible]).sum(1)
+        distance = dist[y[visible], x[visible]]
+        support = (magnitude >= 40) & (distance <= 1.5)
+        for sign in (-1, 1):
+            good = support & (sign * signed >= 0.75 * magnitude)
+            outer = good[flank[visible]]
+            tip = good[end[visible]]
+            if outer.mean() < 0.85 or tip.sum() < max(3, 0.6 * len(tip)):
+                continue
+            hit = np.zeros(len(xy), dtype=bool)
+            hit[visible] = good
+            evidence[i] = (sign, xy[flank & hit], xy[end & hit])
+            scores[i] = (
+                outer * np.exp(-0.5 * (distance[flank[visible]] / 1.2) ** 2)
+            ).mean()
+    best = int(scores.argmax())
+    alt = scores[np.abs(np.arange(len(scores)) - best) > 1]
+    if scores[best] < 0.75 or scores[best] - alt.max(initial=0) < 0.20:
+        return None
+    return best, evidence[best]
+
+
+def _near_closed(view, dist, sweeps):
+    """The inner edges disappear at closure. Require two independent outer fits."""
+    gray = _gray(view)
+    gradient = np.dstack(
+        [cv2.Sobel(gray, cv2.CV_32F, a, b) for a, b in ((1, 0), (0, 1))]
+    )
+    e = view.camera_from_world
+    values, evidence, masks = [], [], []
+    for steps, world in sweeps:
+        uv = (world @ e[:3, :3].T + e[:3, 3]) @ view.intrinsic.T
+        if (uv[:, :, 2] <= 0.001).any():
+            return None
+        pixels = uv[:, :, :2] / uv[:, :, 2:]
+        found = _outer_fit(pixels, dist, gradient)
+        if found is None:
+            return None
+        i, support = found
+        # Match across the entire mechanical stroke, but only admit the
+        # near-stop interval (one existing 3 mm agreement tolerance per jaw).
+        if steps[i] > 0.003:
+            return None
+        values.append(float(steps[i]))
+        evidence.append(support)
+        mask = np.zeros(dist.shape, np.uint8)
+        cv2.fillConvexPoly(mask, cv2.convexHull(np.rint(pixels[i]).astype(np.int32)), 1)
+        masks.append(mask)
+    # A shifted camera image can simulate one jaw extending as the other
+    # retracts. For ALOHA's coupled slides, veto a mismatch larger than one
+    # sampling interval. Never copy or average the independent measurements.
+    resolution = max(steps[1] - steps[0] for steps, _ in sweeps)
+    if abs(values[0] - values[1]) > resolution + 1e-9:
+        return None
+    if evidence[0][0] != evidence[1][0] or not np.any(masks[0] & masks[1]):
+        return None
+    for i, (_, flank, end) in enumerate(evidence):
+        other = masks[1 - i]
+        if (other[flank[:, 1], flank[:, 0]] == 0).sum() < 20 or (
+            other[end[:, 1], end[:, 0]] == 0
+        ).sum() < 3:
+            return None
+    # Check the union only as a veto. A crossing through a pad or a missing
+    # boundary (including an optically resolved central gap) is contradictory.
+    mask = masks[0] | masks[1]
+    interior = cv2.erode(mask, np.ones((5, 5), np.uint8))
+    if np.any((dist == 0) & (interior != 0)):
+        return None
+    outline = mask - cv2.erode(mask, np.ones((3, 3), np.uint8))
+    outline[:2] = outline[-2:] = 0
+    outline[:, :2] = outline[:, -2:] = 0
+    if not outline.any() or (dist[outline != 0] <= 1.5).mean() < 0.95:
+        return None
+    return values
+
+
 class Aperture:
     housing = None
     links = None
@@ -289,10 +388,34 @@ class Aperture:
             return whole[index]
 
         readings = [measure(i, p[0]) for i, p in enumerate(self.pads)]
+
+        def closed_estimate():
+            if self.links is None or any(
+                v > 0.003 for values in readings for v in values
+            ):
+                return None
+            values = _near_closed(
+                views[0], maps[0], [sweep(i, pad[0]) for i, pad in enumerate(self.pads)]
+            )
+            if values is None or any(
+                abs(v - values[i]) > 0.001
+                for i, samples in enumerate(readings)
+                for v in samples
+            ):
+                return None
+            ext = tuple(
+                samples[0] if samples else values[i]
+                for i, samples in enumerate(readings)
+            )
+            gap = sum(e + p[2] for e, p in zip(ext, self.pads, strict=True))
+            return Estimate(gap, ext)
+
         # Preserve every valid tip fit. Neither disagreements nor two missing
         # tips can be repaired by inferring a symmetric or previous opening.
-        if len(readings) != 2 or not any(readings):
+        if len(readings) != 2:
             return None
+        if not any(readings):
+            return closed_estimate()
         if any(v and max(v) - min(v) > 0.003 for v in readings):
             return None
         if not all(readings):
@@ -311,7 +434,9 @@ class Aperture:
                 value = complete(i)
                 if value is not None:
                     values = [value]
-            if not values or max(values) - min(values) > 0.003:
+            if not values:
+                return closed_estimate()
+            if max(values) - min(values) > 0.003:
                 return None
             # Image displacement along the slide axis can mimic jaw travel.
             # Veto asymmetric fallback fits without filling in either value.
