@@ -1,0 +1,1529 @@
+{
+ "group": "twin",
+ "schema": {
+  "manifest_sha256": "19914a53fae00caae4ede7df25ce49e168645db606046d9e3d51782c9b61ef19",
+  "protocol": "first30-disjoint-v1",
+  "rua": "a90e705e04b168e144321e58de64723dddf60d09",
+  "driver": "25af746750f06ed3005c2fc2fe9e083f368c9fbe",
+  "driver_twin": "996f468f1ddef5f7ae6136e8b2c9bf6c05b6b42c",
+  "model": "Qwen3-1.7B-Q8_0",
+  "weights": "0fad595ab9c88f3e99395ba9ef904266aa375b3e098357d7ff366e0f187105e1",
+  "local_only": true
+ },
+ "results": [
+  {
+   "id": 13,
+   "bench": "RoboTwin",
+   "group": "twin",
+   "task": "grab_roller",
+   "condition": "demo_randomized/unseen",
+   "source": "46",
+   "seed": 0,
+   "status": "unscored",
+   "raw_sha256": "4e5216976d6a1f969ac4ced0e8dfd43b553af8b8da259c546aa53360af7a7bcb",
+   "success": null,
+   "commands": 28,
+   "seconds": null,
+   "native_score": null,
+   "reason": "simulator_error",
+   "instruction": "Use arms to grab the smooth wooden roller.",
+   "visibility": {
+    "adapter": {
+     "event": "public_adapter",
+     "seq": 0,
+     "robot": "ALOHA AgileX",
+     "active_arm": "right",
+     "opening_source": "unobserved",
+     "measured_opening": false
+    },
+    "acquisition_steps": 10,
+    "recovery_steps": 13,
+    "recovery_starts": 3,
+    "restored": 2,
+    "recovery_retrace_steps": 6,
+    "commands": 28,
+    "refusals": {
+     "ApertureUnavailable": 1
+    }
+   },
+   "agent_sha256": "a297e5ebd6656a0a8c97cbe1daf6335ef0b60c59f155d1453583f3011d8c4b56",
+   "queries": {
+    "subject": "smooth wooden roller",
+    "destination": "",
+    "intent": "lift"
+   },
+   "budget": {
+    "horizon": 400,
+    "turns": 400,
+    "used": 28,
+    "remaining": 372,
+    "dispatched": 3,
+    "receipts": 2,
+    "unverified": 1,
+    "reason": "stream_closed",
+    "stream_closed": true,
+    "session_failed": false
+   },
+   "inference": {
+    "calls": 8,
+    "seconds": 39.828,
+    "by_stage": {
+     "language": 1,
+     "proposal": 4,
+     "selection": 3
+    },
+    "seconds_by_stage": {
+     "language": 2.203,
+     "proposal": 32.125,
+     "selection": 5.5
+    },
+    "input_tokens": 4043,
+    "output_tokens": 239,
+    "errors": {}
+   },
+   "observations": {
+    "count": 3,
+    "no_regions": 0,
+    "no_graspable": 0,
+    "graspable_histogram": {
+     "3": 3
+    },
+    "depth_frames": 0,
+    "depth_contact_frames": 0,
+    "conflict_frames": 0,
+    "subject": {
+     "uncertain": 1,
+     "candidate": 2
+    },
+    "destination": {
+     "absent": 3
+    },
+    "identity": {
+     "absent": 1,
+     "uncertain": 2
+    },
+    "carried_frames": 3,
+    "mid_gap_frames": 0,
+    "mid_gap_supported": 0,
+    "empty_view_hold_steps": 0
+   },
+   "tools": {
+    "proposals": 3,
+    "origins": {
+     "anchor": 3
+    },
+    "option_counts": {
+     "3": 3
+    },
+    "rejected": 1,
+    "rejected_turns": 1,
+    "rejection_reasons": {
+     "unsafe offset or unmatched role": 1
+    },
+    "revised_after_rejection": 1,
+    "fallbacks": 0,
+    "format_retries": 0,
+    "contact_proposals": 0,
+    "accepted_contact_options": 0,
+    "contact_retries": 0,
+    "motion_components": 0,
+    "selections": 3,
+    "novel": 0,
+    "displayed_rank": {
+     "1": 3
+    },
+    "subject_match_available": 2,
+    "selected_subject_matches": 2,
+    "selected_receiver_matches": 0,
+    "selected_negative_fit": 0,
+    "selected_repeated_contact": 0
+   },
+   "motion": {
+    "skills": {
+     "grasp": 3
+    },
+    "status": {
+     "blocked": 2
+    },
+    "stages": {
+     "transit": 2
+    },
+    "blocked_by_stage": {
+     "transit": 2
+    },
+    "blocked_by_skill": {
+     "grasp": 2
+    },
+    "empty_by_stage": {},
+    "empty_closure": 0,
+    "transport_gap_lost": 0,
+    "contact_only": 0,
+    "contact_lost": 0,
+    "corrections": 0,
+    "nonzero_corrections": 0,
+    "grasp_close_started": 0,
+    "release_open_reached": 0,
+    "lift_attempts": 0,
+    "lift_reached": 0,
+    "track_stale": 0,
+    "track_shift_exceeded": 0,
+    "approach_brakes": 0
+   },
+   "repeat": {
+    "exact_action": {
+     "sampled": 3,
+     "distinct": 3,
+     "duplicates": 0,
+     "consecutive": 0,
+     "longest_run": 1
+    },
+    "exact_blocked_stage_target_mm": {
+     "sampled": 2,
+     "distinct": 2,
+     "duplicates": 0,
+     "consecutive": 0,
+     "longest_run": 1
+    },
+    "skill_stage_status": {
+     "sampled": 2,
+     "distinct": 1,
+     "duplicates": 1,
+     "consecutive": 1,
+     "longest_run": 2
+    },
+    "coarse_observation": {
+     "sampled": 3,
+     "distinct": 2,
+     "duplicates": 1,
+     "consecutive": 1,
+     "longest_run": 2
+    }
+   },
+   "aperture_issues": {
+    "ApertureUnavailable": 1
+   },
+   "lifts": [],
+   "tags": {
+    "actions": 3,
+    "receipts": 2,
+    "nonempty": 3,
+    "open_has_load": 3,
+    "open_has_load_nosupport": 3,
+    "unknown_subject": 1,
+    "grasp_unknown_subject": 1,
+    "selection": 3,
+    "A": 3,
+    "multi": 3,
+    "retained": 3,
+    "tie_top_fit": 1,
+    "A_top_tied": 1,
+    "has_grasp_xyz": 3,
+    "multi_grasp_xyz": 3,
+    "atleast_two_grasp_xyz": 3,
+    "blocked": 2,
+    "grasp": 3,
+    "grasp_receipt": 2,
+    "grasp_before_jaw_block": 2,
+    "pre_transit": 2,
+    "pre_measured": 2,
+    "pre_distant50": 2,
+    "grasp_open_has_load": 3,
+    "grasp_auto_lift": 3,
+    "grasp_xyz": 3,
+    "rejected": 1,
+    "with_match": 2,
+    "with_grasp_match": 2,
+    "grasp_matched": 2,
+    "unverified": 1
+   },
+   "steps": [
+    {
+     "turn": 1,
+     "skill": "grasp",
+     "arguments": {
+      "height": 21,
+      "u": 98,
+      "v": 556,
+      "yaw": 0
+     },
+     "position": [
+      53,
+      222,
+      21
+     ],
+     "goal": [
+      53,
+      222,
+      216
+     ],
+     "end": [
+      158,
+      98,
+      214
+     ],
+     "angle_mrad": 1527,
+     "before_gap": 89,
+     "before_graspable": 3,
+     "subject": [
+      "uncertain",
+      null
+     ],
+     "depth_available": false,
+     "depth_contacts": 0,
+     "options": [
+      {
+       "skill": "grasp",
+       "region": 1,
+       "xyz_mm": [
+        53,
+        222,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "fit": 2,
+       "steps": 73,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      },
+      {
+       "skill": "grasp",
+       "region": 1,
+       "xyz_mm": [
+        53,
+        222,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 24,
+       "fit": 2,
+       "steps": 73,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      },
+      {
+       "skill": "grasp",
+       "region": 2,
+       "xyz_mm": [
+        -322,
+        -27,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "fit": 0,
+       "steps": 101,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      }
+     ],
+     "order": [
+      0,
+      1,
+      2
+     ],
+     "auto_lift": true,
+     "fit": 2,
+     "rank": 1,
+     "stage": "transit",
+     "result": "blocked",
+     "gap": 89,
+     "steps": 6,
+     "rejections": [],
+     "flags": [
+      "actions",
+      "receipts",
+      "nonempty",
+      "open_has_load",
+      "open_has_load_nosupport",
+      "unknown_subject",
+      "grasp_unknown_subject",
+      "selection",
+      "A",
+      "multi",
+      "retained",
+      "tie_top_fit",
+      "A_top_tied",
+      "has_grasp_xyz",
+      "multi_grasp_xyz",
+      "atleast_two_grasp_xyz",
+      "blocked",
+      "grasp",
+      "grasp_receipt",
+      "grasp_before_jaw_block",
+      "pre_transit",
+      "pre_measured",
+      "pre_distant50",
+      "grasp_open_has_load",
+      "grasp_auto_lift",
+      "grasp_xyz"
+     ]
+    },
+    {
+     "turn": 2,
+     "skill": "grasp",
+     "arguments": {
+      "height": 21,
+      "u": 574,
+      "v": 224,
+      "yaw": 0
+     },
+     "position": [
+      -269,
+      -92,
+      21
+     ],
+     "goal": [
+      -269,
+      -92,
+      216
+     ],
+     "end": [
+      150,
+      95,
+      214
+     ],
+     "angle_mrad": 1488,
+     "before_gap": 89,
+     "before_graspable": 3,
+     "subject": [
+      "candidate",
+      3
+     ],
+     "depth_available": false,
+     "depth_contacts": 0,
+     "options": [
+      {
+       "skill": "grasp",
+       "region": 3,
+       "xyz_mm": [
+        -269,
+        -92,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "fit": 0,
+       "steps": 96,
+       "matches_subject": true,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      },
+      {
+       "skill": "move",
+       "x": 60,
+       "y": 0,
+       "z": 0,
+       "fit": 0,
+       "steps": 10
+      },
+      {
+       "skill": "grasp",
+       "region": 1,
+       "xyz_mm": [
+        21,
+        240,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "fit": 2,
+       "steps": 74,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      }
+     ],
+     "order": [
+      0,
+      2,
+      1
+     ],
+     "auto_lift": true,
+     "fit": 0,
+     "rank": 1,
+     "stage": "transit",
+     "result": "blocked",
+     "gap": 89,
+     "steps": 4,
+     "rejections": [
+      "unsafe offset or unmatched role"
+     ],
+     "flags": [
+      "actions",
+      "receipts",
+      "rejected",
+      "nonempty",
+      "open_has_load",
+      "open_has_load_nosupport",
+      "selection",
+      "A",
+      "multi",
+      "retained",
+      "with_match",
+      "with_grasp_match",
+      "has_grasp_xyz",
+      "multi_grasp_xyz",
+      "atleast_two_grasp_xyz",
+      "blocked",
+      "grasp",
+      "grasp_receipt",
+      "grasp_before_jaw_block",
+      "grasp_matched",
+      "pre_transit",
+      "pre_measured",
+      "pre_distant50",
+      "grasp_open_has_load",
+      "grasp_auto_lift",
+      "grasp_xyz"
+     ]
+    },
+    {
+     "turn": 3,
+     "skill": "grasp",
+     "arguments": {
+      "height": 21,
+      "u": 574,
+      "v": 224,
+      "yaw": 24
+     },
+     "position": [
+      -269,
+      -92,
+      21
+     ],
+     "goal": null,
+     "end": null,
+     "angle_mrad": null,
+     "before_gap": 89,
+     "before_graspable": 3,
+     "subject": [
+      "candidate",
+      3
+     ],
+     "depth_available": false,
+     "depth_contacts": 0,
+     "options": [
+      {
+       "skill": "grasp",
+       "region": 3,
+       "xyz_mm": [
+        -269,
+        -92,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 24,
+       "fit": 0,
+       "steps": 96,
+       "matches_subject": true,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      },
+      {
+       "skill": "move",
+       "x": 0,
+       "y": 60,
+       "z": 0,
+       "fit": 0,
+       "steps": 10
+      },
+      {
+       "skill": "grasp",
+       "region": 1,
+       "xyz_mm": [
+        2,
+        233,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "fit": 2,
+       "steps": 74,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      }
+     ],
+     "order": [
+      0,
+      2,
+      1
+     ],
+     "auto_lift": true,
+     "fit": 0,
+     "rank": 1,
+     "stage": null,
+     "result": null,
+     "gap": null,
+     "steps": null,
+     "rejections": [],
+     "flags": [
+      "actions",
+      "unverified",
+      "nonempty",
+      "open_has_load",
+      "open_has_load_nosupport",
+      "selection",
+      "A",
+      "multi",
+      "retained",
+      "with_match",
+      "with_grasp_match",
+      "has_grasp_xyz",
+      "multi_grasp_xyz",
+      "atleast_two_grasp_xyz",
+      "grasp",
+      "grasp_matched",
+      "grasp_open_has_load",
+      "grasp_auto_lift",
+      "grasp_xyz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "bench": "RoboTwin",
+   "group": "twin",
+   "task": "move_pillbottle_pad",
+   "condition": "demo_clean/seen",
+   "source": "First30",
+   "seed": 0,
+   "status": "unscored",
+   "raw_sha256": "de9eb1455061f319e49b4bb2b8f431bad20832104b1adddbbafcccf799ca6a65",
+   "success": null,
+   "commands": 47,
+   "seconds": null,
+   "native_score": null,
+   "reason": "simulator_error",
+   "observation_failure": "visual recovery exhausted",
+   "evidence_sha256": {
+    "commands.jsonl": "5c2598868574f67521d29ef39a204fce61862b0dbf04278dae1df7efe37e262f",
+    "worker.out": "1f6ac6ad7577d1617c48b0ed608cc4d5e4aa8428dbcdeff1551839cde23968cb",
+    "result.json": "a90eb298613c43d0f0b6a54afefaddd7239007f8c6f3c31b91847267749d2b50",
+    "request.json": "1b90babe2b07c2fb73aacbcf3a735ee78e3f3e2c5fa15a74ee4575077647e6d4"
+   },
+   "instruction": "Lift the smooth plastic bottle with teal accents with the right arm and set it down",
+   "visibility": {
+    "adapter": {
+     "event": "public_adapter",
+     "seq": 0,
+     "robot": "ALOHA AgileX",
+     "active_arm": "right",
+     "opening_source": "unobserved",
+     "measured_opening": false
+    },
+    "acquisition_steps": 10,
+    "recovery_steps": 28,
+    "recovery_starts": 6,
+    "restored": 5,
+    "recovery_retrace_steps": 16,
+    "commands": 47,
+    "refusals": {
+     "ValueError": 1
+    }
+   },
+   "agent_sha256": "7fc95f35d89b00dda6c72bdaec631c16039b9d09892c4cc08e11358ac109787b",
+   "queries": {
+    "subject": "smooth plastic bottle with teal accents",
+    "destination": "right arm",
+    "intent": "lift"
+   },
+   "budget": {
+    "horizon": 400,
+    "turns": 400,
+    "used": 47,
+    "remaining": 353,
+    "dispatched": 6,
+    "receipts": 5,
+    "unverified": 1,
+    "reason": "stream_closed",
+    "stream_closed": true,
+    "session_failed": true
+   },
+   "inference": {
+    "calls": 13,
+    "seconds": 125.095,
+    "by_stage": {
+     "language": 1,
+     "proposal": 6,
+     "selection": 6
+    },
+    "seconds_by_stage": {
+     "language": 6.125,
+     "proposal": 98.5,
+     "selection": 20.47
+    },
+    "input_tokens": 7302,
+    "output_tokens": 354,
+    "errors": {}
+   },
+   "observations": {
+    "count": 6,
+    "no_regions": 0,
+    "no_graspable": 0,
+    "graspable_histogram": {
+     "4": 3,
+     "3": 2,
+     "2": 1
+    },
+    "depth_frames": 0,
+    "depth_contact_frames": 0,
+    "conflict_frames": 0,
+    "subject": {
+     "candidate": 5,
+     "uncertain": 1
+    },
+    "destination": {
+     "uncertain": 5,
+     "candidate": 1
+    },
+    "identity": {
+     "absent": 1,
+     "uncertain": 5
+    },
+    "carried_frames": 0,
+    "mid_gap_frames": 0,
+    "mid_gap_supported": 0,
+    "empty_view_hold_steps": 0
+   },
+   "tools": {
+    "proposals": 6,
+    "origins": {
+     "anchor": 4,
+     "metric": 2
+    },
+    "option_counts": {
+     "3": 6
+    },
+    "rejected": 0,
+    "rejected_turns": 0,
+    "rejection_reasons": {},
+    "revised_after_rejection": 0,
+    "fallbacks": 0,
+    "format_retries": 0,
+    "contact_proposals": 0,
+    "accepted_contact_options": 0,
+    "contact_retries": 0,
+    "motion_components": 0,
+    "selections": 6,
+    "novel": 2,
+    "displayed_rank": {
+     "1": 6
+    },
+    "subject_match_available": 5,
+    "selected_subject_matches": 5,
+    "selected_receiver_matches": 0,
+    "selected_negative_fit": 0,
+    "selected_repeated_contact": 0
+   },
+   "motion": {
+    "skills": {
+     "grasp": 6
+    },
+    "status": {
+     "blocked": 5
+    },
+    "stages": {
+     "transit": 5
+    },
+    "blocked_by_stage": {
+     "transit": 5
+    },
+    "blocked_by_skill": {
+     "grasp": 5
+    },
+    "empty_by_stage": {},
+    "empty_closure": 0,
+    "transport_gap_lost": 0,
+    "contact_only": 0,
+    "contact_lost": 0,
+    "corrections": 0,
+    "nonzero_corrections": 0,
+    "grasp_close_started": 0,
+    "release_open_reached": 0,
+    "lift_attempts": 0,
+    "lift_reached": 0,
+    "track_stale": 0,
+    "track_shift_exceeded": 0,
+    "approach_brakes": 0
+   },
+   "repeat": {
+    "exact_action": {
+     "sampled": 6,
+     "distinct": 5,
+     "duplicates": 1,
+     "consecutive": 0,
+     "longest_run": 1
+    },
+    "exact_blocked_stage_target_mm": {
+     "sampled": 5,
+     "distinct": 2,
+     "duplicates": 3,
+     "consecutive": 2,
+     "longest_run": 3
+    },
+    "skill_stage_status": {
+     "sampled": 5,
+     "distinct": 1,
+     "duplicates": 4,
+     "consecutive": 4,
+     "longest_run": 5
+    },
+    "coarse_observation": {
+     "sampled": 6,
+     "distinct": 5,
+     "duplicates": 1,
+     "consecutive": 1,
+     "longest_run": 2
+    }
+   },
+   "aperture_issues": {
+    "ValueError": 1
+   },
+   "lifts": [],
+   "tags": {
+    "actions": 6,
+    "receipts": 5,
+    "nonempty": 6,
+    "selection": 6,
+    "A": 6,
+    "multi": 6,
+    "retained": 6,
+    "with_match": 5,
+    "with_grasp_match": 5,
+    "tie_top_fit": 6,
+    "A_top_tied": 6,
+    "has_grasp_xyz": 6,
+    "multi_grasp_xyz": 6,
+    "atleast_two_grasp_xyz": 6,
+    "blocked": 5,
+    "grasp": 6,
+    "grasp_receipt": 5,
+    "grasp_before_jaw_block": 5,
+    "grasp_matched": 5,
+    "pre_transit": 5,
+    "pre_measured": 5,
+    "pre_distant50": 5,
+    "grasp_auto_lift": 6,
+    "grasp_xyz": 6,
+    "unknown_subject": 1,
+    "grasp_unknown_subject": 1,
+    "metric_primary": 2,
+    "novel": 2,
+    "novel_grasp": 2,
+    "novel_auto_lift": 2,
+    "unverified": 1,
+    "exact_repeat_grasp": 1,
+    "near_repeat_tight": 1,
+    "near_repeat_wide": 1,
+    "near_repeat": 1,
+    "near_unmarked": 1,
+    "near_rgb": 1
+   },
+   "steps": [
+    {
+     "turn": 1,
+     "skill": "grasp",
+     "arguments": {
+      "height": 21,
+      "u": 341,
+      "v": 297,
+      "yaw": 0
+     },
+     "position": [
+      -184,
+      89,
+      21
+     ],
+     "goal": [
+      -184,
+      89,
+      216
+     ],
+     "end": [
+      138,
+      91,
+      198
+     ],
+     "angle_mrad": 1439,
+     "before_gap": 89,
+     "before_graspable": 4,
+     "subject": [
+      "candidate",
+      3
+     ],
+     "depth_available": false,
+     "depth_contacts": 0,
+     "options": [
+      {
+       "skill": "grasp",
+       "region": 3,
+       "xyz_mm": [
+        -184,
+        89,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "fit": 2,
+       "steps": 88,
+       "matches_subject": true,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      },
+      {
+       "skill": "grasp",
+       "region": 3,
+       "xyz_mm": [
+        -184,
+        89,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 24,
+       "fit": 2,
+       "steps": 88,
+       "matches_subject": true,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      },
+      {
+       "skill": "grasp",
+       "region": 1,
+       "xyz_mm": [
+        53,
+        222,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "fit": 2,
+       "steps": 73,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      }
+     ],
+     "order": [
+      0,
+      1,
+      2
+     ],
+     "auto_lift": true,
+     "fit": 2,
+     "rank": 1,
+     "stage": "transit",
+     "result": "blocked",
+     "gap": 90,
+     "steps": 5,
+     "rejections": [],
+     "flags": [
+      "actions",
+      "receipts",
+      "nonempty",
+      "selection",
+      "A",
+      "multi",
+      "retained",
+      "with_match",
+      "with_grasp_match",
+      "tie_top_fit",
+      "A_top_tied",
+      "has_grasp_xyz",
+      "multi_grasp_xyz",
+      "atleast_two_grasp_xyz",
+      "blocked",
+      "grasp",
+      "grasp_receipt",
+      "grasp_before_jaw_block",
+      "grasp_matched",
+      "pre_transit",
+      "pre_measured",
+      "pre_distant50",
+      "grasp_auto_lift",
+      "grasp_xyz"
+     ]
+    },
+    {
+     "turn": 2,
+     "skill": "grasp",
+     "arguments": {
+      "height": 21,
+      "u": 128,
+      "v": 487,
+      "yaw": 0
+     },
+     "position": [
+      -2,
+      214,
+      21
+     ],
+     "goal": [
+      -2,
+      214,
+      216
+     ],
+     "end": [
+      137,
+      92,
+      199
+     ],
+     "angle_mrad": 1440,
+     "before_gap": 90,
+     "before_graspable": 4,
+     "subject": [
+      "uncertain",
+      null
+     ],
+     "depth_available": false,
+     "depth_contacts": 0,
+     "options": [
+      {
+       "skill": "grasp",
+       "region": 1,
+       "xyz_mm": [
+        -2,
+        214,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "fit": 2,
+       "steps": 74,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      },
+      {
+       "skill": "move",
+       "x": 0,
+       "y": 60,
+       "z": 0,
+       "fit": 0,
+       "steps": 10
+      },
+      {
+       "skill": "grasp",
+       "region": 2,
+       "xyz_mm": [
+        -257,
+        101,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "fit": 2,
+       "steps": 92,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      }
+     ],
+     "order": [
+      0,
+      2,
+      1
+     ],
+     "auto_lift": true,
+     "fit": 2,
+     "rank": 1,
+     "stage": "transit",
+     "result": "blocked",
+     "gap": 90,
+     "steps": 5,
+     "rejections": [],
+     "flags": [
+      "actions",
+      "receipts",
+      "nonempty",
+      "unknown_subject",
+      "grasp_unknown_subject",
+      "selection",
+      "A",
+      "multi",
+      "retained",
+      "tie_top_fit",
+      "A_top_tied",
+      "has_grasp_xyz",
+      "multi_grasp_xyz",
+      "atleast_two_grasp_xyz",
+      "blocked",
+      "grasp",
+      "grasp_receipt",
+      "grasp_before_jaw_block",
+      "pre_transit",
+      "pre_measured",
+      "pre_distant50",
+      "grasp_auto_lift",
+      "grasp_xyz"
+     ]
+    },
+    {
+     "turn": 3,
+     "skill": "grasp",
+     "arguments": {
+      "height": 21,
+      "u": 341,
+      "v": 297,
+      "yaw": 24
+     },
+     "position": [
+      -184,
+      89,
+      21
+     ],
+     "goal": [
+      -184,
+      89,
+      216
+     ],
+     "end": [
+      136,
+      92,
+      201
+     ],
+     "angle_mrad": 1494,
+     "before_gap": 90,
+     "before_graspable": 4,
+     "subject": [
+      "candidate",
+      3
+     ],
+     "depth_available": false,
+     "depth_contacts": 0,
+     "options": [
+      {
+       "skill": "grasp",
+       "region": 3,
+       "xyz_mm": [
+        -184,
+        89,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 24,
+       "fit": 2,
+       "steps": 85,
+       "matches_subject": true,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      },
+      {
+       "skill": "move",
+       "x": 0,
+       "y": -60,
+       "z": 0,
+       "fit": 0,
+       "steps": 10
+      },
+      {
+       "skill": "grasp",
+       "region": 1,
+       "xyz_mm": [
+        -5,
+        216,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 24,
+       "fit": 2,
+       "steps": 74,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      }
+     ],
+     "order": [
+      0,
+      2,
+      1
+     ],
+     "auto_lift": true,
+     "fit": 2,
+     "rank": 1,
+     "stage": "transit",
+     "result": "blocked",
+     "gap": 89,
+     "steps": 5,
+     "rejections": [],
+     "flags": [
+      "actions",
+      "receipts",
+      "nonempty",
+      "selection",
+      "A",
+      "multi",
+      "retained",
+      "with_match",
+      "with_grasp_match",
+      "tie_top_fit",
+      "A_top_tied",
+      "has_grasp_xyz",
+      "multi_grasp_xyz",
+      "atleast_two_grasp_xyz",
+      "blocked",
+      "grasp",
+      "grasp_receipt",
+      "grasp_before_jaw_block",
+      "grasp_matched",
+      "pre_transit",
+      "pre_measured",
+      "pre_distant50",
+      "grasp_auto_lift",
+      "grasp_xyz"
+     ]
+    },
+    {
+     "turn": 4,
+     "skill": "grasp",
+     "arguments": {
+      "height": 21,
+      "u": 340,
+      "v": 297,
+      "yaw": -30
+     },
+     "position": [
+      -184,
+      89,
+      21
+     ],
+     "goal": [
+      -184,
+      89,
+      216
+     ],
+     "end": [
+      119,
+      92,
+      203
+     ],
+     "angle_mrad": 1441,
+     "before_gap": 89,
+     "before_graspable": 3,
+     "subject": [
+      "candidate",
+      2
+     ],
+     "depth_available": false,
+     "depth_contacts": 0,
+     "options": [
+      {
+       "skill": "grasp",
+       "region": 2,
+       "xyz_mm": [
+        -184,
+        89,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": -30,
+       "fit": 2,
+       "steps": 85,
+       "matches_subject": true,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      },
+      {
+       "skill": "move",
+       "x": 0,
+       "y": 60,
+       "z": 0,
+       "fit": 0,
+       "steps": 10
+      },
+      {
+       "skill": "grasp",
+       "region": 1,
+       "xyz_mm": [
+        -257,
+        101,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "fit": 2,
+       "steps": 91,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      }
+     ],
+     "order": [
+      0,
+      2,
+      1
+     ],
+     "auto_lift": true,
+     "fit": 2,
+     "rank": 1,
+     "stage": "transit",
+     "result": "blocked",
+     "gap": 89,
+     "steps": 8,
+     "rejections": [],
+     "flags": [
+      "actions",
+      "receipts",
+      "nonempty",
+      "selection",
+      "A",
+      "multi",
+      "retained",
+      "metric_primary",
+      "novel",
+      "novel_grasp",
+      "novel_auto_lift",
+      "with_match",
+      "with_grasp_match",
+      "tie_top_fit",
+      "A_top_tied",
+      "has_grasp_xyz",
+      "multi_grasp_xyz",
+      "atleast_two_grasp_xyz",
+      "blocked",
+      "grasp",
+      "grasp_receipt",
+      "grasp_before_jaw_block",
+      "grasp_matched",
+      "pre_transit",
+      "pre_measured",
+      "pre_distant50",
+      "grasp_auto_lift",
+      "grasp_xyz"
+     ]
+    },
+    {
+     "turn": 5,
+     "skill": "grasp",
+     "arguments": {
+      "height": 21,
+      "u": 340,
+      "v": 297,
+      "yaw": -60
+     },
+     "position": [
+      -184,
+      89,
+      21
+     ],
+     "goal": [
+      -184,
+      89,
+      216
+     ],
+     "end": [
+      101,
+      92,
+      204
+     ],
+     "angle_mrad": 1546,
+     "before_gap": 89,
+     "before_graspable": 3,
+     "subject": [
+      "candidate",
+      2
+     ],
+     "depth_available": false,
+     "depth_contacts": 0,
+     "options": [
+      {
+       "skill": "grasp",
+       "region": 2,
+       "xyz_mm": [
+        -184,
+        89,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": -60,
+       "fit": 2,
+       "steps": 84,
+       "matches_subject": true,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      },
+      {
+       "skill": "move",
+       "x": 0,
+       "y": 60,
+       "z": 0,
+       "fit": 0,
+       "steps": 10
+      },
+      {
+       "skill": "grasp",
+       "region": 1,
+       "xyz_mm": [
+        -257,
+        101,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "fit": 2,
+       "steps": 90,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      }
+     ],
+     "order": [
+      0,
+      2,
+      1
+     ],
+     "auto_lift": true,
+     "fit": 2,
+     "rank": 1,
+     "stage": "transit",
+     "result": "blocked",
+     "gap": 90,
+     "steps": 6,
+     "rejections": [],
+     "flags": [
+      "actions",
+      "receipts",
+      "nonempty",
+      "selection",
+      "A",
+      "multi",
+      "retained",
+      "metric_primary",
+      "novel",
+      "novel_grasp",
+      "novel_auto_lift",
+      "with_match",
+      "with_grasp_match",
+      "tie_top_fit",
+      "A_top_tied",
+      "has_grasp_xyz",
+      "multi_grasp_xyz",
+      "atleast_two_grasp_xyz",
+      "blocked",
+      "grasp",
+      "grasp_receipt",
+      "grasp_before_jaw_block",
+      "grasp_matched",
+      "pre_transit",
+      "pre_measured",
+      "pre_distant50",
+      "grasp_auto_lift",
+      "grasp_xyz"
+     ]
+    },
+    {
+     "turn": 6,
+     "skill": "grasp",
+     "arguments": {
+      "height": 21,
+      "u": 341,
+      "v": 297,
+      "yaw": 0
+     },
+     "position": [
+      -184,
+      89,
+      21
+     ],
+     "goal": null,
+     "end": null,
+     "angle_mrad": null,
+     "before_gap": 90,
+     "before_graspable": 2,
+     "subject": [
+      "candidate",
+      2
+     ],
+     "depth_available": false,
+     "depth_contacts": 0,
+     "options": [
+      {
+       "skill": "grasp",
+       "region": 2,
+       "xyz_mm": [
+        -184,
+        89,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "fit": 2,
+       "steps": 82,
+       "matches_subject": true,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      },
+      {
+       "skill": "move",
+       "x": 0,
+       "y": 60,
+       "z": 0,
+       "fit": 0,
+       "steps": 10
+      },
+      {
+       "skill": "grasp",
+       "region": 1,
+       "xyz_mm": [
+        -257,
+        101,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "fit": 2,
+       "steps": 88,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      }
+     ],
+     "order": [
+      0,
+      2,
+      1
+     ],
+     "auto_lift": true,
+     "fit": 2,
+     "rank": 1,
+     "stage": null,
+     "result": null,
+     "gap": null,
+     "steps": null,
+     "rejections": [],
+     "flags": [
+      "actions",
+      "unverified",
+      "nonempty",
+      "selection",
+      "A",
+      "multi",
+      "retained",
+      "with_match",
+      "with_grasp_match",
+      "tie_top_fit",
+      "A_top_tied",
+      "has_grasp_xyz",
+      "multi_grasp_xyz",
+      "atleast_two_grasp_xyz",
+      "grasp",
+      "grasp_matched",
+      "grasp_auto_lift",
+      "grasp_xyz",
+      "exact_repeat_grasp",
+      "near_repeat_tight",
+      "near_repeat_wide",
+      "near_repeat",
+      "near_unmarked",
+      "near_rgb"
+     ]
+    }
+   ]
+  }
+ ]
+}

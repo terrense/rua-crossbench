@@ -1,0 +1,212 @@
+{
+  "description": "Single-reader visual checks of first, middle and last saved front images. Inclusive [x0,y0,x1,y1] in 256x256 pixels. Boxes were drawn on the original images without predicted overlays. They denote visible parts only. A pixel inside a box can be background. Never feed this file or its contents to the controller.",
+  "cases": [
+    {
+      "id": 11,
+      "partition": "development",
+      "frames": [
+        {
+          "tick": 0,
+          "boxes": {
+            "left button": [
+              49,
+              174,
+              66,
+              183
+            ],
+            "right button": [
+              190,
+              174,
+              207,
+              183
+            ]
+          }
+        },
+        {
+          "tick": 270,
+          "boxes": {
+            "left button": [
+              49,
+              174,
+              66,
+              183
+            ],
+            "right button": [
+              190,
+              174,
+              207,
+              183
+            ]
+          }
+        },
+        {
+          "tick": 540,
+          "boxes": {
+            "left button": [
+              49,
+              174,
+              66,
+              183
+            ],
+            "right button": [
+              190,
+              174,
+              207,
+              183
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "partition": "inspection",
+      "frames": [
+        {
+          "tick": 0,
+          "boxes": {
+            "rack post": [
+              211,
+              133,
+              221,
+              211
+            ],
+            "left peg": [
+              197,
+              149,
+              215,
+              159
+            ],
+            "right peg": [
+              221,
+              150,
+              239,
+              160
+            ]
+          }
+        },
+        {
+          "tick": 1050,
+          "boxes": {
+            "rack post": [
+              70,
+              133,
+              79,
+              211
+            ],
+            "left peg": [
+              52,
+              150,
+              71,
+              159
+            ],
+            "right peg": [
+              78,
+              150,
+              95,
+              160
+            ]
+          }
+        },
+        {
+          "tick": 2090,
+          "boxes": {},
+          "note": "Rack outside view. No positive rack label."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "partition": "inspection",
+      "frames": [
+        {
+          "tick": 0,
+          "boxes": {
+            "lid handle 1": [
+              185,
+              174,
+              194,
+              195
+            ],
+            "lid handle 2": [
+              244,
+              174,
+              255,
+              195
+            ],
+            "short rod": [
+              125,
+              164,
+              133,
+              175
+            ]
+          }
+        },
+        {
+          "tick": 740,
+          "boxes": {
+            "lid handle 1": [
+              91,
+              174,
+              98,
+              195
+            ],
+            "lid handle 2": [
+              154,
+              174,
+              162,
+              197
+            ],
+            "lid handle 3": [
+              213,
+              174,
+              223,
+              197
+            ],
+            "short rod": [
+              125,
+              164,
+              133,
+              175
+            ]
+          }
+        },
+        {
+          "tick": 1470,
+          "boxes": {
+            "lid handle 1": [
+              0,
+              175,
+              6,
+              195
+            ],
+            "lid handle 2": [
+              55,
+              174,
+              65,
+              198
+            ],
+            "lid handle 3": [
+              123,
+              174,
+              131,
+              198
+            ],
+            "lid handle 4": [
+              188,
+              174,
+              200,
+              198
+            ],
+            "short rod": [
+              125,
+              164,
+              133,
+              175
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

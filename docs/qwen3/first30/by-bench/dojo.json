@@ -1,0 +1,366 @@
+{
+ "group": "dojo",
+ "schema": {
+  "manifest_sha256": "19914a53fae00caae4ede7df25ce49e168645db606046d9e3d51782c9b61ef19",
+  "protocol": "first30-disjoint-v1",
+  "rua": "a90e705e04b168e144321e58de64723dddf60d09",
+  "driver": "25af746750f06ed3005c2fc2fe9e083f368c9fbe",
+  "driver_twin": "996f468f1ddef5f7ae6136e8b2c9bf6c05b6b42c",
+  "model": "Qwen3-1.7B-Q8_0",
+  "weights": "0fad595ab9c88f3e99395ba9ef904266aa375b3e098357d7ff366e0f187105e1",
+  "local_only": true
+ },
+ "results": [
+  {
+   "id": 12,
+   "bench": "RoboDojo",
+   "group": "dojo",
+   "task": "build_tower",
+   "condition": "X5/pilot",
+   "source": "46",
+   "seed": 0,
+   "status": "unscored",
+   "raw_sha256": "4a066dc525240456c573a922e3a0d0d2e70e55116d001bc136d981d801c3c18b",
+   "success": null,
+   "commands": 25,
+   "seconds": null,
+   "native_score": null,
+   "reason": "native_data_requires_review",
+   "instruction": "Build a tower using the wooden blocks and wooden boards.",
+   "visibility": {
+    "adapter": {
+     "event": "public_adapter",
+     "seq": 0,
+     "robot": "X5",
+     "active_arm": "left",
+     "opening_source": "wrist_rgb_estimate",
+     "measured_opening": false
+    },
+    "acquisition_steps": 0,
+    "recovery_steps": 0,
+    "recovery_starts": 0,
+    "restored": 0,
+    "recovery_retrace_steps": 0,
+    "commands": 25,
+    "refusals": {
+     "ApertureUnavailable": 1
+    }
+   },
+   "agent_sha256": "fca89b0ec0456f02638ba222311252d999dde073d2559fcd129764bac73d23bc",
+   "queries": {
+    "subject": "wooden blocks",
+    "destination": "wooden boards",
+    "intent": "lift"
+   },
+   "budget": {
+    "horizon": 500,
+    "turns": 12,
+    "used": 25,
+    "remaining": 475,
+    "dispatched": 1,
+    "receipts": 0,
+    "unverified": 1,
+    "reason": "stream_closed",
+    "stream_closed": true,
+    "session_failed": false
+   },
+   "inference": {
+    "calls": 3,
+    "seconds": 17.469,
+    "by_stage": {
+     "language": 1,
+     "proposal": 1,
+     "selection": 1
+    },
+    "seconds_by_stage": {
+     "language": 4.969,
+     "proposal": 9.844,
+     "selection": 2.656
+    },
+    "input_tokens": 1364,
+    "output_tokens": 87,
+    "errors": {}
+   },
+   "observations": {
+    "count": 1,
+    "no_regions": 0,
+    "no_graspable": 0,
+    "graspable_histogram": {
+     "4": 1
+    },
+    "depth_frames": 0,
+    "depth_contact_frames": 0,
+    "conflict_frames": 0,
+    "subject": {
+     "uncertain": 1
+    },
+    "destination": {
+     "uncertain": 1
+    },
+    "identity": {
+     "absent": 1
+    },
+    "carried_frames": 1,
+    "mid_gap_frames": 0,
+    "mid_gap_supported": 0,
+    "empty_view_hold_steps": 0
+   },
+   "tools": {
+    "proposals": 1,
+    "origins": {
+     "anchor": 1
+    },
+    "option_counts": {
+     "3": 1
+    },
+    "rejected": 0,
+    "rejected_turns": 0,
+    "rejection_reasons": {},
+    "revised_after_rejection": 0,
+    "fallbacks": 0,
+    "format_retries": 0,
+    "contact_proposals": 0,
+    "accepted_contact_options": 0,
+    "contact_retries": 0,
+    "motion_components": 0,
+    "selections": 1,
+    "novel": 0,
+    "displayed_rank": {
+     "1": 1
+    },
+    "subject_match_available": 0,
+    "selected_subject_matches": 0,
+    "selected_receiver_matches": 0,
+    "selected_negative_fit": 0,
+    "selected_repeated_contact": 0
+   },
+   "motion": {
+    "skills": {
+     "grasp": 1
+    },
+    "status": {},
+    "stages": {},
+    "blocked_by_stage": {},
+    "blocked_by_skill": {},
+    "empty_by_stage": {},
+    "empty_closure": 0,
+    "transport_gap_lost": 0,
+    "contact_only": 0,
+    "contact_lost": 0,
+    "corrections": 0,
+    "nonzero_corrections": 0,
+    "grasp_close_started": 0,
+    "release_open_reached": 0,
+    "lift_attempts": 0,
+    "lift_reached": 0,
+    "track_stale": 0,
+    "track_shift_exceeded": 0,
+    "approach_brakes": 0
+   },
+   "repeat": {
+    "exact_action": {
+     "sampled": 1,
+     "distinct": 1,
+     "duplicates": 0,
+     "consecutive": 0,
+     "longest_run": 1
+    },
+    "exact_blocked_stage_target_mm": {
+     "sampled": 0,
+     "distinct": 0,
+     "duplicates": 0,
+     "consecutive": 0,
+     "longest_run": 0
+    },
+    "skill_stage_status": {
+     "sampled": 0,
+     "distinct": 0,
+     "duplicates": 0,
+     "consecutive": 0,
+     "longest_run": 0
+    },
+    "coarse_observation": {
+     "sampled": 1,
+     "distinct": 1,
+     "duplicates": 0,
+     "consecutive": 0,
+     "longest_run": 1
+    }
+   },
+   "aperture_issues": {
+    "ApertureUnavailable": 1
+   },
+   "lifts": [],
+   "tags": {
+    "actions": 1,
+    "unverified": 1,
+    "nonempty": 1,
+    "open_has_load": 1,
+    "open_has_load_nosupport": 1,
+    "unknown_subject": 1,
+    "grasp_unknown_subject": 1,
+    "selection": 1,
+    "A": 1,
+    "multi": 1,
+    "proposal_not_first": 1,
+    "A_when_proposal_not_first": 1,
+    "has_grasp_xyz": 1,
+    "multi_grasp_xyz": 1,
+    "atleast_two_grasp_xyz": 1,
+    "grasp": 1,
+    "grasp_open_has_load": 1,
+    "grasp_auto_lift": 1,
+    "grasp_xyz": 1
+   },
+   "steps": [
+    {
+     "turn": 1,
+     "skill": "grasp",
+     "arguments": {
+      "height": 21,
+      "u": 745,
+      "v": 546,
+      "yaw": 0
+     },
+     "position": [
+      110,
+      -236,
+      21
+     ],
+     "goal": null,
+     "end": null,
+     "angle_mrad": null,
+     "before_gap": 89,
+     "before_graspable": 4,
+     "subject": [
+      "uncertain",
+      null
+     ],
+     "depth_available": false,
+     "depth_contacts": 0,
+     "options": [
+      {
+       "skill": "grasp",
+       "region": 3,
+       "xyz_mm": [
+        18,
+        -176,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "extra_reach_mm": 0,
+       "fit": -2,
+       "steps": 78,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      },
+      {
+       "skill": "grasp",
+       "region": 3,
+       "xyz_mm": [
+        18,
+        -176,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 24,
+       "extra_reach_mm": 0,
+       "fit": -2,
+       "steps": 78,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      },
+      {
+       "skill": "grasp",
+       "region": 4,
+       "xyz_mm": [
+        110,
+        -236,
+        21
+       ],
+       "auto_lift": true,
+       "yaw": 0,
+       "extra_reach_mm": 0,
+       "fit": 0,
+       "steps": 69,
+       "matches_subject": false,
+       "previous_failure_distance_mm": null,
+       "depth_measured": false
+      }
+     ],
+     "order": [
+      2,
+      0,
+      1
+     ],
+     "auto_lift": true,
+     "fit": 0,
+     "rank": 1,
+     "stage": null,
+     "result": null,
+     "gap": null,
+     "steps": null,
+     "rejections": [],
+     "flags": [
+      "actions",
+      "unverified",
+      "nonempty",
+      "open_has_load",
+      "open_has_load_nosupport",
+      "unknown_subject",
+      "grasp_unknown_subject",
+      "selection",
+      "A",
+      "multi",
+      "proposal_not_first",
+      "A_when_proposal_not_first",
+      "has_grasp_xyz",
+      "multi_grasp_xyz",
+      "atleast_two_grasp_xyz",
+      "grasp",
+      "grasp_open_has_load",
+      "grasp_auto_lift",
+      "grasp_xyz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "bench": "RoboDojo",
+   "group": "dojo",
+   "task": "classify_objects",
+   "condition": "X5/pilot",
+   "source": "First30",
+   "seed": 0,
+   "status": "unscored",
+   "raw_sha256": "de9eb1455061f319e49b4bb2b8f431bad20832104b1adddbbafcccf799ca6a65",
+   "success": null,
+   "commands": 0,
+   "seconds": null,
+   "native_score": null,
+   "reason": "ApertureUnavailable",
+   "aperture_issues": {
+    "ApertureUnavailable": 1
+   },
+   "evidence_sha256": {
+    "plan.json": "6d0c862480bf002765595052ff781c1efda7b0efcd0cfda82fb293c6d3d8df12",
+    "registry.json": "aed5013178dd1744ec6278c2404ea03678c37e39f5d4f668ae7cba9997c3aa57",
+    "kit.json": "c2eb999411ab5aa8b60ec746d596a76914ac00dda73cb453e9ecc9be1e0c9b63",
+    "commands.jsonl": "f1bd4c65417576c093ecb9b5d5d029163d2bc6c8619a0cf567975b1c7505375b",
+    "control.jsonl": "a649c24dfbd0bc0d890953bcd174f60f4c856543eaae2e4ea6fdaa69bbcfd03d",
+    "episodes.json": "0ac8bc5fb77c0df12cfab68675d2f89945af30fb7f68d2f981985c125b2a3fa8",
+    "_result.json": "0791b7ba272a010c30c9366de9e294285c5c4082a525cbafe4313b486d27c4ad",
+    "launcher.log": "c2eb999411ab5aa8b60ec746d596a76914ac00dda73cb453e9ecc9be1e0c9b63"
+   },
+   "reset_verified": true,
+   "observation_failure": "no confident RGB aperture estimate",
+   "arm": "left",
+   "tags": {},
+   "steps": []
+  }
+ ]
+}

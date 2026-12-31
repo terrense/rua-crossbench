@@ -1,0 +1,2095 @@
+{
+  "mode": "Fixed development records. No new trajectories or model predictions. No rescoring.",
+  "limitations": [
+    "Order tests move a fixed choice with its option, not a model preference test.",
+    "Similar sites are geometric diagnostics, not predicted interventions or outcomes.",
+    "Inspection uses visible boxes, not object masks, ground-truth identities or grasp clearance.",
+    "Manual probes use labelled centres and do not measure autonomous localisation."
+  ],
+  "frozen": {
+    "ok": true,
+    "samples": 30,
+    "unique_samples": 30,
+    "statuses": {
+      "success": 2,
+      "failure": 24,
+      "unscored": 4
+    },
+    "raw_verified": 30,
+    "agent_verified": 29,
+    "turns_verified": 361,
+    "success_after_stream_close": [
+      22,
+      23
+    ],
+    "zero_step_unscored": [
+      29
+    ],
+    "manifest_sha256": "19914a53fae00caae4ede7df25ce49e168645db606046d9e3d51782c9b61ef19",
+    "evidence_sha256": "1aff3a126c1a4201ae6707477842036bdf7f965692fbfb87b9dfdb201acd9ce2",
+    "versions": {
+      "rua": "a90e705e04b168e144321e58de64723dddf60d09",
+      "driver": "25af746750f06ed3005c2fc2fe9e083f368c9fbe",
+      "driver_twin": "996f468f1ddef5f7ae6136e8b2c9bf6c05b6b42c",
+      "model": "Qwen3-1.7B-Q8_0",
+      "weights": "0fad595ab9c88f3e99395ba9ef904266aa375b3e098357d7ff366e0f187105e1",
+      "local_only": true
+    }
+  },
+  "version": {
+    "opencv": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "files": {
+    "manipulation": {
+      "__init__.py": "5a5a8b312968a146cf8946fe93cf7e8e51807a6fbb6ebba8dfa11c3a00ceed6e",
+      "action_review.py": "e88eb1145b47d6da24e82f2c049833bb3b5d3eaa52557595467229d8f6a4e75f",
+      "affordances.py": "d75d31d791d1736c96e1583afafd61413aafb58cf276e946b77f37bb1fc0edf4",
+      "arm.py": "257ccc60053711e6759b32d3f82982b0ba608d150afa79704b9ef981ca68d578",
+      "arm_choice.py": "393431d5cded7a5bb4706cc58cf7e4b562917eaf7b40910bd3bdf1731770cdc5",
+      "bank.py": "c305f53b1d536c6ba2e51abec23859b1b2c1f454faad5ebe1374085f60a6df66",
+      "compact.py": "c46318e02e83eb9fa6d00ec938ecd0e6231386300f21142baedbd8546d4d6c9c",
+      "contact_proposal.py": "7b5fab7eb827fa287b5f144f5f70bc03a5986c9fb47f4358f9464f389d91b857",
+      "depth.py": "c5406ca974093989401b2306f426cfe6f0e6ff00a0e6b1c74d615425c4aaef06",
+      "empty_view.py": "af0d9a53d25f21d66376e61eeb676a44b37974f0f23e89ede4dcdf25e1fd2991",
+      "episode.py": "d2de2e46e44f5675ae43d7ed8bd3d89e3a920c38a0eaf4ba95dd961bc7d4908f",
+      "feedback.py": "86b1e9996690ee69ad77180e59c1459b71406a1dcb46b9b79dfa47f7a0a68f04",
+      "focus.py": "0f3f19017bbcbab18512715ce8c21e64c25a6bd52c492a4e323b50bce7464442",
+      "geometry3d.py": "cd1f5ec616e84bfe97b606f5f0e28c9daa4e11f5775ce69fc20b8f5fc7039703",
+      "grounding.py": "b10ef812f49c60068f7251a460da4749fcb770685cf8939be2c9534a53be4c56",
+      "ik.py": "002279f48f032b46c90949697e10f788fd867d72eb92e3803ce2d359682922b8",
+      "metric_policy.py": "93999601cbf101bf8b7bc1d5c2e301964b9d79a441f88d64d156ce04c675d60f",
+      "model_transport.py": "7139e3ee4682a2e1f50d99f4aadbcfe296b82ba2a3162d992f895e8807e49410",
+      "motion_evidence.py": "6e48cc9e5e4dd5aca9d76d4b5312dc3f55f6ddba6071164788a98a59a2810655",
+      "printed_label.py": "5d012a12cb4971106abc420bcbb5e729ac4a4b6613ecf8c2828db60af958eb7d",
+      "prompts.py": "1b49ae1a39b15c961a48b9428763ba95b35975058aa6913434b39811e5d83dfc",
+      "protocol.py": "1246ed4e8b641633dc66bf46c5e5651d7c0e7d187859727b8331294c38d7fc0b",
+      "reason.py": "08bea7adc05c7f15ed455d567e514aba9542d48e62ba8987756ad5e8cbd4e889",
+      "recovery.py": "13c6b31961cbd0255992db70a2448bca517a98e1f58d6b864d16a55862ad929d",
+      "rgb.py": "cd01d3279bdd24ae923a21f2cb85c3414faf82c6a4fbf1b78235e46f1d541117",
+      "rig.py": "32d5dee888c744d24ac5ce76f1622acc5c8deed20a166c1be9b069a061c3ba5c",
+      "scene_geometry.py": "bbcca7c3da2532968ba71f4090abe4040b57702d08930f7354835754af93f725",
+      "semantic.py": "f460bd076e4ec39b61ad26e3f0f926e86d3e0a7175d4398994f653e07d32a547",
+      "session.py": "a5b76e8e3823c648f83aa30cfd9bea2b0427e3c22146ff1d05f2b93153a32aa2",
+      "skill_backend.py": "7a7d92af6f10c80ca8cf10983c44788ea4697538105c6ed4aa8156c615414138",
+      "spatial.py": "a31ef1d37cdb6a842196101e7431d2b83225235417db20bbc38ea86984fb3396",
+      "stereo.py": "38e1274e8d3e258eb84285e54e91759185f9813554881aeb860dce4f03f4bbe0",
+      "structured_tools.py": "f8c5f97c7df175847e521b916b0e84867527d141a8d32c4b64c8850d69019d4e",
+      "task_plan.py": "8600bbef2475bf3ca9f064303ecbcaf322d28765994a600ac0885f96618595f5",
+      "tracking.py": "7eca4bec9b7ff59f7cbe24e409b4e9f06aca2c5c4a5c6273a1114b1fa3c47896",
+      "visibility.py": "6db0421fe0e6e55c006b5218a86000d6ffb0163d09d100effc449066411343db",
+      "vision.py": "bd8115e5fe3d535c5525fe8b0c0dd034e399778d00ad9c69407974e74d32b44c"
+    },
+    "audit": {
+      "replay_harness.py": "60566831591cb6132d3e0d1cd5a8643bb52a564d6c4219fdeb20b1d176bb4c33",
+      "freeze_evidence.py": "e7a9a94f0c1a7e3a66f628f3adc508dc84df400bd834b4482f97fd98c622050f",
+      "plan_replay.py": "afcc042d33a07008c6b1b52fc0ca61d40f47fe833071a7be0b82ae688e3490d6"
+    },
+    "inspection": "f3871d574df2d5eeae2396e239d23d694de37aa64caea529b6d2ce62ecb786dd"
+  },
+  "plans": {
+    "mode": "Recorded triples and receipts only. Review requests are counted without calling a model.",
+    "cases": 30,
+    "triples": 29,
+    "skipped": [
+      {
+        "id": 29,
+        "reason": "no_language_or_actions"
+      }
+    ],
+    "checks": {
+      "paired_receipts": 356,
+      "reviewed_receipts": 332,
+      "terminal_receipts": 24,
+      "reacquire": 109,
+      "missing_receipt": 5,
+      "recorded_refocus": 1,
+      "transfer_unverified": 1
+    },
+    "changed_roles": {
+      "30": [
+        "destination"
+      ]
+    },
+    "quantities": {
+      "8": [
+        "each",
+        "four"
+      ],
+      "16": [
+        "both"
+      ],
+      "20": [
+        "both"
+      ],
+      "26": [
+        "each"
+      ],
+      "27": [
+        "four-fifths"
+      ],
+      "28": [
+        "four"
+      ]
+    },
+    "actor_hints": {
+      "30": "right"
+    },
+    "review_count": 28,
+    "review_after": {
+      "1": [
+        2,
+        5
+      ],
+      "2": [
+        7
+      ],
+      "9": [
+        6,
+        8
+      ],
+      "11": [
+        3,
+        5
+      ],
+      "14": [
+        5
+      ],
+      "16": [
+        3
+      ],
+      "17": [
+        4,
+        7
+      ],
+      "18": [
+        7,
+        10
+      ],
+      "19": [
+        4,
+        11
+      ],
+      "20": [
+        3,
+        7
+      ],
+      "21": [
+        10
+      ],
+      "24": [
+        4,
+        6
+      ],
+      "25": [
+        2,
+        4
+      ],
+      "26": [
+        4,
+        9
+      ],
+      "27": [
+        2,
+        4
+      ],
+      "28": [
+        3,
+        5
+      ]
+    },
+    "rows": [
+      {
+        "id": 1,
+        "sha256": "ff4d056b183ac2b9ccf59895484f0964b2fcbda9fa569395870799fe8de1fd9b",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reviewed_receipts": 11,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": [
+          2,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "sha256": "7c250a1f4ba169ba2380a2dd864cabbafc0bbe84720321115635b5048d2093b3",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reviewed_receipts": 11,
+          "reacquire": 6,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": [
+          7
+        ]
+      },
+      {
+        "id": 3,
+        "sha256": "efe142128893883dda45d7ab41fad7a3ede63330b4c870f3bb1d887e4f1d7977",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reacquire": 11,
+          "reviewed_receipts": 11,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": []
+      },
+      {
+        "id": 4,
+        "sha256": "a0c5f6bbbd5103bf0b790157e57ece3e69c3afd4eed0d177d3270c898d23c7d1",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reviewed_receipts": 11,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": []
+      },
+      {
+        "id": 5,
+        "sha256": "b82440d3303cd76c0fe2fa0ad3f62bd5ab1c354b6176ad310b9b146c5d4c42c8",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reacquire": 10,
+          "reviewed_receipts": 11,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": []
+      },
+      {
+        "id": 6,
+        "sha256": "d118004adf6ce4878bc892aaf364d1c18d0a58e1a39c746757d4f0fb3d76b315",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reviewed_receipts": 11,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": []
+      },
+      {
+        "id": 7,
+        "sha256": "c8126fb1fec431d0c576a8a4bdab11b83ee293e9f922ffe25f5db044ef607e92",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reacquire": 10,
+          "reviewed_receipts": 11,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": []
+      },
+      {
+        "id": 8,
+        "sha256": "c0345e0063fa2f0f25a489307910cac183f81bfbfe6bd467cfbc65db1ff16d2d",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reacquire": 11,
+          "reviewed_receipts": 11,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [
+          "each",
+          "four"
+        ],
+        "review_after": []
+      },
+      {
+        "id": 9,
+        "sha256": "c273311071fd921163f84a5ae6a227d58f4e4ce555b12808ee205832afdfb80d",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reviewed_receipts": 11,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": [
+          6,
+          8
+        ]
+      },
+      {
+        "id": 10,
+        "sha256": "d0482562d68759ee904b4dfa28a43a1cdff777f6b42aa4f1860961cc3614415b",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reviewed_receipts": 11,
+          "reacquire": 6,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": []
+      },
+      {
+        "id": 11,
+        "sha256": "6049136fb6eebde058d8cdb8f753f54536cd731a4d2f1e2005381cea0468b831",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 24,
+          "reviewed_receipts": 23,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": [
+          3,
+          5
+        ]
+      },
+      {
+        "id": 12,
+        "sha256": "fca89b0ec0456f02638ba222311252d999dde073d2559fcd129764bac73d23bc",
+        "status": "verified",
+        "checks": {
+          "missing_receipt": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": []
+      },
+      {
+        "id": 13,
+        "sha256": "a297e5ebd6656a0a8c97cbe1daf6335ef0b60c59f155d1453583f3011d8c4b56",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 2,
+          "reacquire": 2,
+          "reviewed_receipts": 2,
+          "missing_receipt": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": []
+      },
+      {
+        "id": 14,
+        "sha256": "cf32d76fb430a65e01eddb0013274ec549095f94dba4911ce0d386f405a5d224",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reviewed_receipts": 11,
+          "reacquire": 3,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": [
+          5
+        ]
+      },
+      {
+        "id": 15,
+        "sha256": "436ccf453d9c2be91d6746d55fadfa90ae3d6104f9b4fe3c5060958ccd807971",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reviewed_receipts": 11,
+          "reacquire": 2,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": []
+      },
+      {
+        "id": 16,
+        "sha256": "debb3465894b713034c442cb9f8886ab2e31dbb27e7129dd626c2ed9e4375438",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reviewed_receipts": 11,
+          "reacquire": 4,
+          "recorded_refocus": 1,
+          "transfer_unverified": 1,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [
+          "both"
+        ],
+        "review_after": [
+          3
+        ]
+      },
+      {
+        "id": 17,
+        "sha256": "af7994fa0a6b87467568453a4a09b80b6b765bf12eccece1d95aa3365f72804f",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reviewed_receipts": 11,
+          "reacquire": 5,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": [
+          4,
+          7
+        ]
+      },
+      {
+        "id": 18,
+        "sha256": "6831d7dac0577602f7b73e2d7c6ec1f404edde3660177944fd938d2a42b72815",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reacquire": 7,
+          "reviewed_receipts": 11,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": [
+          7,
+          10
+        ]
+      },
+      {
+        "id": 19,
+        "sha256": "f6eb917e6b440e287dfd4f215894a4e50a91306573e60c11a05bfb75e6cf6855",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reacquire": 7,
+          "reviewed_receipts": 11,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": 20,
+        "sha256": "b1222d6e0f990873ac15732c2b1593ff07b1da8d5ea235afd3b233cfb357efb3",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reviewed_receipts": 11,
+          "reacquire": 5,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [
+          "both"
+        ],
+        "review_after": [
+          3,
+          7
+        ]
+      },
+      {
+        "id": 21,
+        "sha256": "757beffbfe6053113ecc1ae56b1ff84c05a4a7b49ca51d512ee32588fc38b5e0",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reviewed_receipts": 11,
+          "reacquire": 2,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": [
+          10
+        ]
+      },
+      {
+        "id": 22,
+        "sha256": "1c6fafc7a14db18a21f09549de84ffd4f1ab2c2584462a242a73b739985b6730",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 1,
+          "reviewed_receipts": 1,
+          "missing_receipt": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": []
+      },
+      {
+        "id": 23,
+        "sha256": "269b39a718cf16ca7e289d3bff2269cd83432143a17d6cde95c5f4f416394bd5",
+        "status": "verified",
+        "checks": {
+          "missing_receipt": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": []
+      },
+      {
+        "id": 24,
+        "sha256": "36173736c0e11b713ab8b71f91ba4680de8df1796c4f5a73c900527af5c5de55",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 12,
+          "reviewed_receipts": 11,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": [
+          4,
+          6
+        ]
+      },
+      {
+        "id": 25,
+        "sha256": "1a86ff9a59ca22a5dd7cff840fcfcff572a5c0356685d237c83ad43879688686",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 24,
+          "reviewed_receipts": 23,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": 26,
+        "sha256": "23ab4bddae41ac7916a82e5cdc297463a8f4a65a06a1885f5b2ae2cd9c3c887e",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 24,
+          "reviewed_receipts": 23,
+          "reacquire": 11,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [
+          "each"
+        ],
+        "review_after": [
+          4,
+          9
+        ]
+      },
+      {
+        "id": 27,
+        "sha256": "0885b44556941916dce1f5fdafbe89127e43e2d408e12802a84a8328c51123a9",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 24,
+          "reviewed_receipts": 23,
+          "reacquire": 2,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [
+          "four-fifths"
+        ],
+        "review_after": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": 28,
+        "sha256": "02bc944cf5764c039240bd4e02a3d4e7c6b2b246340442c7ecd3aeb245e30be3",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 24,
+          "reviewed_receipts": 23,
+          "terminal_receipts": 1
+        },
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [
+          "four"
+        ],
+        "review_after": [
+          3,
+          5
+        ]
+      },
+      {
+        "id": 29,
+        "sha256": null,
+        "status": "skipped",
+        "reason": "no_language_or_actions",
+        "checks": {},
+        "changed_roles": [],
+        "actor_hint": null,
+        "quantities": [],
+        "review_after": []
+      },
+      {
+        "id": 30,
+        "sha256": "7fc95f35d89b00dda6c72bdaec631c16039b9d09892c4cc08e11358ac109787b",
+        "status": "verified",
+        "checks": {
+          "paired_receipts": 5,
+          "reacquire": 5,
+          "reviewed_receipts": 5,
+          "missing_receipt": 1
+        },
+        "changed_roles": [
+          "destination"
+        ],
+        "actor_hint": "right",
+        "quantities": [],
+        "review_after": []
+      }
+    ]
+  },
+  "surfaces": {
+    "total": {
+      "eligible": 0,
+      "alternatives": 0,
+      "caps": 0,
+      "associated": 710,
+      "moving": 21,
+      "motion_hints": 227,
+      "visible_features": 9761,
+      "measured": 916,
+      "in_workspace": 242,
+      "outside_workspace": 674,
+      "frames": 413,
+      "regions": 966,
+      "landmarks": 3278,
+      "measured_frames": 391,
+      "in_workspace_frames": 184,
+      "associated_frames": 353,
+      "moving_frames": 21,
+      "alternatives_frames": 0,
+      "caps_frames": 0,
+      "motion_hints_frames": 152,
+      "visible_features_frames": 413,
+      "landmarks_frames": 413,
+      "sparse_layer": 36,
+      "near_hand": 14
+    },
+    "cases": [
+      {
+        "id": 11,
+        "partition": "development",
+        "counters": {
+          "eligible": 0,
+          "alternatives": 0,
+          "caps": 0,
+          "associated": 305,
+          "moving": 0,
+          "motion_hints": 0,
+          "visible_features": 1314,
+          "measured": 322,
+          "in_workspace": 46,
+          "outside_workspace": 276,
+          "frames": 55,
+          "regions": 330,
+          "landmarks": 440,
+          "measured_frames": 55,
+          "in_workspace_frames": 42,
+          "associated_frames": 54,
+          "moving_frames": 0,
+          "alternatives_frames": 0,
+          "caps_frames": 0,
+          "motion_hints_frames": 0,
+          "visible_features_frames": 55,
+          "landmarks_frames": 55,
+          "sparse_layer": 8
+        },
+        "capture_sha256": "935df6035764fb8b68dd64a624e23730dad3e0f51ccee214ccb2c59666411e0e",
+        "inspection": [
+          {
+            "tick": 0,
+            "part": "left button",
+            "region": false,
+            "landmark": false,
+            "manual_probe": "measured",
+            "probe_in_workspace": false,
+            "probe_xyz_mm": [
+              20,
+              288,
+              0
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 0,
+            "part": "right button",
+            "region": false,
+            "landmark": false,
+            "manual_probe": "measured",
+            "probe_in_workspace": false,
+            "probe_xyz_mm": [
+              20,
+              -288,
+              0
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 270,
+            "part": "left button",
+            "region": false,
+            "landmark": false,
+            "manual_probe": "measured",
+            "probe_in_workspace": false,
+            "probe_xyz_mm": [
+              20,
+              288,
+              0
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 270,
+            "part": "right button",
+            "region": false,
+            "landmark": false,
+            "manual_probe": "measured",
+            "probe_in_workspace": false,
+            "probe_xyz_mm": [
+              20,
+              -288,
+              0
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 540,
+            "part": "left button",
+            "region": false,
+            "landmark": false,
+            "manual_probe": "measured",
+            "probe_in_workspace": false,
+            "probe_xyz_mm": [
+              20,
+              288,
+              0
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 540,
+            "part": "right button",
+            "region": false,
+            "landmark": false,
+            "manual_probe": "measured",
+            "probe_in_workspace": false,
+            "probe_xyz_mm": [
+              20,
+              -288,
+              0
+            ],
+            "probe_reason": "registered_surface"
+          }
+        ],
+        "inspected_ticks": [
+          0,
+          270,
+          540
+        ],
+        "sampling_ticks": [
+          10
+        ]
+      },
+      {
+        "id": 25,
+        "partition": "inspection",
+        "counters": {
+          "eligible": 0,
+          "alternatives": 0,
+          "caps": 0,
+          "associated": 259,
+          "moving": 0,
+          "motion_hints": 71,
+          "visible_features": 5002,
+          "measured": 349,
+          "outside_workspace": 290,
+          "frames": 210,
+          "regions": 377,
+          "landmarks": 1678,
+          "measured_frames": 197,
+          "in_workspace_frames": 48,
+          "associated_frames": 182,
+          "moving_frames": 0,
+          "alternatives_frames": 0,
+          "caps_frames": 0,
+          "motion_hints_frames": 47,
+          "visible_features_frames": 210,
+          "landmarks_frames": 210,
+          "in_workspace": 59,
+          "sparse_layer": 20,
+          "near_hand": 8
+        },
+        "capture_sha256": "4f7535379d2c6a6646565239a93d9d163af7546490704d6de6335a807950592f",
+        "inspection": [
+          {
+            "tick": 0,
+            "part": "rack post",
+            "region": false,
+            "landmark": true,
+            "manual_probe": "measured",
+            "probe_in_workspace": true,
+            "probe_xyz_mm": [
+              297,
+              -291,
+              156
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 0,
+            "part": "left peg",
+            "region": false,
+            "landmark": true,
+            "manual_probe": "unknown",
+            "probe_in_workspace": null,
+            "probe_xyz_mm": null,
+            "probe_reason": "sparse_layer"
+          },
+          {
+            "tick": 0,
+            "part": "right peg",
+            "region": false,
+            "landmark": true,
+            "manual_probe": "measured",
+            "probe_in_workspace": true,
+            "probe_xyz_mm": [
+              288,
+              -334,
+              213
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 1050,
+            "part": "rack post",
+            "region": false,
+            "landmark": true,
+            "manual_probe": "measured",
+            "probe_in_workspace": true,
+            "probe_xyz_mm": [
+              298,
+              176,
+              156
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 1050,
+            "part": "left peg",
+            "region": false,
+            "landmark": false,
+            "manual_probe": "unknown",
+            "probe_in_workspace": null,
+            "probe_xyz_mm": null,
+            "probe_reason": "sparse_layer"
+          },
+          {
+            "tick": 1050,
+            "part": "right peg",
+            "region": false,
+            "landmark": false,
+            "manual_probe": "measured",
+            "probe_in_workspace": true,
+            "probe_xyz_mm": [
+              288,
+              135,
+              213
+            ],
+            "probe_reason": "registered_surface"
+          }
+        ],
+        "inspected_ticks": [
+          0,
+          1050,
+          2090
+        ],
+        "sampling_ticks": [
+          10
+        ]
+      },
+      {
+        "id": 26,
+        "partition": "inspection",
+        "counters": {
+          "eligible": 0,
+          "alternatives": 0,
+          "caps": 0,
+          "associated": 146,
+          "moving": 21,
+          "motion_hints": 156,
+          "visible_features": 3445,
+          "measured": 245,
+          "outside_workspace": 108,
+          "frames": 148,
+          "regions": 259,
+          "landmarks": 1160,
+          "measured_frames": 139,
+          "in_workspace_frames": 94,
+          "associated_frames": 117,
+          "moving_frames": 21,
+          "alternatives_frames": 0,
+          "caps_frames": 0,
+          "motion_hints_frames": 105,
+          "visible_features_frames": 148,
+          "landmarks_frames": 148,
+          "in_workspace": 137,
+          "near_hand": 6,
+          "sparse_layer": 8
+        },
+        "capture_sha256": "11e18edd1a844902801ceff56b1272a58954fe5bc2573c01eea9416388e0f564",
+        "inspection": [
+          {
+            "tick": 0,
+            "part": "lid handle 1",
+            "region": false,
+            "landmark": true,
+            "manual_probe": "measured",
+            "probe_in_workspace": true,
+            "probe_xyz_mm": [
+              270,
+              -209,
+              99
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 0,
+            "part": "lid handle 2",
+            "region": false,
+            "landmark": false,
+            "manual_probe": "measured",
+            "probe_in_workspace": false,
+            "probe_xyz_mm": [
+              196,
+              -439,
+              62
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 0,
+            "part": "short rod",
+            "region": false,
+            "landmark": false,
+            "manual_probe": "measured",
+            "probe_in_workspace": false,
+            "probe_xyz_mm": [
+              -105,
+              -7,
+              -16
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 740,
+            "part": "lid handle 1",
+            "region": false,
+            "landmark": true,
+            "manual_probe": "measured",
+            "probe_in_workspace": true,
+            "probe_xyz_mm": [
+              269,
+              114,
+              99
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 740,
+            "part": "lid handle 2",
+            "region": false,
+            "landmark": true,
+            "manual_probe": "measured",
+            "probe_in_workspace": true,
+            "probe_xyz_mm": [
+              291,
+              -102,
+              106
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 740,
+            "part": "lid handle 3",
+            "region": true,
+            "landmark": true,
+            "manual_probe": "measured",
+            "probe_in_workspace": true,
+            "probe_xyz_mm": [
+              220,
+              -321,
+              70
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 740,
+            "part": "short rod",
+            "region": false,
+            "landmark": false,
+            "manual_probe": "measured",
+            "probe_in_workspace": false,
+            "probe_xyz_mm": [
+              -105,
+              -7,
+              -16
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 1470,
+            "part": "lid handle 1",
+            "region": false,
+            "landmark": false,
+            "manual_probe": "measured",
+            "probe_in_workspace": false,
+            "probe_xyz_mm": [
+              220,
+              441,
+              70
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 1470,
+            "part": "lid handle 2",
+            "region": false,
+            "landmark": true,
+            "manual_probe": "measured",
+            "probe_in_workspace": true,
+            "probe_xyz_mm": [
+              300,
+              224,
+              107
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 1470,
+            "part": "lid handle 3",
+            "region": false,
+            "landmark": true,
+            "manual_probe": "measured",
+            "probe_in_workspace": true,
+            "probe_xyz_mm": [
+              226,
+              2,
+              69
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 1470,
+            "part": "lid handle 4",
+            "region": false,
+            "landmark": true,
+            "manual_probe": "measured",
+            "probe_in_workspace": true,
+            "probe_xyz_mm": [
+              287,
+              -223,
+              100
+            ],
+            "probe_reason": "registered_surface"
+          },
+          {
+            "tick": 1470,
+            "part": "short rod",
+            "region": false,
+            "landmark": false,
+            "manual_probe": "measured",
+            "probe_in_workspace": false,
+            "probe_xyz_mm": [
+              -105,
+              -7,
+              -16
+            ],
+            "probe_reason": "registered_surface"
+          }
+        ],
+        "inspected_ticks": [
+          0,
+          740,
+          1470
+        ],
+        "sampling_ticks": [
+          10
+        ]
+      }
+    ],
+    "coverage": {
+      "boxes": 24,
+      "region": 1,
+      "region_or_landmark": 11,
+      "queried_center_measured": 22,
+      "queried_center_within_workspace": 11
+    },
+    "partitions": {
+      "development": {
+        "boxes": 6,
+        "region": 0,
+        "region_or_landmark": 0,
+        "queried_center_measured": 6,
+        "queried_center_within_workspace": 0
+      },
+      "inspection": {
+        "boxes": 18,
+        "region": 1,
+        "region_or_landmark": 11,
+        "queried_center_measured": 16,
+        "queried_center_within_workspace": 11
+      }
+    }
+  },
+  "all": {
+    "counts": {
+      "decisions": 361,
+      "order_checks": 2066,
+      "tool_rejections": 141,
+      "zero_offset_errors": 83,
+      "receipts": 356,
+      "motion_window_unknown": 356,
+      "co_motion_unknown": 356,
+      "grasp": 229,
+      "blocked": 148,
+      "before_jaw": 168,
+      "similar_prior": 53,
+      "two_similar_prior": 7,
+      "timeout": 20,
+      "empty_closure": 55,
+      "reached": 6,
+      "no_receipt": 5
+    },
+    "preclose": {
+      "position_residual": 45,
+      "orientation_residual": 53,
+      "vertical_shortfall": 63,
+      "visibility_interrupted": 7
+    },
+    "recommendations": {
+      "reconsider_path": 58,
+      "reobserve_jaw_and_contact": 54,
+      "check_approach_attitude": 63,
+      "verify_effect": 107,
+      "remeasure_height_and_clearance": 64,
+      "check_support_and_object": 3,
+      "change_view_or_path": 7
+    }
+  },
+  "failed": {
+    "counts": {
+      "decisions": 348,
+      "order_checks": 1988,
+      "tool_rejections": 140,
+      "zero_offset_errors": 83,
+      "receipts": 348,
+      "motion_window_unknown": 348,
+      "co_motion_unknown": 348,
+      "grasp": 221,
+      "blocked": 141,
+      "before_jaw": 161,
+      "similar_prior": 53,
+      "two_similar_prior": 7,
+      "timeout": 20,
+      "empty_closure": 55,
+      "reached": 5
+    },
+    "preclose": {
+      "position_residual": 45,
+      "orientation_residual": 53,
+      "vertical_shortfall": 63
+    },
+    "recommendations": {
+      "reconsider_path": 58,
+      "reobserve_jaw_and_contact": 54,
+      "check_approach_attitude": 63,
+      "verify_effect": 106,
+      "remeasure_height_and_clearance": 64,
+      "check_support_and_object": 3
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "bench": "LIBERO",
+      "task": "libero_spatial/4",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 72,
+        "tool_rejections": 2,
+        "zero_offset_errors": 0,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 9,
+        "blocked": 6,
+        "before_jaw": 8,
+        "similar_prior": 3,
+        "two_similar_prior": 1,
+        "timeout": 2,
+        "empty_closure": 1
+      },
+      "preclose": {
+        "position_residual": 4,
+        "orientation_residual": 4
+      },
+      "recommendations": {
+        "reconsider_path": 5,
+        "reobserve_jaw_and_contact": 1,
+        "check_approach_attitude": 5,
+        "verify_effect": 1
+      }
+    },
+    {
+      "id": 2,
+      "bench": "LIBERO",
+      "task": "libero_object/4",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 72,
+        "tool_rejections": 2,
+        "zero_offset_errors": 0,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 10,
+        "empty_closure": 2,
+        "similar_prior": 1,
+        "two_similar_prior": 0,
+        "blocked": 7,
+        "before_jaw": 7,
+        "reached": 1
+      },
+      "preclose": {
+        "orientation_residual": 6,
+        "vertical_shortfall": 1
+      },
+      "recommendations": {
+        "reobserve_jaw_and_contact": 1,
+        "check_approach_attitude": 6,
+        "remeasure_height_and_clearance": 1,
+        "check_support_and_object": 1,
+        "verify_effect": 2,
+        "reconsider_path": 1
+      }
+    },
+    {
+      "id": 3,
+      "bench": "robosuite",
+      "task": "PickPlaceCan",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 48,
+        "tool_rejections": 6,
+        "zero_offset_errors": 6,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 6,
+        "blocked": 6,
+        "before_jaw": 6,
+        "similar_prior": 3,
+        "two_similar_prior": 0
+      },
+      "preclose": {
+        "position_residual": 2,
+        "vertical_shortfall": 4
+      },
+      "recommendations": {
+        "reconsider_path": 2,
+        "verify_effect": 6,
+        "remeasure_height_and_clearance": 4
+      }
+    },
+    {
+      "id": 4,
+      "bench": "robosuite",
+      "task": "PickPlaceCereal",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 72,
+        "tool_rejections": 11,
+        "zero_offset_errors": 9,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 1,
+        "blocked": 1,
+        "before_jaw": 1,
+        "similar_prior": 0,
+        "two_similar_prior": 0
+      },
+      "preclose": {
+        "vertical_shortfall": 1
+      },
+      "recommendations": {
+        "verify_effect": 10,
+        "reconsider_path": 1,
+        "remeasure_height_and_clearance": 1
+      }
+    },
+    {
+      "id": 5,
+      "bench": "robosuite",
+      "task": "PickPlaceBread",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 56,
+        "tool_rejections": 8,
+        "zero_offset_errors": 7,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 4,
+        "blocked": 4,
+        "before_jaw": 4,
+        "similar_prior": 1,
+        "two_similar_prior": 0
+      },
+      "preclose": {
+        "vertical_shortfall": 4
+      },
+      "recommendations": {
+        "remeasure_height_and_clearance": 4,
+        "verify_effect": 6,
+        "check_approach_attitude": 2
+      }
+    },
+    {
+      "id": 6,
+      "bench": "robosuite",
+      "task": "PickPlaceMilk",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 72,
+        "tool_rejections": 10,
+        "zero_offset_errors": 10,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 2,
+        "empty_closure": 1,
+        "similar_prior": 0,
+        "two_similar_prior": 0,
+        "reached": 1
+      },
+      "preclose": {},
+      "recommendations": {
+        "reobserve_jaw_and_contact": 1,
+        "verify_effect": 10,
+        "reconsider_path": 1
+      }
+    },
+    {
+      "id": 7,
+      "bench": "robosuite",
+      "task": "PickPlaceSingle",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 56,
+        "tool_rejections": 8,
+        "zero_offset_errors": 7,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 4,
+        "blocked": 4,
+        "before_jaw": 4,
+        "similar_prior": 1,
+        "two_similar_prior": 0
+      },
+      "preclose": {
+        "vertical_shortfall": 4
+      },
+      "recommendations": {
+        "remeasure_height_and_clearance": 4,
+        "verify_effect": 6,
+        "check_approach_attitude": 2
+      }
+    },
+    {
+      "id": 8,
+      "bench": "robosuite",
+      "task": "PickPlace",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 60,
+        "tool_rejections": 3,
+        "zero_offset_errors": 3,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 7,
+        "blocked": 7,
+        "before_jaw": 7,
+        "similar_prior": 3,
+        "two_similar_prior": 0
+      },
+      "preclose": {
+        "vertical_shortfall": 4,
+        "position_residual": 3
+      },
+      "recommendations": {
+        "remeasure_height_and_clearance": 4,
+        "verify_effect": 5,
+        "reconsider_path": 3
+      }
+    },
+    {
+      "id": 9,
+      "bench": "RoboCasa365",
+      "task": "CloseElectricKettleLid",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 64,
+        "tool_rejections": 2,
+        "zero_offset_errors": 2,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 6,
+        "blocked": 6,
+        "before_jaw": 6,
+        "similar_prior": 1,
+        "two_similar_prior": 0
+      },
+      "preclose": {
+        "vertical_shortfall": 5,
+        "orientation_residual": 1
+      },
+      "recommendations": {
+        "verify_effect": 6,
+        "remeasure_height_and_clearance": 5,
+        "check_approach_attitude": 1
+      }
+    },
+    {
+      "id": 10,
+      "bench": "RoboCasa365",
+      "task": "CloseFridge",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 60,
+        "tool_rejections": 8,
+        "zero_offset_errors": 3,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 1,
+        "blocked": 1,
+        "before_jaw": 1,
+        "similar_prior": 0,
+        "two_similar_prior": 0
+      },
+      "preclose": {
+        "position_residual": 1
+      },
+      "recommendations": {
+        "verify_effect": 9,
+        "reconsider_path": 2,
+        "check_support_and_object": 1
+      }
+    },
+    {
+      "id": 11,
+      "bench": "RUABench",
+      "task": "W-U12",
+      "original": "failure",
+      "counts": {
+        "decisions": 24,
+        "order_checks": 144,
+        "tool_rejections": 13,
+        "zero_offset_errors": 9,
+        "receipts": 24,
+        "motion_window_unknown": 24,
+        "co_motion_unknown": 24,
+        "grasp": 17,
+        "timeout": 2,
+        "before_jaw": 17,
+        "similar_prior": 12,
+        "two_similar_prior": 3,
+        "blocked": 15
+      },
+      "preclose": {
+        "position_residual": 16,
+        "orientation_residual": 1
+      },
+      "recommendations": {
+        "reconsider_path": 20,
+        "verify_effect": 3,
+        "check_approach_attitude": 1
+      }
+    },
+    {
+      "id": 12,
+      "bench": "RoboDojo",
+      "task": "build_tower",
+      "original": "unscored",
+      "counts": {
+        "decisions": 1,
+        "order_checks": 6,
+        "tool_rejections": 0,
+        "zero_offset_errors": 0,
+        "no_receipt": 1
+      },
+      "preclose": {},
+      "recommendations": {}
+    },
+    {
+      "id": 13,
+      "bench": "RoboTwin",
+      "task": "grab_roller",
+      "original": "unscored",
+      "counts": {
+        "decisions": 3,
+        "order_checks": 18,
+        "tool_rejections": 1,
+        "zero_offset_errors": 0,
+        "receipts": 2,
+        "motion_window_unknown": 2,
+        "co_motion_unknown": 2,
+        "grasp": 2,
+        "blocked": 2,
+        "before_jaw": 2,
+        "similar_prior": 0,
+        "two_similar_prior": 0,
+        "no_receipt": 1
+      },
+      "preclose": {
+        "visibility_interrupted": 2
+      },
+      "recommendations": {
+        "change_view_or_path": 2
+      }
+    },
+    {
+      "id": 14,
+      "bench": "LIBERO",
+      "task": "libero_goal/0",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 72,
+        "tool_rejections": 4,
+        "zero_offset_errors": 1,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 8,
+        "empty_closure": 4,
+        "similar_prior": 1,
+        "two_similar_prior": 0,
+        "blocked": 3,
+        "before_jaw": 3,
+        "reached": 1
+      },
+      "preclose": {
+        "vertical_shortfall": 2,
+        "position_residual": 1
+      },
+      "recommendations": {
+        "reobserve_jaw_and_contact": 4,
+        "remeasure_height_and_clearance": 2,
+        "reconsider_path": 1,
+        "verify_effect": 5
+      }
+    },
+    {
+      "id": 15,
+      "bench": "LIBERO",
+      "task": "libero_90/0",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 72,
+        "tool_rejections": 7,
+        "zero_offset_errors": 6,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 3,
+        "empty_closure": 2,
+        "similar_prior": 0,
+        "two_similar_prior": 0,
+        "reached": 1
+      },
+      "preclose": {},
+      "recommendations": {
+        "reobserve_jaw_and_contact": 2,
+        "verify_effect": 7,
+        "reconsider_path": 2,
+        "check_support_and_object": 1
+      }
+    },
+    {
+      "id": 16,
+      "bench": "LIBERO",
+      "task": "libero_10/0",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 68,
+        "tool_rejections": 5,
+        "zero_offset_errors": 1,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 7,
+        "empty_closure": 2,
+        "similar_prior": 0,
+        "two_similar_prior": 0,
+        "blocked": 4,
+        "before_jaw": 4,
+        "reached": 1
+      },
+      "preclose": {
+        "position_residual": 2,
+        "vertical_shortfall": 2
+      },
+      "recommendations": {
+        "reobserve_jaw_and_contact": 2,
+        "reconsider_path": 2,
+        "verify_effect": 5,
+        "remeasure_height_and_clearance": 3
+      }
+    },
+    {
+      "id": 17,
+      "bench": "robosuite",
+      "task": "NutAssemblySquare",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 72,
+        "tool_rejections": 2,
+        "zero_offset_errors": 0,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 12,
+        "empty_closure": 1,
+        "similar_prior": 2,
+        "two_similar_prior": 0,
+        "blocked": 11,
+        "before_jaw": 11
+      },
+      "preclose": {
+        "vertical_shortfall": 6,
+        "orientation_residual": 5
+      },
+      "recommendations": {
+        "reobserve_jaw_and_contact": 1,
+        "remeasure_height_and_clearance": 6,
+        "check_approach_attitude": 5
+      }
+    },
+    {
+      "id": 18,
+      "bench": "robosuite",
+      "task": "NutAssemblyRound",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 72,
+        "tool_rejections": 2,
+        "zero_offset_errors": 0,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 12,
+        "blocked": 12,
+        "before_jaw": 12,
+        "similar_prior": 0,
+        "two_similar_prior": 0
+      },
+      "preclose": {
+        "vertical_shortfall": 7,
+        "orientation_residual": 5
+      },
+      "recommendations": {
+        "remeasure_height_and_clearance": 7,
+        "check_approach_attitude": 5
+      }
+    },
+    {
+      "id": 19,
+      "bench": "robosuite",
+      "task": "NutAssemblySingle",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 72,
+        "tool_rejections": 1,
+        "zero_offset_errors": 0,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 12,
+        "blocked": 12,
+        "before_jaw": 12,
+        "similar_prior": 0,
+        "two_similar_prior": 0
+      },
+      "preclose": {
+        "vertical_shortfall": 8,
+        "orientation_residual": 4
+      },
+      "recommendations": {
+        "remeasure_height_and_clearance": 8,
+        "check_approach_attitude": 4
+      }
+    },
+    {
+      "id": 20,
+      "bench": "robosuite",
+      "task": "NutAssembly",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 72,
+        "tool_rejections": 3,
+        "zero_offset_errors": 0,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 12,
+        "empty_closure": 2,
+        "similar_prior": 7,
+        "two_similar_prior": 0,
+        "blocked": 10,
+        "before_jaw": 10
+      },
+      "preclose": {
+        "orientation_residual": 5,
+        "vertical_shortfall": 5
+      },
+      "recommendations": {
+        "reobserve_jaw_and_contact": 2,
+        "check_approach_attitude": 5,
+        "remeasure_height_and_clearance": 5
+      }
+    },
+    {
+      "id": 21,
+      "bench": "robosuite",
+      "task": "Door",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 72,
+        "tool_rejections": 8,
+        "zero_offset_errors": 0,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 4,
+        "blocked": 2,
+        "before_jaw": 3,
+        "similar_prior": 0,
+        "two_similar_prior": 0,
+        "timeout": 1,
+        "empty_closure": 1
+      },
+      "preclose": {
+        "orientation_residual": 1,
+        "position_residual": 2
+      },
+      "recommendations": {
+        "verify_effect": 8,
+        "check_approach_attitude": 1,
+        "reconsider_path": 2,
+        "reobserve_jaw_and_contact": 1
+      }
+    },
+    {
+      "id": 22,
+      "bench": "robosuite",
+      "task": "Stack",
+      "original": "success",
+      "counts": {
+        "decisions": 2,
+        "order_checks": 12,
+        "tool_rejections": 0,
+        "zero_offset_errors": 0,
+        "receipts": 1,
+        "motion_window_unknown": 1,
+        "co_motion_unknown": 1,
+        "grasp": 1,
+        "reached": 1,
+        "similar_prior": 0,
+        "two_similar_prior": 0,
+        "no_receipt": 1
+      },
+      "preclose": {},
+      "recommendations": {
+        "verify_effect": 1
+      }
+    },
+    {
+      "id": 23,
+      "bench": "robosuite",
+      "task": "Lift",
+      "original": "success",
+      "counts": {
+        "decisions": 1,
+        "order_checks": 6,
+        "tool_rejections": 0,
+        "zero_offset_errors": 0,
+        "no_receipt": 1
+      },
+      "preclose": {},
+      "recommendations": {}
+    },
+    {
+      "id": 24,
+      "bench": "RoboCasa365",
+      "task": "OrganizeMugsByHandle",
+      "original": "failure",
+      "counts": {
+        "decisions": 12,
+        "order_checks": 64,
+        "tool_rejections": 1,
+        "zero_offset_errors": 1,
+        "receipts": 12,
+        "motion_window_unknown": 12,
+        "co_motion_unknown": 12,
+        "grasp": 10,
+        "blocked": 10,
+        "before_jaw": 10,
+        "similar_prior": 4,
+        "two_similar_prior": 0
+      },
+      "preclose": {
+        "vertical_shortfall": 10
+      },
+      "recommendations": {
+        "verify_effect": 2,
+        "remeasure_height_and_clearance": 10
+      }
+    },
+    {
+      "id": 25,
+      "bench": "RUABench",
+      "task": "W-U07",
+      "original": "failure",
+      "counts": {
+        "decisions": 24,
+        "order_checks": 144,
+        "tool_rejections": 2,
+        "zero_offset_errors": 1,
+        "receipts": 24,
+        "motion_window_unknown": 24,
+        "co_motion_unknown": 24,
+        "grasp": 23,
+        "empty_closure": 19,
+        "similar_prior": 6,
+        "two_similar_prior": 0,
+        "timeout": 4,
+        "before_jaw": 4
+      },
+      "preclose": {
+        "position_residual": 4
+      },
+      "recommendations": {
+        "reobserve_jaw_and_contact": 19,
+        "reconsider_path": 4,
+        "verify_effect": 1
+      }
+    },
+    {
+      "id": 26,
+      "bench": "RUABench",
+      "task": "W-U17",
+      "original": "failure",
+      "counts": {
+        "decisions": 24,
+        "order_checks": 144,
+        "tool_rejections": 7,
+        "zero_offset_errors": 7,
+        "receipts": 24,
+        "motion_window_unknown": 24,
+        "co_motion_unknown": 24,
+        "grasp": 17,
+        "empty_closure": 8,
+        "similar_prior": 0,
+        "two_similar_prior": 0,
+        "blocked": 8,
+        "before_jaw": 9,
+        "timeout": 1
+      },
+      "preclose": {
+        "orientation_residual": 8,
+        "position_residual": 1
+      },
+      "recommendations": {
+        "reobserve_jaw_and_contact": 8,
+        "verify_effect": 7,
+        "check_approach_attitude": 8,
+        "reconsider_path": 1
+      }
+    },
+    {
+      "id": 27,
+      "bench": "RUABench",
+      "task": "F-DEV-01",
+      "original": "failure",
+      "counts": {
+        "decisions": 24,
+        "order_checks": 144,
+        "tool_rejections": 15,
+        "zero_offset_errors": 4,
+        "receipts": 24,
+        "motion_window_unknown": 24,
+        "co_motion_unknown": 24,
+        "grasp": 17,
+        "empty_closure": 3,
+        "similar_prior": 8,
+        "two_similar_prior": 3,
+        "timeout": 4,
+        "before_jaw": 14,
+        "blocked": 10
+      },
+      "preclose": {
+        "orientation_residual": 13,
+        "position_residual": 1
+      },
+      "recommendations": {
+        "reobserve_jaw_and_contact": 3,
+        "check_approach_attitude": 18,
+        "verify_effect": 2,
+        "reconsider_path": 1
+      }
+    },
+    {
+      "id": 28,
+      "bench": "RUABench",
+      "task": "CARTON-SHIP-01",
+      "original": "failure",
+      "counts": {
+        "decisions": 24,
+        "order_checks": 144,
+        "tool_rejections": 10,
+        "zero_offset_errors": 6,
+        "receipts": 24,
+        "motion_window_unknown": 24,
+        "co_motion_unknown": 24,
+        "grasp": 17,
+        "empty_closure": 9,
+        "similar_prior": 0,
+        "two_similar_prior": 0,
+        "timeout": 6,
+        "before_jaw": 8,
+        "blocked": 2
+      },
+      "preclose": {
+        "position_residual": 8
+      },
+      "recommendations": {
+        "reobserve_jaw_and_contact": 9,
+        "reconsider_path": 10,
+        "verify_effect": 5
+      }
+    },
+    {
+      "id": 29,
+      "bench": "RoboDojo",
+      "task": "classify_objects",
+      "original": "unscored",
+      "counts": {},
+      "preclose": {},
+      "recommendations": {}
+    },
+    {
+      "id": 30,
+      "bench": "RoboTwin",
+      "task": "move_pillbottle_pad",
+      "original": "unscored",
+      "counts": {
+        "decisions": 6,
+        "order_checks": 36,
+        "tool_rejections": 0,
+        "zero_offset_errors": 0,
+        "receipts": 5,
+        "motion_window_unknown": 5,
+        "co_motion_unknown": 5,
+        "grasp": 5,
+        "blocked": 5,
+        "before_jaw": 5,
+        "similar_prior": 0,
+        "two_similar_prior": 0,
+        "no_receipt": 1
+      },
+      "preclose": {
+        "visibility_interrupted": 5
+      },
+      "recommendations": {
+        "change_view_or_path": 5
+      }
+    }
+  ]
+}
