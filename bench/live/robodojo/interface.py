@@ -236,24 +236,57 @@ class ApertureUnavailable(RuntimeError):
 class Bridge:
     """One active arm. Other arm retains its public pose and gripper setpoint."""
 
-    def __init__(self, rig, side, *, estimator=None, allow_rgb_estimate=False):
+    def __init__(
+        self,
+        rig,
+        side,
+        *,
+        estimator=None,
+        allow_rgb_estimate=False,
+        allow_arm_selection=False,
+    ):
         if side not in SIDES:
             raise ValueError("explicit side required")
-        self.rig, self.side = rig, side
-        if type(allow_rgb_estimate) is not bool:
+        self.rig, self.initial_side = rig, side
+        if (
+            type(allow_rgb_estimate) is not bool
+            or type(allow_arm_selection) is not bool
+        ):
             raise TypeError(
                 "explicit boolean required for experimental visual feedback"
             )
+        if allow_arm_selection and not allow_rgb_estimate:
+            raise ValueError("arm selection requires wrist RGB feedback")
         self.estimator = estimator
         self.allow_rgb_estimate = allow_rgb_estimate
+        self.allow_arm_selection = allow_arm_selection
+        self.reset_episode()
+
+    def reset_episode(self):
+        self.side = self.initial_side
+        self._first = True
         self.clear()
 
     def clear(self):
         self.frame = None
         self.last_estimate = None
+        self.lock_arm()
+
+    def lock_arm(self):
+        self._selection = None
+
+    @staticmethod
+    def _trusted(val):
+        return (
+            val is not None
+            and val.source == "wrist_rgb_estimate"
+            and 0 <= val.gap_m <= 0.090
+            and 0.42 <= val.weakest_edge_support <= 1.0
+        )
 
     def observe(self, packet):
         self.clear()
+        first, self._first = self._first, False
         frame = public_frame(packet, self.rig)
         arm = frame.arms[self.side]
         if self.estimator is None or not self.allow_rgb_estimate:
@@ -261,14 +294,53 @@ class Bridge:
                 "native state carries a command and has no measured jaw width"
             )
         val = self.estimator.estimate(arm.wrist_rgb)
-        if (
-            val is None
-            or val.source != "wrist_rgb_estimate"
-            or not 0 <= val.gap_m <= 0.090
-            or not 0.42 <= val.weakest_edge_support <= 1.0
-        ):
+        if not self._trusted(val):
             raise ApertureUnavailable("no confident RGB aperture estimate")
+        sensors = self._sensors(frame, self.side, val)
+        if first and self.allow_arm_selection and val.gap_m >= 0.070:
+            other = "right" if self.side == "left" else "left"
+            alternate = self.estimator.estimate(frame.arms[other].wrist_rgb)
+            if self._trusted(alternate) and alternate.gap_m >= 0.070:
+                sensors = self._offer(
+                    frame, sensors, {self.side: val, other: alternate}
+                )
+        self.frame = frame
         self.last_estimate = val
+        return sensors
+
+    def _offer(self, frame, sensors, estimates):
+        # Derive both previews from this one public packet. The private token
+        # expires at the end of the first step, even when no choice is made.
+        token = object()
+        options = {
+            side: {
+                "base_m": WORK_FROM_SCENE @ (self.rig.bases[side] - self.rig.origin),
+                "reach_m": float(self.rig.reach),
+                "tcp_offset_m": float(self.rig.offset[0]),
+                "sensors": self._sensors(frame, side, estimates[side]),
+            }
+            for side in SIDES
+        }
+
+        def select_arm(side):
+            if self._selection is not token or self.frame is None:
+                raise RuntimeError("arm selection expired")
+            self.lock_arm()
+            if not isinstance(side, str) or side not in SIDES:
+                raise ValueError("invalid arm selection")
+            self.side = side
+            self.last_estimate = estimates[side]
+            # A caller may have edited the previews. Return the original
+            # public evidence independently of any such edits.
+            return self._sensors(self.frame, side, self.last_estimate)
+
+        self._selection = token
+        return dict(
+            sensors, active_arm=self.side, arm_options=options, select_arm=select_arm
+        )
+
+    def _sensors(self, frame, side, val):
+        arm = frame.arms[side]
         pos, axes = self.rig.tcp(arm.pose_wxyz)
 
         def square(image, maps):
@@ -280,7 +352,7 @@ class Bridge:
                 borderValue=(192, 192, 192),
             )
 
-        sensors = {
+        return {
             "pos": pos,
             "quat": Rotation.from_matrix(axes).as_quat(),
             "opening": val.gap_m,
@@ -290,10 +362,9 @@ class Bridge:
                 square(arm.wrist_rgb, self.rig.wrist_map),
             ),
         }
-        self.frame = frame
-        return sensors
 
     def action(self, osc):
+        self.lock_arm()
         if self.frame is None:
             raise RuntimeError("fresh accepted observation required")
         frame, self.frame = self.frame, None

@@ -1,0 +1,116 @@
+{
+  "task": "click_bell",
+  "profile": "demo_randomized",
+  "seed": 0,
+  "lane": "pilot",
+  "scope": "local_development_windows_renderer_single_active_arm",
+  "horizon": 400,
+  "rua": "41e486ef9fd2a4004af362ed7041a2594a00ac21",
+  "driver": "430958d2ab4a33e5621711dd60d2acfadc42eeb0",
+  "model": "Qwen3-1.7B-Q8_0",
+  "manifest_sha256": "7264e279499d1852c766e5f2b6932fa273d41d662da396753f51a8631e31a2df",
+  "status": "unscored",
+  "episodes_verified": 0,
+  "successes": null,
+  "official_submission": false,
+  "official_score": null,
+  "measured_opening": false,
+  "commanded_arm": "left",
+  "commands": 48,
+  "control_end": "refusal",
+  "refusal": "ValueError",
+  "attempts": [
+    {
+      "command": 34,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 35,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 87.855,
+      "tick": 2,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 48,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "recovery_steps": 3,
+  "confirmed": [
+    {
+      "decision": 1,
+      "ticks": 2
+    }
+  ],
+  "observations": [
+    {
+      "decision": 0,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 1,
+      "regions": 2,
+      "graspable_regions": 2
+    }
+  ],
+  "dispatches": [
+    {
+      "skill": "grasp",
+      "args": {
+        "height": 30,
+        "lift": 0,
+        "u": 636,
+        "v": 548,
+        "yaw": 0
+      }
+    },
+    {
+      "skill": "grasp",
+      "args": {
+        "height": 30,
+        "lift": 0,
+        "u": 291,
+        "v": 363,
+        "yaw": 0
+      }
+    }
+  ],
+  "calls": 5,
+  "source_sha256": {
+    "result.json": "d80c094fde934257000b9cb3f8e4de4c59f3f989873e389d370488cbb437c98f",
+    "events.jsonl": "9589c16b38d2d4127aafe71b2ce064b7bf1210c8da10c6b2a04885ce912c4602",
+    "commands.jsonl": "9fa7ce588993638ebdd38a09279c70a00c9d1c81ef8c39cc69c890b9b409f559"
+  }
+}

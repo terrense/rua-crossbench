@@ -1,0 +1,1745 @@
+{
+  "mode": "Frozen public samples. No policy calls, inference, actions or rescoring.",
+  "limits": [
+    "Only three recorded sequences have depth. Repeated parts count as observations, not distinct objects.",
+    "Geometry and track IDs do not establish semantic identity, safe physical execution or task success.",
+    "Aperture depth is a camera cue. Original gap provenance is absent. No intervening ticks are reconstructed.",
+    "Adjacent distances compare old pose coordinates and fresh measurements separately. A jump is not an object velocity.",
+    "Each same_label_probe is an isolated two-frame guard test with an assumed subject, not a model decision.",
+    "Raised counts start at registration. Other shapes start at shape proposals. Rejection reasons may overlap."
+  ],
+  "frozen": {
+    "ok": true,
+    "samples": 30,
+    "unique_samples": 30,
+    "statuses": {
+      "success": 2,
+      "failure": 24,
+      "unscored": 4
+    },
+    "raw_verified": 30,
+    "agent_verified": 29,
+    "turns_verified": 361,
+    "success_after_stream_close": [
+      22,
+      23
+    ],
+    "zero_step_unscored": [
+      29
+    ],
+    "manifest_sha256": "19914a53fae00caae4ede7df25ce49e168645db606046d9e3d51782c9b61ef19",
+    "evidence_sha256": "1aff3a126c1a4201ae6707477842036bdf7f965692fbfb87b9dfdb201acd9ce2",
+    "versions": {
+      "rua": "a90e705e04b168e144321e58de64723dddf60d09",
+      "driver": "25af746750f06ed3005c2fc2fe9e083f368c9fbe",
+      "driver_twin": "996f468f1ddef5f7ae6136e8b2c9bf6c05b6b42c",
+      "model": "Qwen3-1.7B-Q8_0",
+      "weights": "0fad595ab9c88f3e99395ba9ef904266aa375b3e098357d7ff366e0f187105e1",
+      "local_only": true
+    }
+  },
+  "version": {
+    "opencv": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "verification": {
+    "samples": 30,
+    "dispatches": 361,
+    "sequences": 3,
+    "frames": 413,
+    "capture_hashes_match": true,
+    "derived_plans_unchanged": true
+  },
+  "files": {
+    "text_hash": "sha256-lf",
+    "manipulation": {
+      "__init__.py": "5a5a8b312968a146cf8946fe93cf7e8e51807a6fbb6ebba8dfa11c3a00ceed6e",
+      "action_review.py": "5c8d3a2b91e67ee81864109ec841a13794c74fa950f21624de962354c28fedb5",
+      "affordances.py": "d75d31d791d1736c96e1583afafd61413aafb58cf276e946b77f37bb1fc0edf4",
+      "arm.py": "59ffa76dbad4e42d3fa93fdf3ace97254037f7ded58237ff403a1a9b38e6c9c3",
+      "arm_choice.py": "393431d5cded7a5bb4706cc58cf7e4b562917eaf7b40910bd3bdf1731770cdc5",
+      "bank.py": "c305f53b1d536c6ba2e51abec23859b1b2c1f454faad5ebe1374085f60a6df66",
+      "compact.py": "eb4dae8590b191aee3c8ce4ef7cb8ede9ad0a148076e7a03322ce711753bf0d9",
+      "contact_proposal.py": "5b1ec374a10336601f624d7bc30ab56a0b89fedb98c56f002f115bc5313e7efe",
+      "contact_shapes.py": "0b0c707417486ac99e306ac6aefd2f9eb789c20b347ed9620ed0230a2a0de085",
+      "depth.py": "b3b992e9e407292eea9356789981571eeef8c66f16cf523088346ec8b063f4e5",
+      "empty_view.py": "af0d9a53d25f21d66376e61eeb676a44b37974f0f23e89ede4dcdf25e1fd2991",
+      "episode.py": "d2de2e46e44f5675ae43d7ed8bd3d89e3a920c38a0eaf4ba95dd961bc7d4908f",
+      "feedback.py": "86b1e9996690ee69ad77180e59c1459b71406a1dcb46b9b79dfa47f7a0a68f04",
+      "focus.py": "0f3f19017bbcbab18512715ce8c21e64c25a6bd52c492a4e323b50bce7464442",
+      "geometry3d.py": "d212b3aafd8802ea72e2dcda54abb53effc6873b85a6df712602d5d55fef6e1c",
+      "grounding.py": "bcd9005e80d429e739be524f280e099ca3ce48cc38e98e7bc346101ab4b520ae",
+      "ik.py": "002279f48f032b46c90949697e10f788fd867d72eb92e3803ce2d359682922b8",
+      "load_evidence.py": "fa4c239c28e3411bfbf73f9803f54066ff6ca490be3873b476c08ceb1257592e",
+      "metric_policy.py": "531b7048a62c08ca225ebdf36b7968b23f79176945add11e481559ff1da6c11b",
+      "model_transport.py": "7139e3ee4682a2e1f50d99f4aadbcfe296b82ba2a3162d992f895e8807e49410",
+      "motion_evidence.py": "d49810628b0cbaa88093fc66d0cbf92dfc1d3a55b522cf9cdf2ddd2ec937e54c",
+      "object_tracks.py": "6e9441fb4565ed97b1f60d4aaa2ce2b651dea9bbdf9f3157fece593c7c9c2ea1",
+      "part_skill.py": "a9d104294a24b808cf0cc06f79bb4b9c1ca933958330fb4ce5257ac47d49ef31",
+      "printed_label.py": "5d012a12cb4971106abc420bcbb5e729ac4a4b6613ecf8c2828db60af958eb7d",
+      "prompts.py": "1b49ae1a39b15c961a48b9428763ba95b35975058aa6913434b39811e5d83dfc",
+      "protocol.py": "1246ed4e8b641633dc66bf46c5e5651d7c0e7d187859727b8331294c38d7fc0b",
+      "raised_contacts.py": "1f288720f6e86d83ffac222676b1585e9d5750db105f9fbe4241adb51b3de881",
+      "reason.py": "08bea7adc05c7f15ed455d567e514aba9542d48e62ba8987756ad5e8cbd4e889",
+      "recovery.py": "13c6b31961cbd0255992db70a2448bca517a98e1f58d6b864d16a55862ad929d",
+      "rgb.py": "f57c01d90b14b2f51d661a2de5b6db0073b15b0d9e17f7b457b98b07c9171326",
+      "rig.py": "32d5dee888c744d24ac5ce76f1622acc5c8deed20a166c1be9b069a061c3ba5c",
+      "scene_geometry.py": "007c03438d6d368244d001a63fe02bee5685fe5ad5f4075937dd029cb2736037",
+      "semantic.py": "f460bd076e4ec39b61ad26e3f0f926e86d3e0a7175d4398994f653e07d32a547",
+      "session.py": "0440cc1670e5771a52a18e7a3b809d4a00dc2a5df6d3d065ff191c8909138c4e",
+      "skill_backend.py": "7a7d92af6f10c80ca8cf10983c44788ea4697538105c6ed4aa8156c615414138",
+      "spatial.py": "a31ef1d37cdb6a842196101e7431d2b83225235417db20bbc38ea86984fb3396",
+      "stereo.py": "38e1274e8d3e258eb84285e54e91759185f9813554881aeb860dce4f03f4bbe0",
+      "structured_tools.py": "e7ac073b8c6e7d66574da1282a6ccec13f21d2b4d468dd6edeb4b5d025a78869",
+      "support_surfaces.py": "c0950013eb7538429233e0a8257d936378d9ee0b587cac8ed964c6069b866b86",
+      "target_guard.py": "95cf609a84e8dcabd44e45514892bc29254b301f84d58610dee101310e9867af",
+      "task_plan.py": "75e665d590935b9edd17e792355ada9b7aca8d4efdbae18a2d7c0e2c172b1eda",
+      "tracking.py": "572f198e5f0e54bdf82fd71108b1cfa764cc6f09b71cf7fb6f79e6dc43ee837f",
+      "visibility.py": "6db0421fe0e6e55c006b5218a86000d6ffb0163d09d100effc449066411343db",
+      "vision.py": "bd8115e5fe3d535c5525fe8b0c0dd034e399778d00ad9c69407974e74d32b44c"
+    },
+    "audit": {
+      "replay_harness.py": "60566831591cb6132d3e0d1cd5a8643bb52a564d6c4219fdeb20b1d176bb4c33",
+      "freeze_evidence.py": "e7a9a94f0c1a7e3a66f628f3adc508dc84df400bd834b4482f97fd98c622050f",
+      "plan_replay.py": "afcc042d33a07008c6b1b52fc0ca61d40f47fe833071a7be0b82ae688e3490d6",
+      "audit_registered_parts.py": "40a8f83155dc003435cc189ddc3ef6d0aa7f4afb506fcbf9dbc5f638fae96e42",
+      "audit_skill_continuity.py": "faebf4e84582136098f98c85a0c23cb41845c549c9cd2dcc1a16a0ec44b0c289"
+    },
+    "prior": {
+      "harness-replay/summary.json": "a9d14c3f0b25a31ac4c9125847f0e9d63f70f23b27d915f18257fe0efee97e71",
+      "registered-parts/summary.json": "00ca54eac8d990f59304cfcecf74180af43477b9c21878245e42f88a5d44a0c4"
+    }
+  },
+  "totals": {
+    "frames": 413,
+    "tracks": {
+      "observations": 382,
+      "new": 50,
+      "continuous": 309,
+      "reidentified": 23,
+      "ambiguous": 0,
+      "unmeasured": 0,
+      "velocity_valid": 0
+    },
+    "candidate_tracks": {
+      "observations": 21,
+      "new": 13,
+      "continuous": 6,
+      "reidentified": 2,
+      "ambiguous": 0,
+      "unmeasured": 0,
+      "velocity_valid": 0
+    },
+    "loads": {
+      "unknown": 351,
+      "conflict": 62,
+      "supported": 0,
+      "empty": 0
+    },
+    "load_reasons": {
+      "indirect_or_unspecified_gap": 351,
+      "open_with_load_cue": 62
+    },
+    "aperture": {
+      "clear": 350,
+      "unavailable": 38,
+      "occluded": 14,
+      "occupied": 11
+    },
+    "visual": {
+      "no_cue": 362,
+      "carried": 51
+    },
+    "comparison": {
+      "original": 21,
+      "matched": 21,
+      "added": 0,
+      "adjacent": 4,
+      "same_track": 1,
+      "different_track": 3,
+      "unresolved": 0
+    },
+    "shapes": {
+      "raised": {
+        "seen": 29,
+        "ready": 21,
+        "rejected": 8,
+        "bound": 21,
+        "reasons": {
+          "corridor_blind": 6,
+          "finger_limits": 1,
+          "inconsistent_support": 1
+        },
+        "rejected_top_mm": {},
+        "rejected_support_mm": {},
+        "rejected_material_offset_mm": {}
+      },
+      "thin_plate": {
+        "seen": 55,
+        "ready": 0,
+        "rejected": 55,
+        "bound": 0,
+        "reasons": {
+          "insufficient_side_clearance": 55
+        },
+        "rejected_top_mm": {
+          "-35": 55
+        },
+        "rejected_support_mm": {
+          "-51": 55
+        },
+        "rejected_material_offset_mm": {}
+      },
+      "button": {
+        "seen": 110,
+        "ready": 0,
+        "rejected": 110,
+        "bound": 0,
+        "reasons": {
+          "press_height": 110
+        },
+        "rejected_top_mm": {
+          "1": 110
+        },
+        "rejected_support_mm": {
+          "-51": 110
+        },
+        "rejected_material_offset_mm": {}
+      },
+      "cylinder": {
+        "seen": 176,
+        "ready": 0,
+        "rejected": 176,
+        "bound": 0,
+        "reasons": {
+          "missing_material": 176
+        },
+        "rejected_top_mm": {
+          "94": 175,
+          "95": 1
+        },
+        "rejected_support_mm": {
+          "-51": 176
+        },
+        "rejected_material_offset_mm": {
+          "6.26": 172,
+          "6.75": 2,
+          "5.8": 1,
+          "7.17": 1
+        }
+      },
+      "side_loop": {
+        "seen": 0,
+        "ready": 0,
+        "rejected": 0,
+        "bound": 0,
+        "reasons": {},
+        "rejected_top_mm": {},
+        "rejected_support_mm": {},
+        "rejected_material_offset_mm": {}
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": 11,
+      "capture_sha256": "935df6035764fb8b68dd64a624e23730dad3e0f51ccee214ccb2c59666411e0e",
+      "sampling_ticks": [
+        10
+      ],
+      "totals": {
+        "frames": 55,
+        "tracks": {
+          "observations": 0,
+          "new": 0,
+          "continuous": 0,
+          "reidentified": 0,
+          "ambiguous": 0,
+          "unmeasured": 0,
+          "velocity_valid": 0
+        },
+        "candidate_tracks": {
+          "observations": 0,
+          "new": 0,
+          "continuous": 0,
+          "reidentified": 0,
+          "ambiguous": 0,
+          "unmeasured": 0,
+          "velocity_valid": 0
+        },
+        "loads": {
+          "unknown": 55,
+          "conflict": 0,
+          "supported": 0,
+          "empty": 0
+        },
+        "load_reasons": {
+          "indirect_or_unspecified_gap": 55
+        },
+        "aperture": {
+          "clear": 55
+        },
+        "visual": {
+          "no_cue": 55
+        },
+        "comparison": {
+          "original": 0,
+          "matched": 0,
+          "added": 0,
+          "adjacent": 0,
+          "same_track": 0,
+          "different_track": 0,
+          "unresolved": 0
+        },
+        "shapes": {
+          "raised": {
+            "seen": 0,
+            "ready": 0,
+            "rejected": 0,
+            "bound": 0,
+            "reasons": {},
+            "rejected_top_mm": {},
+            "rejected_support_mm": {},
+            "rejected_material_offset_mm": {}
+          },
+          "thin_plate": {
+            "seen": 55,
+            "ready": 0,
+            "rejected": 55,
+            "bound": 0,
+            "reasons": {
+              "insufficient_side_clearance": 55
+            },
+            "rejected_top_mm": {
+              "-35": 55
+            },
+            "rejected_support_mm": {
+              "-51": 55
+            },
+            "rejected_material_offset_mm": {}
+          },
+          "button": {
+            "seen": 110,
+            "ready": 0,
+            "rejected": 110,
+            "bound": 0,
+            "reasons": {
+              "press_height": 110
+            },
+            "rejected_top_mm": {
+              "1": 110
+            },
+            "rejected_support_mm": {
+              "-51": 110
+            },
+            "rejected_material_offset_mm": {}
+          },
+          "cylinder": {
+            "seen": 0,
+            "ready": 0,
+            "rejected": 0,
+            "bound": 0,
+            "reasons": {},
+            "rejected_top_mm": {},
+            "rejected_support_mm": {},
+            "rejected_material_offset_mm": {}
+          },
+          "side_loop": {
+            "seen": 0,
+            "ready": 0,
+            "rejected": 0,
+            "bound": 0,
+            "reasons": {},
+            "rejected_top_mm": {},
+            "rejected_support_mm": {},
+            "rejected_material_offset_mm": {}
+          }
+        }
+      },
+      "poses": [],
+      "adjacent_positive_samples": []
+    },
+    {
+      "id": 25,
+      "capture_sha256": "4f7535379d2c6a6646565239a93d9d163af7546490704d6de6335a807950592f",
+      "sampling_ticks": [
+        10
+      ],
+      "totals": {
+        "frames": 210,
+        "tracks": {
+          "observations": 176,
+          "new": 3,
+          "continuous": 158,
+          "reidentified": 15,
+          "ambiguous": 0,
+          "unmeasured": 0,
+          "velocity_valid": 0
+        },
+        "candidate_tracks": {
+          "observations": 0,
+          "new": 0,
+          "continuous": 0,
+          "reidentified": 0,
+          "ambiguous": 0,
+          "unmeasured": 0,
+          "velocity_valid": 0
+        },
+        "loads": {
+          "unknown": 199,
+          "conflict": 11,
+          "supported": 0,
+          "empty": 0
+        },
+        "load_reasons": {
+          "indirect_or_unspecified_gap": 199,
+          "open_with_load_cue": 11
+        },
+        "aperture": {
+          "clear": 172,
+          "unavailable": 26,
+          "occluded": 12
+        },
+        "visual": {
+          "no_cue": 199,
+          "carried": 11
+        },
+        "comparison": {
+          "original": 0,
+          "matched": 0,
+          "added": 0,
+          "adjacent": 0,
+          "same_track": 0,
+          "different_track": 0,
+          "unresolved": 0
+        },
+        "shapes": {
+          "raised": {
+            "seen": 0,
+            "ready": 0,
+            "rejected": 0,
+            "bound": 0,
+            "reasons": {},
+            "rejected_top_mm": {},
+            "rejected_support_mm": {},
+            "rejected_material_offset_mm": {}
+          },
+          "thin_plate": {
+            "seen": 0,
+            "ready": 0,
+            "rejected": 0,
+            "bound": 0,
+            "reasons": {},
+            "rejected_top_mm": {},
+            "rejected_support_mm": {},
+            "rejected_material_offset_mm": {}
+          },
+          "button": {
+            "seen": 0,
+            "ready": 0,
+            "rejected": 0,
+            "bound": 0,
+            "reasons": {},
+            "rejected_top_mm": {},
+            "rejected_support_mm": {},
+            "rejected_material_offset_mm": {}
+          },
+          "cylinder": {
+            "seen": 176,
+            "ready": 0,
+            "rejected": 176,
+            "bound": 0,
+            "reasons": {
+              "missing_material": 176
+            },
+            "rejected_top_mm": {
+              "94": 175,
+              "95": 1
+            },
+            "rejected_support_mm": {
+              "-51": 176
+            },
+            "rejected_material_offset_mm": {
+              "6.26": 172,
+              "6.75": 2,
+              "5.8": 1,
+              "7.17": 1
+            }
+          },
+          "side_loop": {
+            "seen": 0,
+            "ready": 0,
+            "rejected": 0,
+            "bound": 0,
+            "reasons": {},
+            "rejected_top_mm": {},
+            "rejected_support_mm": {},
+            "rejected_material_offset_mm": {}
+          }
+        }
+      },
+      "poses": [],
+      "adjacent_positive_samples": []
+    },
+    {
+      "id": 26,
+      "capture_sha256": "11e18edd1a844902801ceff56b1272a58954fe5bc2573c01eea9416388e0f564",
+      "sampling_ticks": [
+        10
+      ],
+      "totals": {
+        "frames": 148,
+        "tracks": {
+          "observations": 206,
+          "new": 47,
+          "continuous": 151,
+          "reidentified": 8,
+          "ambiguous": 0,
+          "unmeasured": 0,
+          "velocity_valid": 0
+        },
+        "candidate_tracks": {
+          "observations": 21,
+          "new": 13,
+          "continuous": 6,
+          "reidentified": 2,
+          "ambiguous": 0,
+          "unmeasured": 0,
+          "velocity_valid": 0
+        },
+        "loads": {
+          "unknown": 97,
+          "conflict": 51,
+          "supported": 0,
+          "empty": 0
+        },
+        "load_reasons": {
+          "indirect_or_unspecified_gap": 97,
+          "open_with_load_cue": 51
+        },
+        "aperture": {
+          "clear": 123,
+          "unavailable": 12,
+          "occupied": 11,
+          "occluded": 2
+        },
+        "visual": {
+          "no_cue": 108,
+          "carried": 40
+        },
+        "comparison": {
+          "original": 21,
+          "matched": 21,
+          "added": 0,
+          "adjacent": 4,
+          "same_track": 1,
+          "different_track": 3,
+          "unresolved": 0
+        },
+        "shapes": {
+          "raised": {
+            "seen": 29,
+            "ready": 21,
+            "rejected": 8,
+            "bound": 21,
+            "reasons": {
+              "corridor_blind": 6,
+              "finger_limits": 1,
+              "inconsistent_support": 1
+            },
+            "rejected_top_mm": {},
+            "rejected_support_mm": {},
+            "rejected_material_offset_mm": {}
+          },
+          "thin_plate": {
+            "seen": 0,
+            "ready": 0,
+            "rejected": 0,
+            "bound": 0,
+            "reasons": {},
+            "rejected_top_mm": {},
+            "rejected_support_mm": {},
+            "rejected_material_offset_mm": {}
+          },
+          "button": {
+            "seen": 0,
+            "ready": 0,
+            "rejected": 0,
+            "bound": 0,
+            "reasons": {},
+            "rejected_top_mm": {},
+            "rejected_support_mm": {},
+            "rejected_material_offset_mm": {}
+          },
+          "cylinder": {
+            "seen": 0,
+            "ready": 0,
+            "rejected": 0,
+            "bound": 0,
+            "reasons": {},
+            "rejected_top_mm": {},
+            "rejected_support_mm": {},
+            "rejected_material_offset_mm": {}
+          },
+          "side_loop": {
+            "seen": 0,
+            "ready": 0,
+            "rejected": 0,
+            "bound": 0,
+            "reasons": {},
+            "rejected_top_mm": {},
+            "rejected_support_mm": {},
+            "rejected_material_offset_mm": {}
+          }
+        }
+      },
+      "poses": [
+        {
+          "tick": 60,
+          "shape": "raised",
+          "xyz_mm": [
+            237,
+            -187,
+            101
+          ],
+          "measurement_pixel": [
+            181,
+            177
+          ],
+          "measured_xyz_mm": [
+            238,
+            -186,
+            110
+          ],
+          "track": {
+            "status": "new",
+            "track_id": 4,
+            "tick": 60,
+            "age_ticks": 0,
+            "samples": 1,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 709,
+            "v": 701,
+            "height": 101,
+            "yaw": 0
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 60,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 130,
+          "shape": "raised",
+          "xyz_mm": [
+            237,
+            -155,
+            100
+          ],
+          "measurement_pixel": [
+            172,
+            177
+          ],
+          "measured_xyz_mm": [
+            239,
+            -154,
+            110
+          ],
+          "track": {
+            "status": "new",
+            "track_id": 10,
+            "tick": 130,
+            "age_ticks": 0,
+            "samples": 1,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 673,
+            "v": 702,
+            "height": 100,
+            "yaw": 0
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 130,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 140,
+          "shape": "raised",
+          "xyz_mm": [
+            239,
+            -151,
+            100
+          ],
+          "measurement_pixel": [
+            171,
+            177
+          ],
+          "measured_xyz_mm": [
+            239,
+            -151,
+            110
+          ],
+          "track": {
+            "status": "continuous",
+            "track_id": 10,
+            "tick": 140,
+            "age_ticks": 10,
+            "samples": 2,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 669,
+            "v": 703,
+            "height": 100,
+            "yaw": 2
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 140,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 160,
+          "shape": "raised",
+          "xyz_mm": [
+            237,
+            -141,
+            100
+          ],
+          "measurement_pixel": [
+            168,
+            177
+          ],
+          "measured_xyz_mm": [
+            237,
+            -141,
+            109
+          ],
+          "track": {
+            "status": "reidentified",
+            "track_id": 10,
+            "tick": 160,
+            "age_ticks": 30,
+            "samples": 3,
+            "missed": 1
+          },
+          "depth_contact": {
+            "u": 658,
+            "v": 702,
+            "height": 100,
+            "yaw": 0
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 160,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 170,
+          "shape": "raised",
+          "xyz_mm": [
+            237,
+            -353,
+            100
+          ],
+          "measurement_pixel": [
+            229,
+            177
+          ],
+          "measured_xyz_mm": [
+            239,
+            -352,
+            110
+          ],
+          "track": {
+            "status": "new",
+            "track_id": 12,
+            "tick": 170,
+            "age_ticks": 0,
+            "samples": 1,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 895,
+            "v": 702,
+            "height": 100,
+            "yaw": 0
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 170,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 200,
+          "shape": "raised",
+          "xyz_mm": [
+            237,
+            -124,
+            101
+          ],
+          "measurement_pixel": [
+            163,
+            177
+          ],
+          "measured_xyz_mm": [
+            238,
+            -123,
+            110
+          ],
+          "track": {
+            "status": "new",
+            "track_id": 13,
+            "tick": 200,
+            "age_ticks": 0,
+            "samples": 1,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 639,
+            "v": 701,
+            "height": 101,
+            "yaw": 0
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 200,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 260,
+          "shape": "raised",
+          "xyz_mm": [
+            235,
+            -313,
+            101
+          ],
+          "measurement_pixel": [
+            217,
+            177
+          ],
+          "measured_xyz_mm": [
+            237,
+            -311,
+            109
+          ],
+          "track": {
+            "status": "new",
+            "track_id": 14,
+            "tick": 260,
+            "age_ticks": 0,
+            "samples": 1,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 850,
+            "v": 700,
+            "height": 101,
+            "yaw": 1
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 260,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 320,
+          "shape": "raised",
+          "xyz_mm": [
+            241,
+            -287,
+            101
+          ],
+          "measurement_pixel": [
+            210,
+            178
+          ],
+          "measured_xyz_mm": [
+            242,
+            -285,
+            108
+          ],
+          "track": {
+            "status": "continuous",
+            "track_id": 15,
+            "tick": 320,
+            "age_ticks": 10,
+            "samples": 2,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 822,
+            "v": 703,
+            "height": 101,
+            "yaw": 0
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 320,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 560,
+          "shape": "raised",
+          "xyz_mm": [
+            235,
+            37,
+            101
+          ],
+          "measurement_pixel": [
+            116,
+            177
+          ],
+          "measured_xyz_mm": [
+            235,
+            40,
+            108
+          ],
+          "track": {
+            "status": "new",
+            "track_id": 34,
+            "tick": 560,
+            "age_ticks": 0,
+            "samples": 1,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 458,
+            "v": 700,
+            "height": 101,
+            "yaw": 1
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 1,
+          "load": {
+            "control_tick": 560,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 1,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "unavailable",
+            "visible_fingers": 0,
+            "aperture_rays": 0,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 620,
+          "shape": "raised",
+          "xyz_mm": [
+            237,
+            64,
+            100
+          ],
+          "measurement_pixel": [
+            109,
+            177
+          ],
+          "measured_xyz_mm": [
+            239,
+            64,
+            110
+          ],
+          "track": {
+            "status": "new",
+            "track_id": 41,
+            "tick": 620,
+            "age_ticks": 0,
+            "samples": 1,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 428,
+            "v": 702,
+            "height": 100,
+            "yaw": 0
+          },
+          "press_pose": null,
+          "visual_carried": true,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 620,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "conflict",
+            "conflict": true,
+            "reason": "open_with_load_cue",
+            "next_check": "verify_load_from_new_view"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 660,
+          "shape": "raised",
+          "xyz_mm": [
+            235,
+            81,
+            100
+          ],
+          "measurement_pixel": [
+            105,
+            177
+          ],
+          "measured_xyz_mm": [
+            234,
+            78,
+            108
+          ],
+          "track": {
+            "status": "continuous",
+            "track_id": 45,
+            "tick": 660,
+            "age_ticks": 10,
+            "samples": 2,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 409,
+            "v": 701,
+            "height": 100,
+            "yaw": 1
+          },
+          "press_pose": null,
+          "visual_carried": true,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 660,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "occluded",
+            "visible_fingers": 0,
+            "aperture_rays": 0,
+            "status": "conflict",
+            "conflict": true,
+            "reason": "open_with_load_cue",
+            "next_check": "verify_load_from_new_view"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 670,
+          "shape": "raised",
+          "xyz_mm": [
+            235,
+            -349,
+            100
+          ],
+          "measurement_pixel": [
+            227,
+            177
+          ],
+          "measured_xyz_mm": [
+            234,
+            -346,
+            108
+          ],
+          "track": {
+            "status": "new",
+            "track_id": 47,
+            "tick": 670,
+            "age_ticks": 0,
+            "samples": 1,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 890,
+            "v": 701,
+            "height": 100,
+            "yaw": -1
+          },
+          "press_pose": null,
+          "visual_carried": true,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 670,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "conflict",
+            "conflict": true,
+            "reason": "open_with_load_cue",
+            "next_check": "verify_load_from_new_view"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 900,
+          "shape": "raised",
+          "xyz_mm": [
+            241,
+            -248,
+            100
+          ],
+          "measurement_pixel": [
+            199,
+            177
+          ],
+          "measured_xyz_mm": [
+            239,
+            -248,
+            110
+          ],
+          "track": {
+            "status": "new",
+            "track_id": 62,
+            "tick": 900,
+            "age_ticks": 0,
+            "samples": 1,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 778,
+            "v": 704,
+            "height": 100,
+            "yaw": 8
+          },
+          "press_pose": null,
+          "visual_carried": true,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 900,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "conflict",
+            "conflict": true,
+            "reason": "open_with_load_cue",
+            "next_check": "verify_load_from_new_view"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 970,
+          "shape": "raised",
+          "xyz_mm": [
+            239,
+            -216,
+            100
+          ],
+          "measurement_pixel": [
+            190,
+            177
+          ],
+          "measured_xyz_mm": [
+            239,
+            -217,
+            110
+          ],
+          "track": {
+            "status": "new",
+            "track_id": 72,
+            "tick": 970,
+            "age_ticks": 0,
+            "samples": 1,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 742,
+            "v": 703,
+            "height": 100,
+            "yaw": 4
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 8,
+          "load": {
+            "control_tick": 970,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 8,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "unavailable",
+            "visible_fingers": 0,
+            "aperture_rays": 0,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 1030,
+          "shape": "raised",
+          "xyz_mm": [
+            231,
+            247,
+            101
+          ],
+          "measurement_pixel": [
+            57,
+            176
+          ],
+          "measured_xyz_mm": [
+            229,
+            246,
+            109
+          ],
+          "track": {
+            "status": "continuous",
+            "track_id": 78,
+            "tick": 1030,
+            "age_ticks": 10,
+            "samples": 2,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 224,
+            "v": 698,
+            "height": 101,
+            "yaw": 4
+          },
+          "press_pose": null,
+          "visual_carried": true,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 1030,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "conflict",
+            "conflict": true,
+            "reason": "open_with_load_cue",
+            "next_check": "verify_load_from_new_view"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 1070,
+          "shape": "raised",
+          "xyz_mm": [
+            231,
+            265,
+            101
+          ],
+          "measurement_pixel": [
+            52,
+            176
+          ],
+          "measured_xyz_mm": [
+            229,
+            264,
+            109
+          ],
+          "track": {
+            "status": "continuous",
+            "track_id": 83,
+            "tick": 1070,
+            "age_ticks": 10,
+            "samples": 2,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 204,
+            "v": 698,
+            "height": 101,
+            "yaw": 4
+          },
+          "press_pose": null,
+          "visual_carried": true,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 1070,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "conflict",
+            "conflict": true,
+            "reason": "open_with_load_cue",
+            "next_check": "verify_load_from_new_view"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 1130,
+          "shape": "raised",
+          "xyz_mm": [
+            231,
+            291,
+            100
+          ],
+          "measurement_pixel": [
+            44,
+            176
+          ],
+          "measured_xyz_mm": [
+            229,
+            291,
+            109
+          ],
+          "track": {
+            "status": "continuous",
+            "track_id": 93,
+            "tick": 1130,
+            "age_ticks": 10,
+            "samples": 2,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 174,
+            "v": 699,
+            "height": 100,
+            "yaw": 4
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 1130,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 1310,
+          "shape": "raised",
+          "xyz_mm": [
+            245,
+            -294,
+            100
+          ],
+          "measurement_pixel": [
+            213,
+            178
+          ],
+          "measured_xyz_mm": [
+            243,
+            -296,
+            108
+          ],
+          "track": {
+            "status": "new",
+            "track_id": 119,
+            "tick": 1310,
+            "age_ticks": 0,
+            "samples": 1,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 831,
+            "v": 706,
+            "height": 100,
+            "yaw": 3
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 38,
+          "load": {
+            "control_tick": 1310,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 38,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 1320,
+          "shape": "raised",
+          "xyz_mm": [
+            249,
+            -61,
+            100
+          ],
+          "measurement_pixel": [
+            146,
+            179
+          ],
+          "measured_xyz_mm": [
+            251,
+            -64,
+            108
+          ],
+          "track": {
+            "status": "new",
+            "track_id": 122,
+            "tick": 1320,
+            "age_ticks": 0,
+            "samples": 1,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 569,
+            "v": 708,
+            "height": 100,
+            "yaw": 2
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 1320,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 1340,
+          "shape": "raised",
+          "xyz_mm": [
+            245,
+            -281,
+            100
+          ],
+          "measurement_pixel": [
+            209,
+            178
+          ],
+          "measured_xyz_mm": [
+            244,
+            -282,
+            109
+          ],
+          "track": {
+            "status": "reidentified",
+            "track_id": 119,
+            "tick": 1340,
+            "age_ticks": 30,
+            "samples": 3,
+            "missed": 1
+          },
+          "depth_contact": {
+            "u": 816,
+            "v": 706,
+            "height": 100,
+            "yaw": 4
+          },
+          "press_pose": null,
+          "visual_carried": false,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 1340,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "unknown",
+            "conflict": false,
+            "reason": "indirect_or_unspecified_gap",
+            "next_check": "confirm_opening_source"
+          },
+          "original_pose": true
+        },
+        {
+          "tick": 1450,
+          "shape": "raised",
+          "xyz_mm": [
+            243,
+            -231,
+            100
+          ],
+          "measurement_pixel": [
+            194,
+            178
+          ],
+          "measured_xyz_mm": [
+            243,
+            -230,
+            108
+          ],
+          "track": {
+            "status": "new",
+            "track_id": 136,
+            "tick": 1450,
+            "age_ticks": 0,
+            "samples": 1,
+            "missed": 0
+          },
+          "depth_contact": {
+            "u": 760,
+            "v": 705,
+            "height": 100,
+            "yaw": 1
+          },
+          "press_pose": null,
+          "visual_carried": true,
+          "opening_mm": 80,
+          "load": {
+            "control_tick": 1450,
+            "samples": 1,
+            "source": "unspecified",
+            "opening_mm": 80,
+            "span_ticks": 0,
+            "shift_mm": 0,
+            "depth": "clear",
+            "visible_fingers": 2,
+            "aperture_rays": 15,
+            "status": "conflict",
+            "conflict": true,
+            "reason": "open_with_load_cue",
+            "next_check": "verify_load_from_new_view"
+          },
+          "original_pose": true
+        }
+      ],
+      "adjacent_positive_samples": [
+        {
+          "from_tick": 130,
+          "to_tick": 140,
+          "min_xy_distance_mm": 4.47,
+          "from_track": 10,
+          "to_track": 10,
+          "same_track": true,
+          "to_status": "continuous",
+          "measured_xy_distance_mm": 3.0,
+          "same_label_probe": {
+            "status": "continuous",
+            "tick": 140,
+            "expected_id": 10,
+            "observed_id": 10,
+            "expected_visible": true,
+            "block_new_contact": false
+          }
+        },
+        {
+          "from_tick": 160,
+          "to_tick": 170,
+          "min_xy_distance_mm": 212.0,
+          "from_track": 10,
+          "to_track": 12,
+          "same_track": false,
+          "to_status": "new",
+          "measured_xy_distance_mm": 211.01,
+          "same_label_probe": {
+            "status": "unexplained_displacement",
+            "tick": 170,
+            "expected_id": 10,
+            "observed_id": 12,
+            "expected_visible": false,
+            "block_new_contact": true
+          }
+        },
+        {
+          "from_tick": 660,
+          "to_tick": 670,
+          "min_xy_distance_mm": 430.0,
+          "from_track": 45,
+          "to_track": 47,
+          "same_track": false,
+          "to_status": "new",
+          "measured_xy_distance_mm": 424.0,
+          "same_label_probe": {
+            "status": "unexplained_displacement",
+            "tick": 670,
+            "expected_id": 45,
+            "observed_id": 47,
+            "expected_visible": false,
+            "block_new_contact": true
+          }
+        },
+        {
+          "from_tick": 1310,
+          "to_tick": 1320,
+          "min_xy_distance_mm": 233.03,
+          "from_track": 119,
+          "to_track": 122,
+          "same_track": false,
+          "to_status": "new",
+          "measured_xy_distance_mm": 232.14,
+          "same_label_probe": {
+            "status": "unexplained_displacement",
+            "tick": 1320,
+            "expected_id": 119,
+            "observed_id": 122,
+            "expected_visible": false,
+            "block_new_contact": true
+          }
+        }
+      ]
+    }
+  ]
+}

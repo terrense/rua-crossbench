@@ -16,7 +16,7 @@ from .native_env import (
     save,
     system_env,
 )
-from .run import flags, native_budget, native_spec, resolve_tier
+from .run import _simulator_env, flags, native_budget, native_spec, resolve_tier
 from .verify import recheck
 
 if UPSTREAM is not None:
@@ -24,6 +24,15 @@ if UPSTREAM is not None:
 
 
 class LocalChecks(unittest.TestCase):
+    def test_first_frame_allowance_is_local_to_the_kit_process(self):
+        env = {"RUA_CONTROL_HORIZON": "600", "RUA_MAX_TURNS": "6"}
+        child = _simulator_env(env)
+        self.assertEqual(child.pop("RUABENCH_COLLECTION_STARTUP_TIMEOUT_S"), "900")
+        child.pop("CUDA_VISIBLE_DEVICES")
+        child.pop("OMNI_KIT_ACCEPT_EULA")
+        self.assertEqual(child, env)
+        self.assertEqual(len(env), 2)
+
     def test_optional_empty_view_budget_is_bound_to_the_model(self):
         baseline = local_model(DEFAULT_URL, "local", 6)
         self.assertNotIn("empty_view_hold_steps", baseline)

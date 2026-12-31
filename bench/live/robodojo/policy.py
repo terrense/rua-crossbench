@@ -18,10 +18,15 @@ class Policy(SessionPolicy):
         horizon,
         estimator=None,
         allow_rgb_estimate=False,
+        allow_arm_selection=False,
     ):
         super().__init__(
             bridge=Bridge(
-                rig, side, estimator=estimator, allow_rgb_estimate=allow_rgb_estimate
+                rig,
+                side,
+                estimator=estimator,
+                allow_rgb_estimate=allow_rgb_estimate,
+                allow_arm_selection=allow_arm_selection,
             ),
             robot="X5",
             session_factory=session_factory,
@@ -31,7 +36,13 @@ class Policy(SessionPolicy):
 
 
 def make_rua_policy(
-    *, root, side, horizon, allow_rgb_estimate=False, **session_options
+    *,
+    root,
+    side,
+    horizon,
+    allow_rgb_estimate=False,
+    allow_arm_selection=False,
+    **session_options,
 ):
     """Bind the original Session in the policy environment without importing Kit."""
     from functools import partial
@@ -51,4 +62,5 @@ def make_rua_policy(
         horizon=horizon,
         estimator=Aperture(rig) if allow_rgb_estimate else None,
         allow_rgb_estimate=allow_rgb_estimate,
+        allow_arm_selection=allow_arm_selection,
     )

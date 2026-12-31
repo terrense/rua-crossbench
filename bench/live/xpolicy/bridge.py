@@ -36,7 +36,7 @@ class SessionPolicy:
 
     def reset(self):
         self.close()
-        self.bridge.clear()
+        getattr(self.bridge, "reset_episode", self.bridge.clear)()
         self.session = None
         self.instruction = None
         self.count = 0
@@ -69,7 +69,11 @@ class SessionPolicy:
                         opening_source=sensors["opening_source"],
                         measured_opening=False,
                     )
-            osc = self.session.step(sensors)
+            try:
+                osc = self.session.step(sensors)
+            finally:
+                if getattr(self.bridge, "allow_arm_selection", False):
+                    self.bridge.lock_arm()
             action = None if osc is None else self.bridge.action(osc)
         except Exception:
             self.close()
@@ -142,11 +146,12 @@ class Endpoint:
             try:
                 action = self._policy.step(pending if obs is None else obs)
                 estimate = self._policy.bridge.last_estimate
+                recovery = getattr(self._policy.bridge, "recovery_audit", None)
                 if action is None:
                     self._ready = False
                     self._record("session_end")
                     return None
-                if estimate is None and not getattr(
+                if estimate is None and recovery is None and not getattr(
                     self._policy.bridge, "allow_unobserved_start", False
                 ):
                     raise RuntimeError(
@@ -156,11 +161,12 @@ class Endpoint:
                     "command",
                     opening_source=estimate.source
                     if estimate is not None
-                    else "unobserved",
+                    else ("occluded" if recovery is not None else "unobserved"),
                     estimated_gap_m=float(estimate.gap_m)
                     if estimate is not None
                     else None,
                     measured_opening=False,
+                    **({"recovery": recovery} if recovery is not None else {}),
                 )
                 return action
             except Exception as error:

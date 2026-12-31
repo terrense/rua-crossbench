@@ -3,12 +3,39 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.check_grounded import ROOT, check
+from tools.check_grounded import ROOT, check, check_interruption
+from tools.check_grounded import coverage as archive_counts
 from tools.export_live import read_episode, summarize
 from tools.sweep_status import summarize as coverage
 
 
 class TestSweepExports(unittest.TestCase):
+    def test_repeated_receipts_do_not_inflate_task_counts(self):
+        record = json.loads((ROOT / "full27-0.json").read_bytes())
+        row = archive_counts([record, dict(record, rua="f" * 40)])[record["benchmark"]]
+        self.assertEqual(row["scored"], 2)
+        self.assertEqual(row["distinct_tasks"], 1)
+        self.assertEqual(row["distinct_tasks_with_success"], 1)
+
+    def test_interrupted_recovery_is_never_a_score_or_an_imputed_measurement(self):
+        path = ROOT.parent / "diagnostics/twin45-dump_bin_bigbin-demo_clean.json"
+        item = json.loads(path.read_bytes())
+        check_interruption(item)
+        for edit in ({"successes": 0}, {"official_score": 0}, {"episodes_verified": 1}):
+            with self.assertRaisesRegex(ValueError, "mislabelled"):
+                check_interruption(dict(item, **edit))
+        item["attempts"][0]["gap_mm"] = 0
+        with self.assertRaisesRegex(ValueError, "imputed gap"):
+            check_interruption(item)
+        item["attempts"][0]["gap_mm"] = None
+        item["attempts"][0]["osc"][-1] = 1
+        with self.assertRaisesRegex(ValueError, "motion limit"):
+            check_interruption(item)
+        item["attempts"][0]["osc"][-1] = 0
+        item["attempts"][1]["tick"] = 6
+        with self.assertRaisesRegex(ValueError, "missing recovery control"):
+            check_interruption(item)
+
     def test_native_success_can_interrupt_only_the_last_motion(self):
         record = json.loads((ROOT / "full27-0.json").read_bytes())
         check(record, "full27-0")
@@ -92,7 +119,10 @@ class TestSweepExports(unittest.TestCase):
     def test_brake_is_measured_telemetry_and_rejections_are_aggregated(self):
         with tempfile.TemporaryDirectory() as tmp:
             file = Path(tmp) / "events.jsonl"
-            rejection = {"event": "tool_rejected", "reason": "this tool requires zero offsets"}
+            rejection = {
+                "event": "tool_rejected",
+                "reason": "this tool requires zero offsets",
+            }
             events = [
                 {"event": "begin", "horizon": 100, "turns": 7},
                 rejection,
@@ -123,12 +153,24 @@ class TestSweepExports(unittest.TestCase):
             file = Path(tmp) / "events.jsonl"
             events = [
                 {"event": "begin", "horizon": 100, "turns": 4},
-                {"event": "queries", "phrases": {"subject": "private", "intent": "pull"}},
-                {"event": "tool_rejected", "reason": "repeated vertical stop"},
-                {"event": "dispatch", "seq": 0, "action": {"skill": "grasp", "args": {"lift": 0}}},
                 {
-                    "event": "motion", "seq": 1,
-                    "receipt": {"skill": "grasp", "stage": "close", "contact_only": True},
+                    "event": "queries",
+                    "phrases": {"subject": "private", "intent": "pull"},
+                },
+                {"event": "tool_rejected", "reason": "repeated vertical stop"},
+                {
+                    "event": "dispatch",
+                    "seq": 0,
+                    "action": {"skill": "grasp", "args": {"lift": 0}},
+                },
+                {
+                    "event": "motion",
+                    "seq": 1,
+                    "receipt": {
+                        "skill": "grasp",
+                        "stage": "close",
+                        "contact_only": True,
+                    },
                 },
             ]
             file.write_text("\n".join(map(json.dumps, events)), encoding="utf8")

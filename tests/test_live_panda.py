@@ -171,7 +171,8 @@ class PandaAdapterTests(unittest.TestCase):
         obs = observation()
         s = self.adapter.observe(obs)
         self.assertEqual(self.adapter.instruction, obs["instruction"])
-        self.assertEqual(set(s), {"images", "quat", "opening", "pos"})
+        self.assertEqual(set(s), {"images", "quat", "opening", "opening_source", "pos"})
+        self.assertEqual(s["opening_source"], "measured_gap")
         hand, orientation = hand_pose(HOME)
         np.testing.assert_allclose(
             s["pos"], hand + orientation[:, 2] * 0.1034 - [0.45, 0, 0], atol=1e-12
@@ -264,6 +265,35 @@ class PandaAdapterTests(unittest.TestCase):
         self.assertEqual(act["duration_s"], 0.05)
         self.assertTrue(np.isfinite(act["values"]).all())
         self.assertLessEqual(max(abs(np.array(act["values"]) - HOME)), 0.100001)
+
+    def test_jaw_target_never_replaces_a_fresh_measured_gap(self):
+        for drive, target, gap in [(1, 0.0, 0.031), (-1, 0.08, 0.047)]:
+            with self.subTest(drive=drive):
+                self.adapter.observe(observation())
+                command = self.adapter.action([0] * 6 + [drive])["actions"][0]
+                self.assertEqual(command["gripper_width_m"], target)
+                packet = observation()
+                packet["robots"]["arm"]["state"]["finger_gap"] = gap
+                sensors = self.adapter.observe(packet)
+                self.assertEqual(sensors["opening_source"], "measured_gap")
+                self.assertEqual(sensors["opening"], gap)
+                held = self.adapter.hold()["actions"][0]
+                self.assertEqual(held["gripper_width_m"], target)
+
+    def test_missing_or_invalid_gap_cannot_reuse_a_drive_target(self):
+        self.adapter.observe(observation())
+        self.adapter.action([0] * 6 + [1])
+        packet = observation()
+        del packet["robots"]["arm"]["state"]["finger_gap"]
+        with self.assertRaises(KeyError):
+            self.adapter.observe(packet)
+        for gap in (np.nan, -0.02, 0.1):
+            with self.subTest(gap=gap):
+                packet["robots"]["arm"]["state"]["finger_gap"] = gap
+                with self.assertRaisesRegex(ValueError, "invalid jaw measurement"):
+                    self.adapter.observe(packet)
+                with self.assertRaises(RuntimeError):
+                    self.adapter.hold()
 
     def test_jaw_hold_and_invalid_data(self):
         p = self.adapter

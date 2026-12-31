@@ -1,0 +1,281 @@
+{
+  "rua": "a90e705e04b168e144321e58de64723dddf60d09",
+  "driver": "25af746750f06ed3005c2fc2fe9e083f368c9fbe",
+  "driver_twin": "996f468f1ddef5f7ae6136e8b2c9bf6c05b6b42c",
+  "model": "Qwen3-1.7B-Q8_0",
+  "weights": "0fad595ab9c88f3e99395ba9ef904266aa375b3e098357d7ff366e0f187105e1",
+  "local_only": true,
+  "scope": "one attempt per registered task, no seed refill, no resubmission",
+  "tasks": [
+    {
+      "group": "libero",
+      "bench": "LIBERO",
+      "task": "libero_spatial/4",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "46",
+      "id": 1
+    },
+    {
+      "group": "libero",
+      "bench": "LIBERO",
+      "task": "libero_object/4",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "46",
+      "id": 2
+    },
+    {
+      "group": "suite",
+      "bench": "robosuite",
+      "task": "PickPlaceCan",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "46",
+      "id": 3
+    },
+    {
+      "group": "suite",
+      "bench": "robosuite",
+      "task": "PickPlaceCereal",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "46",
+      "id": 4
+    },
+    {
+      "group": "suite",
+      "bench": "robosuite",
+      "task": "PickPlaceBread",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "46",
+      "id": 5
+    },
+    {
+      "group": "suite",
+      "bench": "robosuite",
+      "task": "PickPlaceMilk",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "46",
+      "id": 6
+    },
+    {
+      "group": "suite",
+      "bench": "robosuite",
+      "task": "PickPlaceSingle",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "46",
+      "id": 7
+    },
+    {
+      "group": "suite",
+      "bench": "robosuite",
+      "task": "PickPlace",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "46",
+      "id": 8
+    },
+    {
+      "group": "casa",
+      "bench": "RoboCasa365",
+      "task": "CloseElectricKettleLid",
+      "seed": 1654615998,
+      "condition": "pretrain",
+      "source": "46",
+      "id": 9
+    },
+    {
+      "group": "casa",
+      "bench": "RoboCasa365",
+      "task": "CloseFridge",
+      "seed": 1654615998,
+      "condition": "pretrain",
+      "source": "46",
+      "id": 10
+    },
+    {
+      "group": "native",
+      "bench": "RUABench",
+      "task": "W-U12",
+      "seed": 0,
+      "condition": "warehouse/offline",
+      "source": "46",
+      "id": 11
+    },
+    {
+      "group": "dojo",
+      "bench": "RoboDojo",
+      "task": "build_tower",
+      "seed": 0,
+      "condition": "X5/pilot",
+      "source": "46",
+      "id": 12
+    },
+    {
+      "group": "twin",
+      "bench": "RoboTwin",
+      "task": "grab_roller",
+      "seed": 0,
+      "condition": "demo_randomized/unseen",
+      "source": "46",
+      "id": 13
+    },
+    {
+      "group": "libero",
+      "bench": "LIBERO",
+      "task": "libero_goal/0",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "First30",
+      "id": 14
+    },
+    {
+      "group": "libero",
+      "bench": "LIBERO",
+      "task": "libero_90/0",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "First30",
+      "id": 15
+    },
+    {
+      "group": "libero",
+      "bench": "LIBERO",
+      "task": "libero_10/0",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "First30",
+      "id": 16
+    },
+    {
+      "group": "suite",
+      "bench": "robosuite",
+      "task": "NutAssemblySquare",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "First30",
+      "id": 17
+    },
+    {
+      "group": "suite",
+      "bench": "robosuite",
+      "task": "NutAssemblyRound",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "First30",
+      "id": 18
+    },
+    {
+      "group": "suite",
+      "bench": "robosuite",
+      "task": "NutAssemblySingle",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "First30",
+      "id": 19
+    },
+    {
+      "group": "suite",
+      "bench": "robosuite",
+      "task": "NutAssembly",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "First30",
+      "id": 20
+    },
+    {
+      "group": "suite",
+      "bench": "robosuite",
+      "task": "Door",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "First30",
+      "id": 21
+    },
+    {
+      "group": "suite",
+      "bench": "robosuite",
+      "task": "Stack",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "First30",
+      "id": 22
+    },
+    {
+      "group": "suite",
+      "bench": "robosuite",
+      "task": "Lift",
+      "seed": 0,
+      "condition": "trial0",
+      "source": "First30",
+      "id": 23
+    },
+    {
+      "group": "casa",
+      "bench": "RoboCasa365",
+      "task": "OrganizeMugsByHandle",
+      "seed": 1654615998,
+      "condition": "pretrain",
+      "source": "First30",
+      "id": 24
+    },
+    {
+      "group": "native",
+      "bench": "RUABench",
+      "task": "W-U07",
+      "seed": 0,
+      "condition": "warehouse/offline",
+      "source": "First30",
+      "id": 25
+    },
+    {
+      "group": "native",
+      "bench": "RUABench",
+      "task": "W-U17",
+      "seed": 0,
+      "condition": "warehouse/offline",
+      "source": "First30",
+      "id": 26
+    },
+    {
+      "group": "native",
+      "bench": "RUABench",
+      "task": "F-DEV-01",
+      "seed": 0,
+      "condition": "warehouse/offline",
+      "source": "First30",
+      "id": 27
+    },
+    {
+      "group": "native",
+      "bench": "RUABench",
+      "task": "CARTON-SHIP-01",
+      "seed": 0,
+      "condition": "warehouse/offline",
+      "source": "First30",
+      "id": 28
+    },
+    {
+      "group": "dojo",
+      "bench": "RoboDojo",
+      "task": "classify_objects",
+      "seed": 0,
+      "condition": "X5/pilot",
+      "source": "First30",
+      "id": 29
+    },
+    {
+      "group": "twin",
+      "bench": "RoboTwin",
+      "task": "move_pillbottle_pad",
+      "seed": 0,
+      "condition": "demo_clean/seen",
+      "source": "First30",
+      "id": 30
+    }
+  ]
+}

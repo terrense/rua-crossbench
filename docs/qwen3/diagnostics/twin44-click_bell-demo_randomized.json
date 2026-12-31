@@ -1,0 +1,587 @@
+{
+  "task": "click_bell",
+  "profile": "demo_randomized",
+  "seed": 0,
+  "lane": "pilot",
+  "scope": "local_development_windows_renderer_single_active_arm",
+  "horizon": 400,
+  "rua": "9773f233b44bdc33e7da474537d1599e9b39a475",
+  "driver": "9ac672afd7f48888efea0151f36d9533f18b78b9",
+  "model": "Qwen3-1.7B-Q8_0",
+  "manifest_sha256": "4d119182721b47f3d33050a6f25bf78ff9c8e2323e611b42f08179714402289d",
+  "status": "unscored",
+  "episodes_verified": 0,
+  "successes": null,
+  "official_submission": false,
+  "official_score": null,
+  "measured_opening": false,
+  "commanded_arm": "left",
+  "commands": 69,
+  "control_end": "refusal",
+  "refusal": "ApertureUnavailable",
+  "attempts": [
+    {
+      "command": 27,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 28,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 2,
+      "osc": [
+        0.0009243332071676208,
+        -0.001865097344499915,
+        0.001182592791951364,
+        0.002409896040301564,
+        0.18327416144394953,
+        -0.003985631594010203,
+        0.0
+      ]
+    },
+    {
+      "command": 29,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 89.84,
+      "tick": 3,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 33,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 34,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 2,
+      "osc": [
+        -0.012577293049156158,
+        0.1995054011532061,
+        0.0062774684590169265,
+        -0.00017055884238208636,
+        0.003480801203564896,
+        0.00019602611450130467,
+        0.0
+      ]
+    },
+    {
+      "command": 35,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 3,
+      "osc": [
+        -0.0031283646905271023,
+        0.15954048659509334,
+        -0.007962106400001279,
+        -0.003216690878965572,
+        -0.003921953440229066,
+        -0.009761087068430619,
+        0.0
+      ]
+    },
+    {
+      "command": 36,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 89.344,
+      "tick": 4,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 39,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 40,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 2,
+      "osc": [
+        -0.017504401463251055,
+        -0.19922384960775968,
+        -0.0018584070808291225,
+        -0.000594683514269994,
+        2.8543465170504933e-05,
+        -0.0012057935698328126,
+        0.0
+      ]
+    },
+    {
+      "command": 41,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 89.344,
+      "tick": 3,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 43,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 44,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 2,
+      "osc": [
+        0.08891063707610831,
+        0.17896505117904282,
+        -0.00814917610578683,
+        -0.00044457530143584504,
+        -0.0021444958430437253,
+        0.005626962331452539,
+        0.0
+      ]
+    },
+    {
+      "command": 45,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 89.344,
+      "tick": 3,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 48,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 49,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 2,
+      "osc": [
+        0.0014993926877232555,
+        -0.06225192492176901,
+        -0.0011224152940569887,
+        0.0012589152426283384,
+        0.0020556328669028147,
+        -0.00043596117168346384,
+        0.0
+      ]
+    },
+    {
+      "command": 50,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 89.344,
+      "tick": 3,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 54,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 55,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 2,
+      "osc": [
+        -0.012075279338785858,
+        0.19963304743934945,
+        0.0009132354399256421,
+        -0.0002546790437700512,
+        -0.00028813665927713194,
+        -0.00040014336396578746,
+        0.0
+      ]
+    },
+    {
+      "command": 56,
+      "source": "two_view_rgb_estimate",
+      "gap_mm": 89.84,
+      "tick": 3,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 63,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 1,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 64,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 2,
+      "osc": [
+        0.19415187330034225,
+        -0.020849965865462238,
+        -0.04324730069468966,
+        -0.04324168473941161,
+        -0.1500736016601126,
+        -0.011282521190252985,
+        0.0
+      ]
+    },
+    {
+      "command": 65,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 3,
+      "osc": [
+        0.1950890613058927,
+        -0.017340642415509037,
+        -0.04049148403557341,
+        -0.0432438837987887,
+        -0.1483668389864016,
+        -0.013422829204588517,
+        0.0
+      ]
+    },
+    {
+      "command": 66,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 4,
+      "osc": [
+        0.19571063397024843,
+        -0.014482737091035433,
+        -0.03856939301201652,
+        -0.04322611121937105,
+        -0.14704445326595822,
+        -0.015067396398795068,
+        0.0
+      ]
+    },
+    {
+      "command": 67,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 5,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 68,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 6,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "command": 69,
+      "source": "occluded",
+      "gap_mm": null,
+      "tick": 7,
+      "osc": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "recovery_steps": 26,
+  "confirmed": [
+    {
+      "decision": 4,
+      "ticks": 3
+    },
+    {
+      "decision": 5,
+      "ticks": 4
+    },
+    {
+      "decision": 6,
+      "ticks": 3
+    },
+    {
+      "decision": 7,
+      "ticks": 3
+    },
+    {
+      "decision": 8,
+      "ticks": 3
+    },
+    {
+      "decision": 9,
+      "ticks": 3
+    }
+  ],
+  "observations": [
+    {
+      "decision": 0,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 1,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 2,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 3,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 4,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 5,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 6,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 7,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 8,
+      "regions": 2,
+      "graspable_regions": 2
+    },
+    {
+      "decision": 9,
+      "regions": 2,
+      "graspable_regions": 2
+    }
+  ],
+  "dispatches": [
+    {
+      "skill": "press",
+      "args": {
+        "height": 26,
+        "u": 695,
+        "v": 548,
+        "yaw": 0
+      }
+    },
+    {
+      "skill": "wait",
+      "args": {
+        "steps": 5
+      }
+    },
+    {
+      "skill": "release",
+      "args": {
+        "clearance": 110,
+        "height": 13,
+        "u": 697,
+        "v": 540
+      }
+    },
+    {
+      "skill": "grasp",
+      "args": {
+        "height": 30,
+        "u": 636,
+        "v": 540,
+        "yaw": 0
+      }
+    },
+    {
+      "skill": "grasp",
+      "args": {
+        "height": 30,
+        "u": 754,
+        "v": 546,
+        "yaw": 0
+      }
+    },
+    {
+      "skill": "grasp",
+      "args": {
+        "height": 30,
+        "u": 636,
+        "v": 548,
+        "yaw": 0
+      }
+    },
+    {
+      "skill": "grasp",
+      "args": {
+        "height": 21,
+        "u": 699,
+        "v": 535,
+        "yaw": 0
+      }
+    },
+    {
+      "skill": "grasp",
+      "args": {
+        "height": 30,
+        "u": 636,
+        "v": 540,
+        "yaw": 0
+      }
+    },
+    {
+      "skill": "grasp",
+      "args": {
+        "height": 30,
+        "u": 754,
+        "v": 546,
+        "yaw": 0
+      }
+    },
+    {
+      "skill": "move",
+      "args": {
+        "x": -60,
+        "y": 0,
+        "z": 0
+      }
+    }
+  ],
+  "calls": 23,
+  "source_sha256": {
+    "result.json": "7b23f6c4892159c0678d87b96c416e98b6bc85c9de47a204ae7fdb3b0008be5f",
+    "events.jsonl": "0c547861d6d0ed65900a474a560c83bf1351926b1e2692b8ec8a9bab55940a41",
+    "commands.jsonl": "402d50e8ddf50370eb2642e361937f3b20858cf6e3f4ce1e737baea7febefe80"
+  }
+}

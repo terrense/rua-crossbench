@@ -231,6 +231,9 @@ class PandaAdapter:
                 "images": (front, wrist),
             }
         )
+        # Public finger_gap is a measured aperture, independent of the
+        # commanded drive target. Keep the provenance after normalization.
+        sensors["opening_source"] = "measured_gap"
         if depth is not None:
             sensors["depth_m"] = depth
         return sensors

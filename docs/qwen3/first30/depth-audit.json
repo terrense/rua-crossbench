@@ -1,0 +1,46 @@
+{
+ "source": "a90e705e04b168e144321e58de64723dddf60d09",
+ "method": "original depth._caps on saved public inputs, one sample per 10 control ticks; no policy replay, no simulation",
+ "data": {
+  "W-U12": {
+   "sampled_frames": 55,
+   "positive_finite": 3604480,
+   "z_valid": 560263,
+   "flat_pixels": 35145,
+   "with_flat": 55,
+   "regions_tested": 1760,
+   "height_span": 110,
+   "support_or_occlusion": 165,
+   "support_invalid": 165,
+   "border_area": 1485,
+   "passed": 0,
+   "with_cap": 0
+  },
+  "W-U07": {
+   "sampled_frames": 210,
+   "positive_finite": 13762560,
+   "z_valid": 1560576,
+   "flat_pixels": 5768,
+   "with_flat": 210,
+   "regions_tested": 632,
+   "border_area": 612,
+   "passed": 0,
+   "with_cap": 0,
+   "height_span": 20
+  },
+  "W-U17": {
+   "sampled_frames": 148,
+   "positive_finite": 9699328,
+   "z_valid": 1798126,
+   "flat_pixels": 547684,
+   "with_flat": 148,
+   "regions_tested": 1689,
+   "support_or_occlusion": 343,
+   "occluded": 343,
+   "border_area": 1343,
+   "passed": 0,
+   "with_cap": 0,
+   "height_span": 3
+  }
+ }
+}
