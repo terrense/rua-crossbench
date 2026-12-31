@@ -1,0 +1,1795 @@
+{
+  "mode": "Stored observations only. No new execution or score.",
+  "limits": [
+    "Only three archived sequences contain registered depth. Views of one part recur.",
+    "A fixture injects a subject match for interface testing only. Real semantics are unverified.",
+    "Public images are ten control ticks apart. No per-tick continuity or successful closure inferred.",
+    "Manual bands were drawn on selected positive images. They cannot estimate recall."
+  ],
+  "frozen": {
+    "ok": true,
+    "samples": 30,
+    "unique_samples": 30,
+    "statuses": {
+      "success": 2,
+      "failure": 24,
+      "unscored": 4
+    },
+    "raw_verified": 30,
+    "agent_verified": 29,
+    "turns_verified": 361,
+    "success_after_stream_close": [
+      22,
+      23
+    ],
+    "zero_step_unscored": [
+      29
+    ],
+    "manifest_sha256": "19914a53fae00caae4ede7df25ce49e168645db606046d9e3d51782c9b61ef19",
+    "evidence_sha256": "1aff3a126c1a4201ae6707477842036bdf7f965692fbfb87b9dfdb201acd9ce2",
+    "versions": {
+      "rua": "a90e705e04b168e144321e58de64723dddf60d09",
+      "driver": "25af746750f06ed3005c2fc2fe9e083f368c9fbe",
+      "driver_twin": "996f468f1ddef5f7ae6136e8b2c9bf6c05b6b42c",
+      "model": "Qwen3-1.7B-Q8_0",
+      "weights": "0fad595ab9c88f3e99395ba9ef904266aa375b3e098357d7ff366e0f187105e1",
+      "local_only": true
+    }
+  },
+  "files": {
+    "manipulation": {
+      "__init__.py": "5a5a8b312968a146cf8946fe93cf7e8e51807a6fbb6ebba8dfa11c3a00ceed6e",
+      "action_review.py": "19f6c213b79034336ac7cff849608eb5b2789e2949c794e0d2c13c179ed272c3",
+      "affordances.py": "d75d31d791d1736c96e1583afafd61413aafb58cf276e946b77f37bb1fc0edf4",
+      "arm.py": "5d00776d83f0ca59aec0fcfcd9ab78b62a9a375912d61353d0d6b8f0a2529c82",
+      "arm_choice.py": "393431d5cded7a5bb4706cc58cf7e4b562917eaf7b40910bd3bdf1731770cdc5",
+      "bank.py": "c305f53b1d536c6ba2e51abec23859b1b2c1f454faad5ebe1374085f60a6df66",
+      "compact.py": "ab1e38326c5f8b0d0d6dc9ec8da7ba93f170406a44d02ba52c376f2051954277",
+      "contact_proposal.py": "7b5fab7eb827fa287b5f144f5f70bc03a5986c9fb47f4358f9464f389d91b857",
+      "depth.py": "345a0a628756916d78067ef37b35e0c5e8d2f55ebdeade5232991cb8a5a57ae9",
+      "empty_view.py": "af0d9a53d25f21d66376e61eeb676a44b37974f0f23e89ede4dcdf25e1fd2991",
+      "episode.py": "d2de2e46e44f5675ae43d7ed8bd3d89e3a920c38a0eaf4ba95dd961bc7d4908f",
+      "feedback.py": "86b1e9996690ee69ad77180e59c1459b71406a1dcb46b9b79dfa47f7a0a68f04",
+      "focus.py": "0f3f19017bbcbab18512715ce8c21e64c25a6bd52c492a4e323b50bce7464442",
+      "geometry3d.py": "0e3d4ace258a7f89174221d12c9db050239875d2a95588f5ec028e263dca9b11",
+      "grounding.py": "77daef91c5189e09e74d9ccaef15b5fc0e0bd2eb04199283677964bdae43a701",
+      "ik.py": "002279f48f032b46c90949697e10f788fd867d72eb92e3803ce2d359682922b8",
+      "metric_policy.py": "4624446ba767031db1cf69cccb51036181bd0a139059832661afbeb7e78c30b8",
+      "model_transport.py": "7139e3ee4682a2e1f50d99f4aadbcfe296b82ba2a3162d992f895e8807e49410",
+      "motion_evidence.py": "d49810628b0cbaa88093fc66d0cbf92dfc1d3a55b522cf9cdf2ddd2ec937e54c",
+      "part_skill.py": "873a9b7e3cf018a7ef582d06fd0667c9e9936afdb85cc05cb1d1debfbdc9aa85",
+      "printed_label.py": "5d012a12cb4971106abc420bcbb5e729ac4a4b6613ecf8c2828db60af958eb7d",
+      "prompts.py": "1b49ae1a39b15c961a48b9428763ba95b35975058aa6913434b39811e5d83dfc",
+      "protocol.py": "1246ed4e8b641633dc66bf46c5e5651d7c0e7d187859727b8331294c38d7fc0b",
+      "raised_contacts.py": "5929ee1205f4650621829ce9bec11dd65d7c828b01621a566ad05571dc9aaa16",
+      "reason.py": "08bea7adc05c7f15ed455d567e514aba9542d48e62ba8987756ad5e8cbd4e889",
+      "recovery.py": "13c6b31961cbd0255992db70a2448bca517a98e1f58d6b864d16a55862ad929d",
+      "rgb.py": "cd01d3279bdd24ae923a21f2cb85c3414faf82c6a4fbf1b78235e46f1d541117",
+      "rig.py": "32d5dee888c744d24ac5ce76f1622acc5c8deed20a166c1be9b069a061c3ba5c",
+      "scene_geometry.py": "007c03438d6d368244d001a63fe02bee5685fe5ad5f4075937dd029cb2736037",
+      "semantic.py": "f460bd076e4ec39b61ad26e3f0f926e86d3e0a7175d4398994f653e07d32a547",
+      "session.py": "22e569546c5c3639c4dcd64a753e2f161da874c29e529f60d460c7bdb340176f",
+      "skill_backend.py": "7a7d92af6f10c80ca8cf10983c44788ea4697538105c6ed4aa8156c615414138",
+      "spatial.py": "a31ef1d37cdb6a842196101e7431d2b83225235417db20bbc38ea86984fb3396",
+      "stereo.py": "38e1274e8d3e258eb84285e54e91759185f9813554881aeb860dce4f03f4bbe0",
+      "structured_tools.py": "c4a524f5b0b434f3e37a4ea2e691e4f0bd0e941ff0c56d49a145ec4194306c4e",
+      "support_surfaces.py": "c0950013eb7538429233e0a8257d936378d9ee0b587cac8ed964c6069b866b86",
+      "task_plan.py": "8600bbef2475bf3ca9f064303ecbcaf322d28765994a600ac0885f96618595f5",
+      "tracking.py": "572f198e5f0e54bdf82fd71108b1cfa764cc6f09b71cf7fb6f79e6dc43ee837f",
+      "visibility.py": "6db0421fe0e6e55c006b5218a86000d6ffb0163d09d100effc449066411343db",
+      "vision.py": "bd8115e5fe3d535c5525fe8b0c0dd034e399778d00ad9c69407974e74d32b44c"
+    },
+    "audit": {
+      "replay_harness.py": "60566831591cb6132d3e0d1cd5a8643bb52a564d6c4219fdeb20b1d176bb4c33",
+      "freeze_evidence.py": "e7a9a94f0c1a7e3a66f628f3adc508dc84df400bd834b4482f97fd98c622050f",
+      "plan_replay.py": "afcc042d33a07008c6b1b52fc0ca61d40f47fe833071a7be0b82ae688e3490d6",
+      "audit_registered_parts.py": "40a8f83155dc003435cc189ddc3ef6d0aa7f4afb506fcbf9dbc5f638fae96e42",
+      "audit_contact_stages.py": "2a08624c83b876dbb70178ceb3ccf23abf3b371549b0c7372f5b3539b657c927",
+      "audit_support_surfaces.py": "e8079422f12ca404217128fbceb9d1c0b5b54ef2e9631d040cea37a5e67fd69c"
+    },
+    "inspection": "f3871d574df2d5eeae2396e239d23d694de37aa64caea529b6d2ce62ecb786dd"
+  },
+  "version": {
+    "opencv": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "original_report_sha256": "8e9cbd66d4d4b1e3085c2792caab2d30eeafb509b036110b03b60e024f410128",
+  "bands_sha256": "cb34bb2d91ece4814f83240774791767b96bd64c92ca81c64e030e7567035705",
+  "checks": {
+    "bound_regions": 21,
+    "ideal_wrist_verified": 21,
+    "unresolved_blocked": 21,
+    "conditional_track_initialized": 11,
+    "stale_track_blocked": 11,
+    "destination_blocked": 11,
+    "conditional_check_opening": 3,
+    "conditional_verify_load": 7
+  },
+  "stages": {
+    "caps": {
+      "components": 4081,
+      "shape": 641,
+      "height": 508,
+      "support": 343,
+      "visible": 0,
+      "generated": 0
+    },
+    "reliefs": {
+      "components": 2779,
+      "shape": 1420,
+      "height": 64,
+      "support": 0,
+      "visible": 0,
+      "generated": 0
+    },
+    "raised": {
+      "frames_with_pose": 21,
+      "frames_with_rejection": 8,
+      "clear": 21,
+      "planes": 2351,
+      "component": 4208,
+      "rise": 3386,
+      "footprint": 206,
+      "solid_core": 195,
+      "reach": 43,
+      "registered": 29,
+      "outer_clear": 21,
+      "reject_corridor_blind": 6,
+      "reject_finger_limits": 1,
+      "reject_inconsistent_support": 1
+    }
+  },
+  "cases": [
+    {
+      "id": 11,
+      "capture_sha256": "935df6035764fb8b68dd64a624e23730dad3e0f51ccee214ccb2c59666411e0e",
+      "sampling_ticks": [
+        10
+      ],
+      "support": {
+        "frames": 55,
+        "fixed_front_calibration": true,
+        "support_frames": 55,
+        "multi_level_frames": 0,
+        "levels": [
+          {
+            "z0_mm": -50.863,
+            "frames": 55,
+            "samples": 468985,
+            "p95_abs_residual_mm": 1.144
+          }
+        ],
+        "finger_nearest": {
+          "samples": 110,
+          "unavailable": 0,
+          "median_mm": 7.892,
+          "p95_mm": 9.581,
+          "z_median_mm": -0.749
+        },
+        "notes": [
+          "Visible connected surfaces measured in the recorded work frame. Cross-frame grouping within 3 mm does not assign object identity.",
+          "Finger distances use the nearest depth return inside an 11 by 11 pixel patch. They are consistency diagnostics, not ground truth or calibration corrections."
+        ]
+      },
+      "stages": {
+        "frames": 55,
+        "caps": {
+          "components": 1760,
+          "shape": 275,
+          "height": 165,
+          "support": 0,
+          "visible": 0,
+          "generated": 0
+        },
+        "reliefs": {
+          "components": 391,
+          "shape": 193,
+          "height": 57,
+          "support": 0,
+          "visible": 0,
+          "generated": 0
+        },
+        "raised": {
+          "frames_with_pose": 0,
+          "frames_with_rejection": 0,
+          "clear": 0,
+          "planes": 55,
+          "component": 275,
+          "rise": 165
+        },
+        "poses": []
+      },
+      "contracts": {},
+      "adjacent_positive_samples": [],
+      "manual_probes": [
+        {
+          "tick": 0,
+          "label": "left button",
+          "probe_uv": [
+            224,
+            697
+          ],
+          "measured": [
+            20,
+            288,
+            0
+          ],
+          "in_workspace": false,
+          "support": {
+            "z0_mm": -51,
+            "height_mm": 51,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 0,
+          "label": "right button",
+          "probe_uv": [
+            775,
+            697
+          ],
+          "measured": [
+            20,
+            -288,
+            0
+          ],
+          "in_workspace": false,
+          "support": {
+            "z0_mm": -51,
+            "height_mm": 51,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 270,
+          "label": "left button",
+          "probe_uv": [
+            224,
+            697
+          ],
+          "measured": [
+            20,
+            288,
+            0
+          ],
+          "in_workspace": false,
+          "support": {
+            "z0_mm": -51,
+            "height_mm": 51,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 270,
+          "label": "right button",
+          "probe_uv": [
+            775,
+            697
+          ],
+          "measured": [
+            20,
+            -288,
+            0
+          ],
+          "in_workspace": false,
+          "support": {
+            "z0_mm": -51,
+            "height_mm": 51,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 540,
+          "label": "left button",
+          "probe_uv": [
+            224,
+            697
+          ],
+          "measured": [
+            20,
+            288,
+            0
+          ],
+          "in_workspace": false,
+          "support": {
+            "z0_mm": -51,
+            "height_mm": 51,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 540,
+          "label": "right button",
+          "probe_uv": [
+            775,
+            697
+          ],
+          "measured": [
+            20,
+            -288,
+            0
+          ],
+          "in_workspace": false,
+          "support": {
+            "z0_mm": -51,
+            "height_mm": 51,
+            "support_error_mm": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "capture_sha256": "4f7535379d2c6a6646565239a93d9d163af7546490704d6de6335a807950592f",
+      "sampling_ticks": [
+        10
+      ],
+      "support": {
+        "frames": 210,
+        "fixed_front_calibration": true,
+        "support_frames": 210,
+        "multi_level_frames": 210,
+        "levels": [
+          {
+            "z0_mm": -50.748,
+            "frames": 210,
+            "samples": 605152,
+            "p95_abs_residual_mm": 1.266
+          },
+          {
+            "z0_mm": -10.804,
+            "frames": 210,
+            "samples": 1312733,
+            "p95_abs_residual_mm": 1.55
+          },
+          {
+            "z0_mm": 1.602,
+            "frames": 144,
+            "samples": 54185,
+            "p95_abs_residual_mm": 1.22
+          }
+        ],
+        "finger_nearest": {
+          "samples": 420,
+          "unavailable": 0,
+          "median_mm": 8.233,
+          "p95_mm": 9.575,
+          "z_median_mm": -0.733
+        },
+        "notes": [
+          "Visible connected surfaces measured in the recorded work frame. Cross-frame grouping within 3 mm does not assign object identity.",
+          "Finger distances use the nearest depth return inside an 11 by 11 pixel patch. They are consistency diagnostics, not ground truth or calibration corrections."
+        ]
+      },
+      "stages": {
+        "frames": 210,
+        "caps": {
+          "components": 632,
+          "shape": 20,
+          "height": 0,
+          "support": 0,
+          "visible": 0,
+          "generated": 0
+        },
+        "reliefs": {
+          "components": 1206,
+          "shape": 633,
+          "height": 6,
+          "support": 0,
+          "visible": 0,
+          "generated": 0
+        },
+        "raised": {
+          "frames_with_pose": 0,
+          "frames_with_rejection": 0,
+          "clear": 0,
+          "planes": 1030,
+          "component": 2132,
+          "rise": 1420
+        },
+        "poses": []
+      },
+      "contracts": {},
+      "adjacent_positive_samples": [],
+      "manual_probes": [
+        {
+          "tick": 0,
+          "label": "rack post",
+          "probe_uv": [
+            845,
+            673
+          ],
+          "measured": [
+            297,
+            -291,
+            156
+          ],
+          "in_workspace": true,
+          "support": null
+        },
+        {
+          "tick": 0,
+          "label": "left peg",
+          "probe_uv": [
+            806,
+            603
+          ],
+          "measured": null,
+          "in_workspace": null,
+          "support": null
+        },
+        {
+          "tick": 0,
+          "label": "right peg",
+          "probe_uv": [
+            899,
+            607
+          ],
+          "measured": [
+            288,
+            -334,
+            213
+          ],
+          "in_workspace": true,
+          "support": null
+        },
+        {
+          "tick": 1050,
+          "label": "rack post",
+          "probe_uv": [
+            291,
+            673
+          ],
+          "measured": [
+            298,
+            176,
+            156
+          ],
+          "in_workspace": true,
+          "support": {
+            "z0_mm": 2,
+            "height_mm": 154,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 1050,
+          "label": "left peg",
+          "probe_uv": [
+            240,
+            603
+          ],
+          "measured": null,
+          "in_workspace": null,
+          "support": null
+        },
+        {
+          "tick": 1050,
+          "label": "right peg",
+          "probe_uv": [
+            338,
+            607
+          ],
+          "measured": [
+            288,
+            135,
+            213
+          ],
+          "in_workspace": true,
+          "support": {
+            "z0_mm": 2,
+            "height_mm": 211,
+            "support_error_mm": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "capture_sha256": "11e18edd1a844902801ceff56b1272a58954fe5bc2573c01eea9416388e0f564",
+      "sampling_ticks": [
+        10
+      ],
+      "support": {
+        "frames": 148,
+        "fixed_front_calibration": true,
+        "support_frames": 148,
+        "multi_level_frames": 148,
+        "levels": [
+          {
+            "z0_mm": -50.57,
+            "frames": 148,
+            "samples": 397860,
+            "p95_abs_residual_mm": 1.28
+          },
+          {
+            "z0_mm": -0.968,
+            "frames": 148,
+            "samples": 400190,
+            "p95_abs_residual_mm": 1.204
+          },
+          {
+            "z0_mm": 61.885,
+            "frames": 148,
+            "samples": 481664,
+            "p95_abs_residual_mm": 1.29
+          }
+        ],
+        "finger_nearest": {
+          "samples": 296,
+          "unavailable": 0,
+          "median_mm": 8.387,
+          "p95_mm": 9.736,
+          "z_median_mm": -0.429
+        },
+        "notes": [
+          "Visible connected surfaces measured in the recorded work frame. Cross-frame grouping within 3 mm does not assign object identity.",
+          "Finger distances use the nearest depth return inside an 11 by 11 pixel patch. They are consistency diagnostics, not ground truth or calibration corrections."
+        ]
+      },
+      "stages": {
+        "frames": 148,
+        "caps": {
+          "components": 1689,
+          "shape": 346,
+          "height": 343,
+          "support": 343,
+          "visible": 0,
+          "generated": 0
+        },
+        "reliefs": {
+          "components": 1182,
+          "shape": 594,
+          "height": 1,
+          "support": 0,
+          "visible": 0,
+          "generated": 0
+        },
+        "raised": {
+          "frames_with_pose": 21,
+          "frames_with_rejection": 8,
+          "clear": 21,
+          "planes": 1266,
+          "component": 1801,
+          "rise": 1801,
+          "footprint": 206,
+          "solid_core": 195,
+          "reach": 43,
+          "registered": 29,
+          "outer_clear": 21,
+          "reject_corridor_blind": 6,
+          "reject_finger_limits": 1,
+          "reject_inconsistent_support": 1
+        },
+        "poses": [
+          {
+            "tick": 60,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 111,
+                "support_z_mm": 62,
+                "length_mm": 90,
+                "bbox": [
+                  178,
+                  173,
+                  7,
+                  20
+                ],
+                "measurement_pixel": [
+                  181,
+                  177
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 709,
+                  "v": 701,
+                  "height": 101,
+                  "yaw": 0
+                },
+                "xyz_mm": [
+                  237,
+                  -187,
+                  101
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 130,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 86,
+                "bbox": [
+                  170,
+                  173,
+                  5,
+                  20
+                ],
+                "measurement_pixel": [
+                  172,
+                  177
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 673,
+                  "v": 702,
+                  "height": 100,
+                  "yaw": 0
+                },
+                "xyz_mm": [
+                  237,
+                  -155,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 140,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 87,
+                "bbox": [
+                  169,
+                  173,
+                  5,
+                  20
+                ],
+                "measurement_pixel": [
+                  171,
+                  177
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 669,
+                  "v": 703,
+                  "height": 100,
+                  "yaw": 2
+                },
+                "xyz_mm": [
+                  239,
+                  -151,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 160,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 88,
+                "bbox": [
+                  166,
+                  173,
+                  6,
+                  20
+                ],
+                "measurement_pixel": [
+                  168,
+                  177
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 658,
+                  "v": 702,
+                  "height": 100,
+                  "yaw": 0
+                },
+                "xyz_mm": [
+                  237,
+                  -141,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 170,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 90,
+                "bbox": [
+                  224,
+                  173,
+                  10,
+                  20
+                ],
+                "measurement_pixel": [
+                  229,
+                  177
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 895,
+                  "v": 702,
+                  "height": 100,
+                  "yaw": 0
+                },
+                "xyz_mm": [
+                  237,
+                  -353,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 200,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 111,
+                "support_z_mm": 62,
+                "length_mm": 88,
+                "bbox": [
+                  161,
+                  173,
+                  5,
+                  20
+                ],
+                "measurement_pixel": [
+                  163,
+                  177
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 639,
+                  "v": 701,
+                  "height": 101,
+                  "yaw": 0
+                },
+                "xyz_mm": [
+                  237,
+                  -124,
+                  101
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 260,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 111,
+                "support_z_mm": 62,
+                "length_mm": 89,
+                "bbox": [
+                  213,
+                  173,
+                  8,
+                  20
+                ],
+                "measurement_pixel": [
+                  217,
+                  177
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 850,
+                  "v": 700,
+                  "height": 101,
+                  "yaw": 1
+                },
+                "xyz_mm": [
+                  235,
+                  -313,
+                  101
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 320,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 111,
+                "support_z_mm": 62,
+                "length_mm": 90,
+                "bbox": [
+                  207,
+                  174,
+                  8,
+                  20
+                ],
+                "measurement_pixel": [
+                  210,
+                  178
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 822,
+                  "v": 703,
+                  "height": 101,
+                  "yaw": 0
+                },
+                "xyz_mm": [
+                  241,
+                  -287,
+                  101
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 560,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 111,
+                "support_z_mm": 62,
+                "length_mm": 89,
+                "bbox": [
+                  115,
+                  173,
+                  5,
+                  20
+                ],
+                "measurement_pixel": [
+                  116,
+                  177
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 458,
+                  "v": 700,
+                  "height": 101,
+                  "yaw": 1
+                },
+                "xyz_mm": [
+                  235,
+                  37,
+                  101
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 620,
+            "candidates": [
+              {
+                "depth_width_mm": 13,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 86,
+                "bbox": [
+                  107,
+                  173,
+                  5,
+                  20
+                ],
+                "measurement_pixel": [
+                  109,
+                  177
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 428,
+                  "v": 702,
+                  "height": 100,
+                  "yaw": 0
+                },
+                "xyz_mm": [
+                  237,
+                  64,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 660,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 87,
+                "bbox": [
+                  102,
+                  173,
+                  5,
+                  20
+                ],
+                "measurement_pixel": [
+                  105,
+                  177
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 409,
+                  "v": 701,
+                  "height": 100,
+                  "yaw": 1
+                },
+                "xyz_mm": [
+                  235,
+                  81,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 670,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 92,
+                "bbox": [
+                  223,
+                  173,
+                  10,
+                  20
+                ],
+                "measurement_pixel": [
+                  227,
+                  177
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 890,
+                  "v": 701,
+                  "height": 100,
+                  "yaw": -1
+                },
+                "xyz_mm": [
+                  235,
+                  -349,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 900,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 93,
+                "bbox": [
+                  196,
+                  174,
+                  6,
+                  20
+                ],
+                "measurement_pixel": [
+                  199,
+                  177
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 778,
+                  "v": 704,
+                  "height": 100,
+                  "yaw": 8
+                },
+                "xyz_mm": [
+                  241,
+                  -248,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 970,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 92,
+                "bbox": [
+                  187,
+                  174,
+                  6,
+                  20
+                ],
+                "measurement_pixel": [
+                  190,
+                  177
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 742,
+                  "v": 703,
+                  "height": 100,
+                  "yaw": 4
+                },
+                "xyz_mm": [
+                  239,
+                  -216,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 1030,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 111,
+                "support_z_mm": 62,
+                "length_mm": 92,
+                "bbox": [
+                  53,
+                  173,
+                  9,
+                  20
+                ],
+                "measurement_pixel": [
+                  57,
+                  176
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 224,
+                  "v": 698,
+                  "height": 101,
+                  "yaw": 4
+                },
+                "xyz_mm": [
+                  231,
+                  247,
+                  101
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 1070,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 111,
+                "support_z_mm": 62,
+                "length_mm": 91,
+                "bbox": [
+                  48,
+                  173,
+                  9,
+                  20
+                ],
+                "measurement_pixel": [
+                  52,
+                  176
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 204,
+                  "v": 698,
+                  "height": 101,
+                  "yaw": 4
+                },
+                "xyz_mm": [
+                  231,
+                  265,
+                  101
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 1130,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 93,
+                "bbox": [
+                  40,
+                  172,
+                  10,
+                  21
+                ],
+                "measurement_pixel": [
+                  44,
+                  176
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 174,
+                  "v": 699,
+                  "height": 100,
+                  "yaw": 4
+                },
+                "xyz_mm": [
+                  231,
+                  291,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 1310,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 92,
+                "bbox": [
+                  208,
+                  174,
+                  9,
+                  20
+                ],
+                "measurement_pixel": [
+                  213,
+                  178
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 831,
+                  "v": 706,
+                  "height": 100,
+                  "yaw": 3
+                },
+                "xyz_mm": [
+                  245,
+                  -294,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 1320,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 87,
+                "bbox": [
+                  143,
+                  174,
+                  5,
+                  21
+                ],
+                "measurement_pixel": [
+                  146,
+                  179
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 569,
+                  "v": 708,
+                  "height": 100,
+                  "yaw": 2
+                },
+                "xyz_mm": [
+                  249,
+                  -61,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 1340,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 88,
+                "bbox": [
+                  205,
+                  174,
+                  8,
+                  20
+                ],
+                "measurement_pixel": [
+                  209,
+                  178
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 816,
+                  "v": 706,
+                  "height": 100,
+                  "yaw": 4
+                },
+                "xyz_mm": [
+                  245,
+                  -281,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          },
+          {
+            "tick": 1450,
+            "candidates": [
+              {
+                "depth_width_mm": 12,
+                "depth_top_mm": 110,
+                "support_z_mm": 62,
+                "length_mm": 90,
+                "bbox": [
+                  191,
+                  174,
+                  7,
+                  20
+                ],
+                "measurement_pixel": [
+                  194,
+                  178
+                ],
+                "raised_part": true,
+                "depth_contact": {
+                  "u": 760,
+                  "v": 705,
+                  "height": 100,
+                  "yaw": 1
+                },
+                "xyz_mm": [
+                  243,
+                  -231,
+                  100
+                ],
+                "finger_obstacle": false
+              }
+            ]
+          }
+        ]
+      },
+      "contracts": {
+        "bound_regions": 21,
+        "ideal_wrist_verified": 21,
+        "unresolved_blocked": 21,
+        "conditional_track_initialized": 11,
+        "stale_track_blocked": 11,
+        "destination_blocked": 11,
+        "conditional_check_opening": 3,
+        "conditional_verify_load": 7
+      },
+      "adjacent_positive_samples": [
+        {
+          "from_tick": 130,
+          "to_tick": 140,
+          "min_xy_distance_mm": 4.47
+        },
+        {
+          "from_tick": 160,
+          "to_tick": 170,
+          "min_xy_distance_mm": 212.0
+        },
+        {
+          "from_tick": 660,
+          "to_tick": 670,
+          "min_xy_distance_mm": 430.0
+        },
+        {
+          "from_tick": 1310,
+          "to_tick": 1320,
+          "min_xy_distance_mm": 233.03
+        }
+      ],
+      "manual_probes": [
+        {
+          "tick": 0,
+          "label": "lid handle 1",
+          "probe_uv": [
+            739,
+            720
+          ],
+          "measured": [
+            270,
+            -209,
+            99
+          ],
+          "in_workspace": true,
+          "support": {
+            "z0_mm": 62,
+            "height_mm": 37,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 0,
+          "label": "lid handle 2",
+          "probe_uv": [
+            974,
+            720
+          ],
+          "measured": [
+            196,
+            -439,
+            62
+          ],
+          "in_workspace": false,
+          "support": null
+        },
+        {
+          "tick": 0,
+          "label": "short rod",
+          "probe_uv": [
+            505,
+            661
+          ],
+          "measured": [
+            -105,
+            -7,
+            -16
+          ],
+          "in_workspace": false,
+          "support": {
+            "z0_mm": -51,
+            "height_mm": 35,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 740,
+          "label": "lid handle 1",
+          "probe_uv": [
+            369,
+            720
+          ],
+          "measured": [
+            269,
+            114,
+            99
+          ],
+          "in_workspace": true,
+          "support": {
+            "z0_mm": 62,
+            "height_mm": 37,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 740,
+          "label": "lid handle 2",
+          "probe_uv": [
+            619,
+            724
+          ],
+          "measured": [
+            291,
+            -102,
+            106
+          ],
+          "in_workspace": true,
+          "support": {
+            "z0_mm": 62,
+            "height_mm": 44,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 740,
+          "label": "lid handle 3",
+          "probe_uv": [
+            853,
+            724
+          ],
+          "measured": [
+            220,
+            -321,
+            70
+          ],
+          "in_workspace": true,
+          "support": {
+            "z0_mm": 62,
+            "height_mm": 8,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 740,
+          "label": "short rod",
+          "probe_uv": [
+            505,
+            661
+          ],
+          "measured": [
+            -105,
+            -7,
+            -16
+          ],
+          "in_workspace": false,
+          "support": {
+            "z0_mm": -51,
+            "height_mm": 35,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 1470,
+          "label": "lid handle 1",
+          "probe_uv": [
+            14,
+            724
+          ],
+          "measured": [
+            220,
+            441,
+            70
+          ],
+          "in_workspace": false,
+          "support": null
+        },
+        {
+          "tick": 1470,
+          "label": "lid handle 2",
+          "probe_uv": [
+            236,
+            728
+          ],
+          "measured": [
+            300,
+            224,
+            107
+          ],
+          "in_workspace": true,
+          "support": {
+            "z0_mm": 62,
+            "height_mm": 45,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 1470,
+          "label": "lid handle 3",
+          "probe_uv": [
+            498,
+            728
+          ],
+          "measured": [
+            226,
+            2,
+            69
+          ],
+          "in_workspace": true,
+          "support": {
+            "z0_mm": 62,
+            "height_mm": 7,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 1470,
+          "label": "lid handle 4",
+          "probe_uv": [
+            759,
+            728
+          ],
+          "measured": [
+            287,
+            -223,
+            100
+          ],
+          "in_workspace": true,
+          "support": {
+            "z0_mm": 62,
+            "height_mm": 38,
+            "support_error_mm": 2
+          }
+        },
+        {
+          "tick": 1470,
+          "label": "short rod",
+          "probe_uv": [
+            505,
+            661
+          ],
+          "measured": [
+            -105,
+            -7,
+            -16
+          ],
+          "in_workspace": false,
+          "support": null
+        }
+      ],
+      "alignment": {
+        "selected_positive_frames": 21,
+        "checked": 21,
+        "inside": 21,
+        "inside_inset": 16,
+        "rows": [
+          {
+            "tick": 60,
+            "pixel": [
+              181,
+              177
+            ],
+            "horizontal_error_px": 1.684,
+            "inside": true,
+            "inside_inset": false
+          },
+          {
+            "tick": 130,
+            "pixel": [
+              172,
+              177
+            ],
+            "horizontal_error_px": 0.789,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 140,
+            "pixel": [
+              171,
+              177
+            ],
+            "horizontal_error_px": 0.789,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 160,
+            "pixel": [
+              168,
+              177
+            ],
+            "horizontal_error_px": 0.684,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 170,
+            "pixel": [
+              229,
+              177
+            ],
+            "horizontal_error_px": 2.368,
+            "inside": true,
+            "inside_inset": false
+          },
+          {
+            "tick": 200,
+            "pixel": [
+              163,
+              177
+            ],
+            "horizontal_error_px": 0.105,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 260,
+            "pixel": [
+              217,
+              177
+            ],
+            "horizontal_error_px": 2.474,
+            "inside": true,
+            "inside_inset": false
+          },
+          {
+            "tick": 320,
+            "pixel": [
+              210,
+              178
+            ],
+            "horizontal_error_px": 0.368,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 560,
+            "pixel": [
+              116,
+              177
+            ],
+            "horizontal_error_px": 0.895,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 620,
+            "pixel": [
+              109,
+              177
+            ],
+            "horizontal_error_px": 0.895,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 660,
+            "pixel": [
+              105,
+              177
+            ],
+            "horizontal_error_px": 0.105,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 670,
+            "pixel": [
+              227,
+              177
+            ],
+            "horizontal_error_px": 1.474,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 900,
+            "pixel": [
+              199,
+              177
+            ],
+            "horizontal_error_px": 0.789,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 970,
+            "pixel": [
+              190,
+              177
+            ],
+            "horizontal_error_px": 0.105,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 1030,
+            "pixel": [
+              57,
+              176
+            ],
+            "horizontal_error_px": 1.789,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 1070,
+            "pixel": [
+              52,
+              176
+            ],
+            "horizontal_error_px": 2.737,
+            "inside": true,
+            "inside_inset": false
+          },
+          {
+            "tick": 1130,
+            "pixel": [
+              44,
+              176
+            ],
+            "horizontal_error_px": 2.737,
+            "inside": true,
+            "inside_inset": false
+          },
+          {
+            "tick": 1310,
+            "pixel": [
+              213,
+              178
+            ],
+            "horizontal_error_px": 1.368,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 1320,
+            "pixel": [
+              146,
+              179
+            ],
+            "horizontal_error_px": 1.0,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 1340,
+            "pixel": [
+              209,
+              178
+            ],
+            "horizontal_error_px": 1.368,
+            "inside": true,
+            "inside_inset": true
+          },
+          {
+            "tick": 1450,
+            "pixel": [
+              194,
+              178
+            ],
+            "horizontal_error_px": 0.526,
+            "inside": true,
+            "inside_inset": true
+          }
+        ]
+      }
+    }
+  ],
+  "decisions": {
+    "counts": {
+      "decisions": 361,
+      "order_checks": 2066,
+      "tool_rejections": 141,
+      "zero_offset_errors": 83,
+      "receipts": 356,
+      "motion_window_unknown": 356,
+      "co_motion_unknown": 356,
+      "grasp": 229,
+      "blocked": 148,
+      "before_jaw": 168,
+      "similar_prior": 53,
+      "two_similar_prior": 7,
+      "timeout": 20,
+      "empty_closure": 55,
+      "reached": 6,
+      "no_receipt": 5
+    },
+    "preclose": {
+      "position_residual": 45,
+      "orientation_residual": 53,
+      "vertical_shortfall": 63,
+      "visibility_interrupted": 7
+    },
+    "recommendations": {
+      "reconsider_path": 58,
+      "reobserve_jaw_and_contact": 54,
+      "check_approach_attitude": 63,
+      "verify_effect": 107,
+      "remeasure_height_and_clearance": 64,
+      "check_support_and_object": 3,
+      "change_view_or_path": 7
+    }
+  },
+  "role_review": {
+    "paired_receipts": 356,
+    "reviewed_receipts": 332,
+    "terminal_receipts": 24,
+    "reacquire": 109,
+    "missing_receipt": 5,
+    "recorded_refocus": 1,
+    "transfer_unverified": 1
+  }
+}
